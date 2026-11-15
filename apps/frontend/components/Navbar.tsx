@@ -2,110 +2,106 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ConnectButton } from './ConnectButton';
+import { Icon, NexusMark } from './Icon';
 
 const NAV_LINKS = [
   { href: '/demo',        label: 'Demo' },
   { href: '/pitch',       label: 'Pitch' },
   { href: '/agents',      label: 'Agentes' },
-  { href: '/trades',      label: 'Trades' },
+  { href: '/trades',      label: 'Operaciones' },
   { href: '/yield',       label: 'Yield' },
   { href: '/compliance',  label: 'KYC' },
-  { href: '/audit',       label: 'Audit' },
+  { href: '/audit',       label: 'Auditoría' },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+      className="fixed top-0 left-0 right-0 z-50 transition-colors duration-200"
       style={{
-        background:    scrolled ? 'rgba(6,13,23,0.95)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        borderBottom:  scrolled ? '1px solid rgba(0,212,255,0.12)' : '1px solid transparent',
+        background:   scrolled || menuOpen ? 'rgba(11,13,17,0.96)' : 'rgba(11,13,17,0.6)',
+        borderBottom: `1px solid ${scrolled || menuOpen ? '#232934' : 'transparent'}`,
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-[1328px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
 
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 shrink-0 group">
-          <div
-            className="w-8 h-8 clip-corner flex items-center justify-center text-xs font-orbitron font-black text-[#060D17]"
-            style={{ background: 'linear-gradient(135deg, #00D4FF, #9B30FF)' }}
-          >
-            NX
-          </div>
-          <span className="font-orbitron font-black text-base text-white group-hover:text-[#00D4FF] transition-colors tracking-wider hidden sm:block">
-            NEXUS <span className="text-[#00D4FF]">LATAM</span>
+        <Link href="/" className="flex items-center gap-2.5 shrink-0 min-h-[44px]" aria-label="Nexus LATAM, inicio">
+          <NexusMark size={28} />
+          <span className="text-[15px] font-semibold text-[#E8EAEE] tracking-tight">
+            Nexus <span className="text-[#A3ABB8] font-normal">LATAM</span>
           </span>
         </Link>
 
-        {/* Desktop nav links — solo visible en lg+ */}
-        <div className="hidden lg:flex items-center gap-0.5 flex-1 justify-center">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="px-3 py-2 text-xs font-mono text-white/50 hover:text-[#00D4FF] transition-colors uppercase tracking-widest relative group whitespace-nowrap"
-            >
-              {link.label}
-              <span className="absolute bottom-1 left-3 right-3 h-px bg-[#00D4FF] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-            </Link>
-          ))}
+        <div className="hidden lg:flex items-center gap-1 flex-1 justify-center">
+          {NAV_LINKS.map((link) => {
+            const active = pathname === link.href || pathname?.startsWith(link.href + '/');
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`px-3 py-2 rounded-md text-sm transition-colors whitespace-nowrap ${
+                  active ? 'text-[#E8EAEE] bg-[#14181E]' : 'text-[#A3ABB8] hover:text-[#E8EAEE]'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Acciones desktop */}
-        <div className="hidden md:flex items-center gap-2 shrink-0">
-          <span className="hidden lg:flex items-center gap-1.5 text-xs font-mono text-[#00FF94] whitespace-nowrap">
-            <span className="status-dot status-online" />
-            Sepolia
+        <div className="hidden md:flex items-center gap-3 shrink-0">
+          <span className="hidden xl:inline-flex items-center gap-2 text-xs font-mono text-[#D9A957] border border-[#D9A95740] rounded-full px-2.5 py-1 whitespace-nowrap">
+            <span className="status-dot status-warning" style={{ width: 6, height: 6 }} />
+            Demo · Arbitrum Sepolia
           </span>
           <ConnectButton />
-          <Link href="/trades" className="hidden lg:block">
-            <button className="btn-solid-cyan text-xs py-2 px-4 whitespace-nowrap">
-              LAUNCH APP
-            </button>
+          <Link href="/trades" className="hidden lg:inline-flex btn-solid-cyan text-sm" style={{ minHeight: 40, padding: '8px 16px' }}>
+            Abrir app
           </Link>
         </div>
 
-        {/* Mobile: ConnectButton + hamburger */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex md:hidden items-center gap-1">
           <ConnectButton />
           <button
-            className="text-white/60 hover:text-white p-2 shrink-0"
+            className="w-11 h-11 inline-flex items-center justify-center rounded-md text-[#A3ABB8] hover:text-[#E8EAEE] shrink-0"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Menu"
+            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={menuOpen}
           >
-            <div className={`w-5 h-0.5 bg-current mb-1.5 transition-all ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-            <div className={`w-5 h-0.5 bg-current mb-1.5 transition-all ${menuOpen ? 'opacity-0 scale-x-0' : ''}`} />
-            <div className={`w-5 h-0.5 bg-current transition-all ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+            <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
           </button>
         </div>
       </div>
 
-      {/* Mobile menu desplegable */}
       {menuOpen && (
-        <div className="md:hidden glass-dark border-t border-[#00D4FF15] px-4 py-4 flex flex-col gap-1">
+        <div className="md:hidden border-t border-[#232934] px-4 pt-2 pb-5 flex flex-col">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-mono text-white/60 hover:text-[#00D4FF] transition-colors uppercase tracking-widest py-2.5 px-2 border-b border-white/5 last:border-0"
+              className="flex items-center justify-between text-base text-[#E8EAEE] py-3 border-b border-[#232934]"
               onClick={() => setMenuOpen(false)}
             >
               {link.label}
+              <Icon name="arrow" size={16} className="text-[#A3ABB8]" />
             </Link>
           ))}
-          <Link href="/trades" onClick={() => setMenuOpen(false)} className="mt-3">
-            <button className="btn-solid-cyan w-full text-sm">LAUNCH APP</button>
+          <p className="mt-4 text-xs font-mono text-[#D9A957]">Demo simulada · Arbitrum Sepolia</p>
+          <Link href="/trades" onClick={() => setMenuOpen(false)} className="btn-solid-cyan w-full mt-3">
+            Abrir app
           </Link>
         </div>
       )}
