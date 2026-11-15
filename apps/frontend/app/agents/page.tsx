@@ -4,13 +4,14 @@ import { useState, useEffect, useRef } from 'react';
 import { Navbar }   from '../../components/Navbar';
 import { FadeIn, ScaleIn } from '../../components/FadeIn';
 import Link         from 'next/link';
+import { Glyph } from '../../components/Icon';
 
 const AGENTS = [
   {
     id: 'router',
-    name: 'NEXUS ROUTER',
+    name: 'Nexus Router',
     role: 'Orquestador Principal',
-    color: '#00D4FF',
+    color: '#6E8EFB',
     icon: '⬡',
     level: 99,
     model: 'claude-opus-4-7',
@@ -34,9 +35,9 @@ para liquidar operaciones en < 60 segundos. Siempre verifica compliance primero.
   },
   {
     id: 'compliance',
-    name: 'COMPLIANCE AGENT',
+    name: 'Compliance Agent',
     role: 'Verificación KYC/AML',
-    color: '#9B30FF',
+    color: '#A7B0C0',
     icon: '◈',
     level: 87,
     model: 'claude-opus-4-7',
@@ -61,9 +62,9 @@ FATF compliance obligatorio en cada transacción.`,
   },
   {
     id: 'trade',
-    name: 'TRADE AGENT',
+    name: 'Trade Agent',
     role: 'Cartas de Crédito & LC',
-    color: '#F7B731',
+    color: '#D9A957',
     icon: '◆',
     level: 94,
     model: 'claude-opus-4-7',
@@ -88,9 +89,9 @@ en mercado secundario. Settlement automático al confirmar entrega.`,
   },
   {
     id: 'yield',
-    name: 'YIELD AGENT',
+    name: 'Yield Agent',
     role: 'Optimización de Rendimiento',
-    color: '#00FF94',
+    color: '#4CB98A',
     icon: '⬡',
     level: 78,
     model: 'claude-opus-4-7',
@@ -115,9 +116,9 @@ exacto y distribúyelo: 80% al seller, 20% al protocolo. APY target: > 3.5%.`,
   },
   {
     id: 'audit',
-    name: 'AUDIT AGENT',
+    name: 'Audit Agent',
     role: 'Trazabilidad & Reportes',
-    color: '#FF6B35',
+    color: '#C98D6B',
     icon: '◉',
     level: 85,
     model: 'claude-opus-4-7',
@@ -143,14 +144,14 @@ Los datos de auditoría son permanentes e inalterables en Arbitrum.`,
 ];
 
 const FLOW_STEPS = [
-  { agent: 'NexusRouter',     color: '#00D4FF', action: 'Clasifica solicitud y verifica SLA' },
-  { agent: 'ComplianceAgent', color: '#9B30FF', action: 'KYC/AML → acuña ComplianceNFT' },
-  { agent: 'NexusRouter',     color: '#00D4FF', action: 'Calcula ruta óptima FIAT→USDC' },
-  { agent: 'TradeAgent',      color: '#F7B731', action: 'Crea escrow + acuña LC-NFT' },
-  { agent: 'YieldAgent',      color: '#00FF94', action: 'Deposita USDC en Aave V3' },
-  { agent: 'TradeAgent',      color: '#F7B731', action: 'Confirma entrega → settlement' },
-  { agent: 'YieldAgent',      color: '#00FF94', action: 'Distribuye yield 80/20' },
-  { agent: 'AuditAgent',      color: '#FF6B35', action: 'Acuña Audit-NFT + Merkle root' },
+  { agent: 'NexusRouter',     color: '#6E8EFB', action: 'Clasifica solicitud y verifica SLA' },
+  { agent: 'ComplianceAgent', color: '#A7B0C0', action: 'KYC/AML → acuña ComplianceNFT' },
+  { agent: 'NexusRouter',     color: '#6E8EFB', action: 'Calcula ruta óptima FIAT→USDC' },
+  { agent: 'TradeAgent',      color: '#D9A957', action: 'Crea escrow + acuña LC-NFT' },
+  { agent: 'YieldAgent',      color: '#4CB98A', action: 'Deposita USDC en Aave V3' },
+  { agent: 'TradeAgent',      color: '#D9A957', action: 'Confirma entrega → settlement' },
+  { agent: 'YieldAgent',      color: '#4CB98A', action: 'Distribuye yield 80/20' },
+  { agent: 'AuditAgent',      color: '#C98D6B', action: 'Acuña Audit-NFT + Merkle root' },
 ];
 
 export default function AgentsPage() {
@@ -158,20 +159,20 @@ export default function AgentsPage() {
   const agent = AGENTS.find(a => a.id === selected)!;
 
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
       <Navbar />
 
-      <div className="page-inner px-4 sm:px-6 max-w-7xl mx-auto pb-16">
+      <div className="page-inner px-4 sm:px-6 max-w-[1328px] mx-auto pb-16">
         {/* Header */}
-        <div className="py-8 border-b border-[#9B30FF20]">
-          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#9B30FF] transition-colors">
-            ← NEXUS LATAM
+        <div className="py-8 border-b border-[#A7B0C020]">
+          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#A7B0C0] transition-colors">
+            ← Inicio
           </Link>
           <FadeIn>
           <div className="flex flex-wrap items-end justify-between gap-3 mt-2">
             <div>
-              <h1 className="font-orbitron text-2xl sm:text-3xl font-black">
-                INTELLIGENCE <span className="gradient-text-cyan">LAYER</span>
+              <h1 className="font-orbitron text-3xl sm:text-4xl text-[#E8EAEE]">
+                Capa de agentes
               </h1>
               <p className="text-white/40 text-xs font-mono mt-1">
                 5 agentes autónomos · Claude Opus 4.7 · Adaptive Thinking · Prompt Caching
@@ -179,15 +180,15 @@ export default function AgentsPage() {
             </div>
             <div className="flex items-center gap-4">
               <div className="text-center">
-                <p className="font-orbitron text-lg font-black text-[#9B30FF]">5</p>
+                <p className="font-orbitron text-lg font-black text-[#A7B0C0]">5</p>
                 <p className="text-white/30 text-xs font-mono">Agentes</p>
               </div>
               <div className="text-center">
-                <p className="font-orbitron text-lg font-black text-[#00D4FF]">Opus 4.7</p>
+                <p className="font-orbitron text-lg font-black text-[#6E8EFB]">Opus 4.7</p>
                 <p className="text-white/30 text-xs font-mono">Modelo</p>
               </div>
               <div className="text-center">
-                <p className="font-orbitron text-lg font-black text-[#00FF94]">$0.30</p>
+                <p className="font-orbitron text-lg font-black text-[#4CB98A]">$0.30</p>
                 <p className="text-white/30 text-xs font-mono">/1M tokens cache</p>
               </div>
             </div>
@@ -208,7 +209,7 @@ export default function AgentsPage() {
                 border:      `1px solid ${selected === a.id ? `${a.color}50` : 'rgba(255,255,255,0.08)'}`,
               }}
             >
-              <span>{a.icon}</span>
+              <span><Glyph g={a.icon} /></span>
               <span className="hidden sm:inline">{a.name}</span>
               <span className="sm:hidden">
                 {a.name.split(' ')[0]}
@@ -224,14 +225,14 @@ export default function AgentsPage() {
             {/* Agent card header */}
             <div
               className="glass clip-corner p-6"
-              style={{ borderColor: `${agent.color}30`, boxShadow: `0 0 40px ${agent.color}10` }}
+              style={{ borderColor: `${agent.color}30`, boxShadow: 'none' }}
             >
               <div className="flex items-start gap-4 mb-4">
                 <div
                   className="w-16 h-16 rounded-xl flex items-center justify-center text-3xl shrink-0"
                   style={{ background: `${agent.color}15`, border: `2px solid ${agent.color}40`, color: agent.color }}
                 >
-                  {agent.icon}
+                  <Glyph g={agent.icon} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-3 mb-1">
@@ -240,11 +241,11 @@ export default function AgentsPage() {
                     </h2>
                     <span
                       className="clip-corner-sm text-xs font-orbitron px-2 py-0.5"
-                      style={{ color: '#00FF94', background: '#00FF9415', border: '1px solid #00FF9430' }}
+                      style={{ color: '#4CB98A', background: '#4CB98A15', border: '1px solid #4CB98A30' }}
                     >
                       LVL {agent.level}
                     </span>
-                    <span className="flex items-center gap-1.5 text-xs font-mono text-[#00FF94]">
+                    <span className="flex items-center gap-1.5 text-xs font-mono text-[#4CB98A]">
                       <span className="status-dot status-online" />
                       ONLINE
                     </span>
@@ -297,11 +298,11 @@ export default function AgentsPage() {
 
             {/* System prompt preview */}
             <div className="terminal rounded-lg overflow-hidden">
-              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#00D4FF12]">
+              <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#6E8EFB12]">
                 <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#FF3366]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#F7B731]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#00FF94]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#E06A6F]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#D9A957]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#4CB98A]" />
                 </div>
                 <span className="text-white/25 text-xs font-mono ml-2">system_prompt.txt</span>
                 <span
@@ -387,7 +388,7 @@ export default function AgentsPage() {
                   return (
                     <div key={c} className="flex items-center gap-2 text-xs font-mono">
                       <span style={{ color: connected?.color ?? '#fff' }}>
-                        {connected?.icon}
+                        <Glyph g={connected?.icon} />
                       </span>
                       <span className="text-white/55">{c}</span>
                     </div>
@@ -403,7 +404,7 @@ export default function AgentsPage() {
           <p className="font-orbitron text-xs text-white/30 uppercase tracking-widest mb-4 text-center">
             Flujo de Orquestación · Operación Completa
           </p>
-          <div className="glass clip-corner-lg p-5 border-[#00D4FF12]">
+          <div className="glass clip-corner-lg p-5 border-[#6E8EFB12]">
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
               {FLOW_STEPS.map((s, i) => (
                 <div key={i} className="text-center">
@@ -420,21 +421,21 @@ export default function AgentsPage() {
                 </div>
               ))}
             </div>
-            <div className="mt-4 pt-4 border-t border-[#00D4FF10] flex flex-wrap items-center justify-center gap-6 text-center">
+            <div className="mt-4 pt-4 border-t border-[#6E8EFB10] flex flex-wrap items-center justify-center gap-6 text-center">
               <div>
-                <p className="font-orbitron text-lg font-black text-[#F7B731]">&lt; 60s</p>
+                <p className="font-orbitron text-lg font-black text-[#D9A957]">&lt; 60s</p>
                 <p className="text-white/30 text-xs font-mono">End-to-end</p>
               </div>
               <div>
-                <p className="font-orbitron text-lg font-black text-[#9B30FF]">Claude Opus 4.7</p>
+                <p className="font-orbitron text-lg font-black text-[#A7B0C0]">Claude Opus 4.7</p>
                 <p className="text-white/30 text-xs font-mono">Modelo base</p>
               </div>
               <div>
-                <p className="font-orbitron text-lg font-black text-[#00FF94]">$0.30/1M</p>
+                <p className="font-orbitron text-lg font-black text-[#4CB98A]">$0.30/1M</p>
                 <p className="text-white/30 text-xs font-mono">Con prompt caching</p>
               </div>
               <div>
-                <p className="font-orbitron text-lg font-black text-[#00D4FF]">Adaptive</p>
+                <p className="font-orbitron text-lg font-black text-[#6E8EFB]">Adaptive</p>
                 <p className="text-white/30 text-xs font-mono">Thinking mode</p>
               </div>
             </div>
@@ -448,17 +449,17 @@ export default function AgentsPage() {
         <div className="flex flex-wrap items-center justify-center gap-4 mt-10">
           <Link href="/demo">
             <button className="btn-solid-cyan text-sm px-8 py-3">
-              ▶ VER DEMO
+              Ver la demo
             </button>
           </Link>
           <Link href="/trades">
             <button className="btn-neon text-sm px-8 py-3">
-              COMMAND CENTER
+              Centro de operaciones
             </button>
           </Link>
           <Link href="/pitch">
             <button className="text-white/40 hover:text-white/60 text-sm font-mono transition-colors border border-white/10 hover:border-white/20 px-6 py-3 rounded">
-              PITCH DECK
+              Pitch
             </button>
           </Link>
         </div>
@@ -541,7 +542,7 @@ function AgentQueryPanel({ agent }: { agent: { id: string; color: string; name: 
   return (
     <div className="mt-10 glass clip-corner-lg p-6" style={{ borderColor: `${agent.color}25` }}>
       <div className="flex items-center gap-3 mb-5">
-        <span className="text-xl" style={{ color: agent.color }}>{agent.icon}</span>
+        <span className="text-xl" style={{ color: agent.color }}><Glyph g={agent.icon} /></span>
         <div>
           <p className="font-orbitron text-sm font-black" style={{ color: agent.color }}>
             Consultar {agent.name}
@@ -580,7 +581,7 @@ function AgentQueryPanel({ agent }: { agent: { id: string; color: string; name: 
           onChange={e => setQuery(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && sendQuery(query)}
           placeholder={`Pregunta a ${agent.name}...`}
-          className="flex-1 bg-[#060D17] rounded-lg px-4 py-2.5 text-white/70 text-xs placeholder-white/20 focus:outline-none font-mono transition-colors"
+          className="flex-1 bg-[#0B0D11] rounded-lg px-4 py-2.5 text-white/70 text-xs placeholder-white/20 focus:outline-none font-mono transition-colors"
           style={{ border: `1px solid ${agent.color}25` }}
         />
         <button

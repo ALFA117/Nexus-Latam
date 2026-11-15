@@ -2,13 +2,13 @@ import { Skeleton, ComplianceCardSkeleton, KPICardSkeleton } from '../../compone
 
 export default function ComplianceLoading() {
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
       {/* Navbar placeholder */}
       <div className="h-16 border-b border-white/5" />
 
       <div className="page-inner px-4 sm:px-6 max-w-5xl mx-auto">
         {/* Header skeleton */}
-        <div className="py-8 border-b border-[#9B30FF20] space-y-3">
+        <div className="py-8 border-b border-[#A7B0C020] space-y-3">
           <Skeleton className="h-3 w-24" />
           <Skeleton className="h-7 w-64" />
           <Skeleton className="h-3 w-48" />
@@ -28,7 +28,7 @@ export default function ComplianceLoading() {
         </div>
 
         {/* Search box skeleton */}
-        <div className="glass clip-corner p-6 mb-6 border-[#9B30FF25] space-y-3">
+        <div className="glass clip-corner p-6 mb-6 border-[#A7B0C025] space-y-3">
           <Skeleton className="h-3 w-72" />
           <div className="flex gap-3">
             <Skeleton className="flex-1 h-11 rounded-lg" />

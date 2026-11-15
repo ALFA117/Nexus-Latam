@@ -4,120 +4,121 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { Navbar }   from '../../components/Navbar';
 import { useToast } from '../../components/ToastProvider';
 import Link         from 'next/link';
+import { Glyph } from '../../components/Icon';
 
 /* ── Demo steps ────────────────────────────────────────────────────── */
 const STEPS = [
   {
     id: 1,
     agent: 'NexusRouter',
-    color: '#00D4FF',
+    color: '#6E8EFB',
     icon: '⬡',
     title: 'Solicitud recibida',
     subtitle: 'Empresa MX necesita pagar proveedor BR',
     description: 'NexusRouter clasifica la solicitud: Carta de Crédito por $25,000 USDC de México a Brasil via PIX. Verifica SLA y enruta a ComplianceAgent.',
     logs: [
-      { t: 0,    c: '#00D4FF', text: '[NexusRouter] Solicitud entrante: LC $25,000 MX→BR PIX' },
+      { t: 0,    c: '#6E8EFB', text: '[NexusRouter] Solicitud entrante: LC $25,000 MX→BR PIX' },
       { t: 600,  c: '#ffffff44', text: '[NexusRouter] Clasificando tipo de operación...' },
-      { t: 1200, c: '#00FF94', text: '[NexusRouter] ✓ SLA < 60s OK · Enrutando a ComplianceAgent' },
+      { t: 1200, c: '#4CB98A', text: '[NexusRouter] ✓ SLA < 60s OK · Enrutando a ComplianceAgent' },
     ],
     nft: null,
   },
   {
     id: 2,
     agent: 'ComplianceAgent',
-    color: '#9B30FF',
+    color: '#A7B0C0',
     icon: '◈',
     title: 'Verificación KYC/AML',
     subtitle: 'Bitso Business API · OFAC/SAT/DIAN check',
     description: 'ComplianceAgent verifica la identidad de comprador y vendedor vía Bitso Business. Cruza contra listas OFAC, SAT y DIAN. Score: 876/1000 → VERIFIED.',
     logs: [
-      { t: 0,    c: '#9B30FF', text: '[ComplianceAgent] POST /v3/kyc/verify → buyer 0x1a2b...' },
-      { t: 700,  c: '#9B30FF', text: '[ComplianceAgent] Cruzando OFAC/SAT/DIAN listas...' },
-      { t: 1400, c: '#9B30FF', text: '[ComplianceAgent] POST /v3/kyc/verify → seller 0xcd34...' },
-      { t: 2000, c: '#00FF94', text: '[ComplianceAgent] ✓ Score: 876 · Tier: VERIFIED · Aprobado' },
+      { t: 0,    c: '#A7B0C0', text: '[ComplianceAgent] POST /v3/kyc/verify → buyer 0x1a2b...' },
+      { t: 700,  c: '#A7B0C0', text: '[ComplianceAgent] Cruzando OFAC/SAT/DIAN listas...' },
+      { t: 1400, c: '#A7B0C0', text: '[ComplianceAgent] POST /v3/kyc/verify → seller 0xcd34...' },
+      { t: 2000, c: '#4CB98A', text: '[ComplianceAgent] ✓ Score: 876 · Tier: VERIFIED · Aprobado' },
     ],
-    nft: { type: 'ComplianceNFT', id: '#NC-89123', color: '#9B30FF', icon: '◈' },
+    nft: { type: 'ComplianceNFT', id: '#NC-89123', color: '#A7B0C0', icon: '◈' },
   },
   {
     id: 3,
     agent: 'NexusRouter',
-    color: '#00D4FF',
+    color: '#6E8EFB',
     icon: '⬡',
     title: 'Ruta óptima calculada',
     subtitle: 'Arbitrum → PIX → BRL',
     description: 'NexusRouter calcula la ruta más eficiente: USDC en Arbitrum → Bitso FX → PIX en Brasil. Quote USDC/BRL confirmado. ETA: < 60 segundos.',
     logs: [
-      { t: 0,    c: '#00D4FF', text: '[NexusRouter] GET /v3/fx/quote?from=USDC&to=BRL' },
-      { t: 600,  c: '#F7B731', text: '[NexusRouter] Quote: 1 USDC = 5.47 BRL · Fee: 0.3%' },
-      { t: 1200, c: '#00FF94', text: '[NexusRouter] ✓ Ruta confirmada: Arbitrum → PIX · ETA < 60s' },
+      { t: 0,    c: '#6E8EFB', text: '[NexusRouter] GET /v3/fx/quote?from=USDC&to=BRL' },
+      { t: 600,  c: '#D9A957', text: '[NexusRouter] Quote: 1 USDC = 5.47 BRL · Fee: 0.3%' },
+      { t: 1200, c: '#4CB98A', text: '[NexusRouter] ✓ Ruta confirmada: Arbitrum → PIX · ETA < 60s' },
     ],
     nft: null,
   },
   {
     id: 4,
     agent: 'TradeAgent',
-    color: '#F7B731',
+    color: '#D9A957',
     icon: '◆',
     title: 'Escrow + LC-NFT creados',
     subtitle: 'TradeEscrow.sol (Rust/Stylus) · Rare Protocol',
     description: 'TradeAgent despliega un escrow en TradeEscrow.sol y acuña la Carta de Crédito como NFT transferible en Arbitrum. Los fondos quedan bloqueados hasta confirmar entrega.',
     logs: [
-      { t: 0,    c: '#F7B731', text: '[TradeAgent] TradeEscrow::create_trade(amount=25000_000000)' },
-      { t: 900,  c: '#F7B731', text: '[TradeAgent] Escrow 0xa1b2c3... · 25,000 USDC bloqueados' },
-      { t: 1600, c: '#F7B731', text: '[TradeAgent] rare mint --name "LC-#8821" --amount_usdc=25000' },
-      { t: 2400, c: '#00FF94', text: '[TradeAgent] ✓ LC-NFT #8821 acuñado · Disponible en mercado' },
+      { t: 0,    c: '#D9A957', text: '[TradeAgent] TradeEscrow::create_trade(amount=25000_000000)' },
+      { t: 900,  c: '#D9A957', text: '[TradeAgent] Escrow 0xa1b2c3... · 25,000 USDC bloqueados' },
+      { t: 1600, c: '#D9A957', text: '[TradeAgent] rare mint --name "LC-#8821" --amount_usdc=25000' },
+      { t: 2400, c: '#4CB98A', text: '[TradeAgent] ✓ LC-NFT #8821 acuñado · Disponible en mercado' },
     ],
-    nft: { type: 'LC-NFT', id: '#8821', color: '#F7B731', icon: '◆' },
+    nft: { type: 'LC-NFT', id: '#8821', color: '#D9A957', icon: '◆' },
   },
   {
     id: 5,
     agent: 'YieldAgent',
-    color: '#00FF94',
+    color: '#4CB98A',
     icon: '⬡',
     title: 'Fondos en Aave V3',
     subtitle: 'NexusVault.sol · APY 4.2%',
     description: 'YieldAgent deposita los 25,000 USDC del escrow en Aave V3 vía NexusVault. Los fondos generan yield mientras dura la operación. Split: 80% al seller, 20% al protocolo.',
     logs: [
-      { t: 0,    c: '#00FF94', text: '[YieldAgent] NexusVault::deposit(amount=25000_000000, USDC)' },
-      { t: 800,  c: '#00FF94', text: '[YieldAgent] Aave V3 pool confirmado · APY actual: 4.2%' },
-      { t: 1500, c: '#00FF94', text: '[YieldAgent] Posición activa · Generando ~$2.88/día' },
-      { t: 2000, c: '#00FF94', text: '[YieldAgent] ✓ $25,000 USDC depositados en Aave V3' },
+      { t: 0,    c: '#4CB98A', text: '[YieldAgent] NexusVault::deposit(amount=25000_000000, USDC)' },
+      { t: 800,  c: '#4CB98A', text: '[YieldAgent] Aave V3 pool confirmado · APY actual: 4.2%' },
+      { t: 1500, c: '#4CB98A', text: '[YieldAgent] Posición activa · Generando ~$2.88/día' },
+      { t: 2000, c: '#4CB98A', text: '[YieldAgent] ✓ $25,000 USDC depositados en Aave V3' },
     ],
     nft: null,
   },
   {
     id: 6,
     agent: 'TradeAgent',
-    color: '#F7B731',
+    color: '#D9A957',
     icon: '◆',
     title: 'Entrega confirmada · Settlement',
     subtitle: 'Liberación del escrow + yield distribuido',
     description: 'La empresa confirmó la recepción de la mercancía. TradeAgent libera el escrow. YieldAgent distribuye el yield generado. Settlement via PIX en Brasil completado.',
     logs: [
-      { t: 0,    c: '#F7B731', text: '[TradeAgent] confirm_delivery(trade=NEXUS-8821) llamado' },
-      { t: 700,  c: '#F7B731', text: '[TradeAgent] TradeEscrow::release_funds() ejecutado' },
-      { t: 1300, c: '#00FF94', text: '[YieldAgent] yield=+$312 USDC · Split: $250 seller, $62 protocol' },
-      { t: 2000, c: '#00D4FF', text: '[NexusRouter] Bitso PIX → BRL transferencia enviada' },
-      { t: 2600, c: '#00FF94', text: '[TradeAgent] ✓ SETTLED en 58s · $25,312 USDC liquidados' },
+      { t: 0,    c: '#D9A957', text: '[TradeAgent] confirm_delivery(trade=NEXUS-8821) llamado' },
+      { t: 700,  c: '#D9A957', text: '[TradeAgent] TradeEscrow::release_funds() ejecutado' },
+      { t: 1300, c: '#4CB98A', text: '[YieldAgent] yield=+$312 USDC · Split: $250 seller, $62 protocol' },
+      { t: 2000, c: '#6E8EFB', text: '[NexusRouter] Bitso PIX → BRL transferencia enviada' },
+      { t: 2600, c: '#4CB98A', text: '[TradeAgent] ✓ SETTLED en 58s · $25,312 USDC liquidados' },
     ],
-    nft: { type: 'Settlement-NFT', id: '#SETTLE-2291', color: '#00FF94', icon: '⬡' },
+    nft: { type: 'Settlement-NFT', id: '#SETTLE-2291', color: '#4CB98A', icon: '⬡' },
   },
   {
     id: 7,
     agent: 'AuditAgent',
-    color: '#FF6B35',
+    color: '#C98D6B',
     icon: '◉',
     title: 'Auditoría inmutable',
     subtitle: 'Merkle Tree SHA-256 · IPFS · Arbitrum',
     description: 'AuditAgent agrega la operación al Bundle #42. Al completar 500 transacciones, genera el Merkle root SHA-256 y acuña el Audit-NFT con el hash permanente en Arbitrum.',
     logs: [
-      { t: 0,    c: '#FF6B35', text: '[AuditAgent] Operación NEXUS-8821 → Bundle #42 (499/500)' },
-      { t: 800,  c: '#FF6B35', text: '[AuditAgent] SHA-256 Merkle root: 0xabc123def456...' },
-      { t: 1500, c: '#FF6B35', text: '[AuditAgent] rare mint --name "AUDIT #42" --merkle=0xabc...' },
-      { t: 2200, c: '#FF6B35', text: '[AuditAgent] IPFS pin: QmXyz123... · Metadata subida' },
-      { t: 2800, c: '#00FF94', text: '[AuditAgent] ✓ Audit-NFT #42 acuñado · Hash permanente' },
+      { t: 0,    c: '#C98D6B', text: '[AuditAgent] Operación NEXUS-8821 → Bundle #42 (499/500)' },
+      { t: 800,  c: '#C98D6B', text: '[AuditAgent] SHA-256 Merkle root: 0xabc123def456...' },
+      { t: 1500, c: '#C98D6B', text: '[AuditAgent] rare mint --name "AUDIT #42" --merkle=0xabc...' },
+      { t: 2200, c: '#C98D6B', text: '[AuditAgent] IPFS pin: QmXyz123... · Metadata subida' },
+      { t: 2800, c: '#4CB98A', text: '[AuditAgent] ✓ Audit-NFT #42 acuñado · Hash permanente' },
     ],
-    nft: { type: 'Audit-NFT', id: 'AUDIT #42', color: '#FF6B35', icon: '◉' },
+    nft: { type: 'Audit-NFT', id: 'AUDIT #42', color: '#C98D6B', icon: '◉' },
   },
 ];
 
@@ -141,17 +142,17 @@ function TerminalLog({ logs, running }: { logs: { t: number; c: string; text: st
   }, [visible]);
 
   return (
-    <div className="terminal rounded-lg overflow-hidden h-full">
-      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#00D4FF12]">
+    <div className="terminal rounded-lg overflow-hidden">
+      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#6E8EFB12]">
         <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#FF3366]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#F7B731]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#00FF94]" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#E06A6F]" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#D9A957]" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#4CB98A]" />
         </div>
         <span className="text-white/25 text-xs font-mono ml-2">nexus — agent-trace</span>
         {running && (
-          <span className="ml-auto flex items-center gap-1.5 text-xs font-mono text-[#00D4FF]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-pulse" />
+          <span className="ml-auto flex items-center gap-1.5 text-xs font-mono text-[#6E8EFB]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#6E8EFB] animate-pulse" />
             RUNNING
           </span>
         )}
@@ -171,7 +172,7 @@ function TerminalLog({ logs, running }: { logs: { t: number; c: string; text: st
           </div>
         ))}
         {running && visible.length < logs.length && (
-          <span className="text-[#00D4FF] text-xs font-mono blink">█</span>
+          <span className="text-[#6E8EFB] text-xs font-mono blink">█</span>
         )}
       </div>
     </div>
@@ -183,19 +184,19 @@ function NFTBadge({ nft }: { nft: NonNullable<typeof STEPS[0]['nft']> }) {
   return (
     <div
       className="glass clip-corner p-4 text-center float"
-      style={{ borderColor: `${nft.color}35`, boxShadow: `0 0 30px ${nft.color}20` }}
+      style={{ borderColor: `${nft.color}35`, boxShadow: 'none' }}
     >
       <div
         className="w-12 h-12 rounded-xl mx-auto mb-2 flex items-center justify-center text-2xl"
         style={{ background: `${nft.color}20`, border: `2px solid ${nft.color}50`, color: nft.color }}
       >
-        {nft.icon}
+        <Glyph g={nft.icon} />
       </div>
       <p className="font-orbitron text-xs font-black mb-0.5" style={{ color: nft.color }}>
         {nft.type}
       </p>
       <p className="font-mono text-sm font-bold text-white">{nft.id}</p>
-      <p className="text-[#00FF94] text-xs font-mono mt-1">✓ Acuñado</p>
+      <p className="text-[#4CB98A] text-xs font-mono mt-1">✓ Acuñado</p>
     </div>
   );
 }
@@ -305,20 +306,20 @@ export default function DemoPage() {
   const progress = ((current + 1) / STEPS.length) * 100;
 
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
       <Navbar />
 
-      <div className="page-inner px-4 sm:px-6 max-w-7xl mx-auto pb-16">
+      <div className="page-inner px-4 sm:px-6 max-w-[1328px] mx-auto pb-16">
 
         {/* Header */}
-        <div className="py-8 border-b border-[#00D4FF12]">
-          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#00D4FF] transition-colors">
-            ← NEXUS LATAM
+        <div className="py-8 border-b border-[#6E8EFB12]">
+          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#6E8EFB] transition-colors">
+            ← Inicio
           </Link>
           <div className="flex flex-wrap items-end justify-between gap-4 mt-2">
             <div>
-              <h1 className="font-orbitron text-2xl sm:text-3xl font-black">
-                DEMO <span className="gradient-text-cyan">INTERACTIVO</span>
+              <h1 className="font-orbitron text-3xl sm:text-4xl text-[#E8EAEE]">
+                Demo interactiva
               </h1>
               <p className="text-white/40 text-xs font-mono mt-1">
                 Flujo completo de una Carta de Crédito MX → BR · $25,000 USDC · &lt;60s
@@ -327,21 +328,21 @@ export default function DemoPage() {
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={startAutoPlay}
-                className={playing ? 'btn-neon text-xs py-2 px-5' : 'btn-solid-cyan text-xs py-2 px-5'}
+                className={playing ? 'btn-neon' : 'btn-solid-cyan'}
               >
-                {playing ? '⏸ PAUSAR' : '▶ AUTO-PLAY'}
+                {playing ? 'Pausar' : 'Reproducir'}
               </button>
               <button
                 onClick={() => { setMintedNfts([]); goTo(0); setPlaying(false); }}
-                className="text-white/30 hover:text-white/60 text-xs font-mono transition-colors border border-white/10 hover:border-white/20 px-3 py-2 rounded"
+                className="btn-neon"
               >
-                ↺ RESET
+                Reiniciar
               </button>
               <button
                 onClick={copyLink}
-                className="flex items-center gap-1.5 text-white/30 hover:text-[#00D4FF] text-xs font-mono transition-colors border border-white/10 hover:border-[#00D4FF30] px-3 py-2 rounded"
+                className="btn-ghost"
               >
-                {copied ? '✓ COPIADO' : '⎘ COMPARTIR'}
+                {copied ? 'Copiado' : 'Compartir'}
               </button>
             </div>
           </div>
@@ -363,7 +364,7 @@ export default function DemoPage() {
               className="h-full rounded-full transition-all duration-500"
               style={{
                 width: `${progress}%`,
-                background: `linear-gradient(90deg, #00D4FF, ${step.color})`,
+                background: `linear-gradient(90deg, #6E8EFB, ${step.color})`,
               }}
             />
           </div>
@@ -415,14 +416,14 @@ export default function DemoPage() {
             {/* Step card */}
             <div
               className="glass clip-corner p-6 transition-all duration-500"
-              style={{ borderColor: `${step.color}30`, boxShadow: `0 0 50px ${step.color}10` }}
+              style={{ borderColor: `${step.color}30`, boxShadow: 'none' }}
             >
               <div className="flex items-start gap-4 mb-4">
                 <div
                   className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl shrink-0"
                   style={{ background: `${step.color}18`, border: `2px solid ${step.color}45`, color: step.color }}
                 >
-                  {step.icon}
+                  <Glyph g={step.icon} />
                 </div>
                 <div>
                   <div className="flex items-center gap-3 mb-1 flex-wrap">
@@ -451,7 +452,7 @@ export default function DemoPage() {
               <button
                 onClick={() => { if (current > 0) { goTo(current - 1); setPlaying(false); } }}
                 disabled={current === 0}
-                className="text-white/40 hover:text-white disabled:opacity-20 text-sm font-mono transition-colors"
+                className="btn-ghost disabled:opacity-30"
               >
                 ← Anterior
               </button>
@@ -461,7 +462,7 @@ export default function DemoPage() {
               <button
                 onClick={() => { if (current < STEPS.length - 1) { goTo(current + 1); setPlaying(false); } }}
                 disabled={current === STEPS.length - 1}
-                className="text-white/40 hover:text-[#00D4FF] disabled:opacity-20 text-sm font-mono transition-colors"
+                className="btn-neon disabled:opacity-30"
               >
                 Siguiente →
               </button>
@@ -472,18 +473,18 @@ export default function DemoPage() {
           <div className="space-y-4">
 
             {/* Operation info */}
-            <div className="glass clip-corner p-4 border-[#00D4FF15]">
+            <div className="glass clip-corner p-4 border-[#6E8EFB15]">
               <p className="font-orbitron text-xs text-white/30 uppercase tracking-widest mb-3">
                 Operación Demo
               </p>
               <div className="space-y-2 text-xs font-mono">
                 {[
-                  { k: 'ID',        v: 'NEXUS-8821',   c: '#00D4FF' },
-                  { k: 'Monto',     v: '$25,000 USDC', c: '#F7B731' },
-                  { k: 'Ruta',      v: 'MX → BR',      c: '#9B30FF' },
-                  { k: 'Rail',      v: 'PIX',           c: '#00FF94' },
-                  { k: 'Fee',       v: '0.3% (30bps)',  c: '#FF6B35' },
-                  { k: 'Yield APY', v: '4.2%',          c: '#00FF94' },
+                  { k: 'ID',        v: 'NEXUS-8821',   c: '#6E8EFB' },
+                  { k: 'Monto',     v: '$25,000 USDC', c: '#D9A957' },
+                  { k: 'Ruta',      v: 'MX → BR',      c: '#A7B0C0' },
+                  { k: 'Rail',      v: 'PIX',           c: '#4CB98A' },
+                  { k: 'Fee',       v: '0.3% (30bps)',  c: '#C98D6B' },
+                  { k: 'Yield APY', v: '4.2%',          c: '#4CB98A' },
                 ].map(({ k, v, c }) => (
                   <div key={k} className="flex justify-between">
                     <span className="text-white/30">{k}</span>
@@ -497,7 +498,7 @@ export default function DemoPage() {
             <div>
               <p className="font-orbitron text-xs text-white/30 uppercase tracking-widest mb-3">
                 NFTs Acuñados
-                <span className="ml-2 text-[#00D4FF] text-xs">{mintedNfts.length}/3</span>
+                <span className="ml-2 text-[#6E8EFB] text-xs">{mintedNfts.length}/3</span>
               </p>
               {mintedNfts.length === 0 ? (
                 <div className="glass clip-corner p-4 text-center text-white/20 text-xs font-mono border-[#ffffff08]">
@@ -516,23 +517,23 @@ export default function DemoPage() {
             {completed && (
               <div
                 className="glass clip-corner p-5 text-center space-y-3"
-                style={{ borderColor: '#00FF9440', boxShadow: '0 0 40px rgba(0,255,148,0.12)' }}
+                style={{ borderColor: '#4CB98A40', boxShadow: 'none' }}
               >
                 <div
-                  className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center text-2xl"
-                  style={{ background: '#00FF9415', border: '2px solid #00FF9450' }}
+                  className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center text-2xl text-[#4CB98A]"
+                  style={{ background: '#4CB98A15', border: '2px solid #4CB98A50' }}
                 >
-                  🎉
+                  <Glyph g="✓" size={26} />
                 </div>
-                <p className="font-orbitron text-xs text-[#00FF94] uppercase tracking-widest">
+                <p className="font-orbitron text-xs text-[#4CB98A] uppercase tracking-widest">
                   Demo completado
                 </p>
                 <div className="grid grid-cols-2 gap-2 text-center">
                   {[
-                    { l: 'Tiempo E2E', v: '58s',    c: '#00FF94' },
-                    { l: 'Yield',      v: '+$312',   c: '#F7B731' },
-                    { l: 'Fee total',  v: '0.3%',    c: '#9B30FF' },
-                    { l: 'NFTs',       v: '3 / 3',   c: '#00D4FF' },
+                    { l: 'Tiempo E2E', v: '58s',    c: '#4CB98A' },
+                    { l: 'Yield',      v: '+$312',   c: '#D9A957' },
+                    { l: 'Fee total',  v: '0.3%',    c: '#A7B0C0' },
+                    { l: 'NFTs',       v: '3 / 3',   c: '#6E8EFB' },
                   ].map(({ l, v, c }) => (
                     <div key={l} className="glass p-2 rounded-lg">
                       <p className="font-orbitron text-base font-black" style={{ color: c }}>{v}</p>
@@ -544,7 +545,7 @@ export default function DemoPage() {
                   onClick={() => { setCompleted(false); setMintedNfts([]); goTo(0); }}
                   className="w-full btn-neon text-xs py-2"
                 >
-                  ↺ REPETIR DEMO
+                  Repetir demo
                 </button>
               </div>
             )}
@@ -552,7 +553,7 @@ export default function DemoPage() {
         </div>
 
         {/* Bottom CTAs */}
-        <div className="mt-10 glass clip-corner-lg border-[#00D4FF12] p-6">
+        <div className="mt-10 glass clip-corner-lg border-[#6E8EFB12] p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="font-orbitron text-sm font-black text-white mb-1">
@@ -565,12 +566,12 @@ export default function DemoPage() {
             <div className="flex flex-wrap gap-3">
               <Link href="/trades">
                 <button className="btn-solid-cyan text-xs py-2.5 px-6">
-                  ABRIR COMMAND CENTER
+                  Abrir centro de operaciones
                 </button>
               </Link>
               <Link href="/agents">
                 <button className="btn-neon text-xs py-2.5 px-6">
-                  VER AGENTES IA
+                  Ver agentes de IA
                 </button>
               </Link>
             </div>

@@ -59,20 +59,20 @@ export function LiveFXTicker() {
   }, []);
 
   return (
-    <div className="glass clip-corner border-[#00D4FF18] p-4">
+    <div className="glass clip-corner border-[#6E8EFB18] p-4">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-[#00D4FF12] mb-3">
-        <span className="font-orbitron text-xs text-[#F7B731] uppercase tracking-widest">
+      <div className="flex items-center justify-between pb-3 border-b border-[#6E8EFB12] mb-3">
+        <span className="font-orbitron text-xs text-[#D9A957] uppercase tracking-widest">
           FX Live — Bitso
         </span>
-        <span className="flex items-center gap-1.5 text-xs font-mono text-[#00FF94]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#00FF94] animate-pulse" />
+        <span className="flex items-center gap-1.5 text-xs font-mono text-[#4CB98A]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#4CB98A] animate-pulse" />
           live
         </span>
       </div>
 
       {/* ETH/USD row */}
-      <div className="flex items-center gap-2 mb-2.5 pb-2.5 border-b border-[#00D4FF08]">
+      <div className="flex items-center gap-2 mb-2.5 pb-2.5 border-b border-[#6E8EFB08]">
         <span className="text-base leading-none shrink-0">⟠</span>
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between">
@@ -83,7 +83,7 @@ export function LiveFXTicker() {
               </span>
               <span
                 className="text-xs font-mono font-semibold"
-                style={{ color: eth.change >= 0 ? '#00FF94' : '#FF3366' }}
+                style={{ color: eth.change >= 0 ? '#4CB98A' : '#E06A6F' }}
               >
                 {eth.change >= 0 ? '▲' : '▼'} {Math.abs(eth.change).toFixed(2)}
               </span>
@@ -95,15 +95,15 @@ export function LiveFXTicker() {
               style={{
                 width: '62%',
                 background: eth.change >= 0
-                  ? 'linear-gradient(90deg, #00D4FF44, #00D4FF)'
-                  : 'linear-gradient(90deg, #FF336644, #FF3366)',
+                  ? 'linear-gradient(90deg, #6E8EFB44, #6E8EFB)'
+                  : 'linear-gradient(90deg, #E06A6F44, #E06A6F)',
               }}
             />
           </div>
         </div>
         <span
           className="text-xs font-mono shrink-0 px-1.5 py-0.5 rounded"
-          style={{ color: '#A855F7', background: '#A855F712', border: '1px solid #A855F725' }}
+          style={{ color: '#A7B0C0', background: '#A7B0C012', border: '1px solid #A7B0C025' }}
         >
           ARB
         </span>
@@ -123,7 +123,7 @@ export function LiveFXTicker() {
                     <span className="font-orbitron text-xs font-bold text-white">{fmtRate(r.rate)}</span>
                     <span
                       className="text-xs font-mono font-semibold"
-                      style={{ color: up ? '#00FF94' : '#FF3366' }}
+                      style={{ color: up ? '#4CB98A' : '#E06A6F' }}
                     >
                       {up ? '▲' : '▼'} {Math.abs(r.change).toFixed(2)}
                     </span>
@@ -135,15 +135,15 @@ export function LiveFXTicker() {
                     style={{
                       width: `${40 + Math.random() * 40}%`,
                       background: up
-                        ? 'linear-gradient(90deg, #00FF9444, #00FF94)'
-                        : 'linear-gradient(90deg, #FF336644, #FF3366)',
+                        ? 'linear-gradient(90deg, #4CB98A44, #4CB98A)'
+                        : 'linear-gradient(90deg, #E06A6F44, #E06A6F)',
                     }}
                   />
                 </div>
               </div>
               <span
                 className="text-xs font-mono shrink-0 px-1.5 py-0.5 rounded"
-                style={{ color: '#00D4FF', background: '#00D4FF12', border: '1px solid #00D4FF25' }}
+                style={{ color: '#6E8EFB', background: '#6E8EFB12', border: '1px solid #6E8EFB25' }}
               >
                 {r.rail}
               </span>
@@ -153,7 +153,7 @@ export function LiveFXTicker() {
       </div>
 
       {/* Footer: last update */}
-      <div className="flex items-center justify-between mt-3 pt-2 border-t border-[#00D4FF08]">
+      <div className="flex items-center justify-between mt-3 pt-2 border-t border-[#6E8EFB08]">
         <p className="text-white/20 text-xs font-mono">vía Bitso Business API</p>
         <p className="text-white/25 text-xs font-mono">
           {lastUpdate ? `↻ ${lastUpdate}` : ''}

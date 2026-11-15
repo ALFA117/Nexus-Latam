@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useAgentEvents }      from '../hooks/useAgentEvents';
+import { Glyph } from './Icon';
 
 interface AgentStatus {
   name:     string;
@@ -15,11 +16,11 @@ interface AgentStatus {
 }
 
 const INITIAL: AgentStatus[] = [
-  { name: 'NexusRouter',     role: 'Orquestador',    status: 'IDLE',    lastOp: 'Ruta MX→BR calculada',    opsCount: 48,  color: '#00D4FF', icon: '⬡', load: 22 },
-  { name: 'ComplianceAgent', role: 'KYC / AML',      status: 'RUNNING', lastOp: 'Verificando RFC...',       opsCount: 143, color: '#9B30FF', icon: '◈', load: 78 },
-  { name: 'TradeAgent',      role: 'Cartas Crédito', status: 'IDLE',    lastOp: 'LC-NFT #8821 acuñado',    opsCount: 92,  color: '#F7B731', icon: '◆', load: 35 },
-  { name: 'YieldAgent',      role: 'Aave V3 DeFi',   status: 'RUNNING', lastOp: 'Rebalanceando posición', opsCount: 206, color: '#00FF94', icon: '⬡', load: 61 },
-  { name: 'AuditAgent',      role: 'Auditoría',      status: 'IDLE',    lastOp: 'Bundle #42 sellado',       opsCount: 42,  color: '#FF6B35', icon: '◉', load: 14 },
+  { name: 'NexusRouter',     role: 'Orquestador',    status: 'IDLE',    lastOp: 'Ruta MX→BR calculada',    opsCount: 48,  color: '#6E8EFB', icon: '⬡', load: 22 },
+  { name: 'ComplianceAgent', role: 'KYC / AML',      status: 'RUNNING', lastOp: 'Verificando RFC...',       opsCount: 143, color: '#A7B0C0', icon: '◈', load: 78 },
+  { name: 'TradeAgent',      role: 'Cartas Crédito', status: 'IDLE',    lastOp: 'LC-NFT #8821 acuñado',    opsCount: 92,  color: '#D9A957', icon: '◆', load: 35 },
+  { name: 'YieldAgent',      role: 'Aave V3 DeFi',   status: 'RUNNING', lastOp: 'Rebalanceando posición', opsCount: 206, color: '#4CB98A', icon: '⬡', load: 61 },
+  { name: 'AuditAgent',      role: 'Auditoría',      status: 'IDLE',    lastOp: 'Bundle #42 sellado',       opsCount: 42,  color: '#C98D6B', icon: '◉', load: 14 },
 ];
 
 const OPS_MESSAGES: Record<string, string[]> = {
@@ -39,16 +40,16 @@ interface LiveEvent {
 }
 
 const ALL_EVENTS = [
-  { agent: 'NexusRouter',     color: '#00D4FF', msg: 'LC $8,200 MX→CO enrutado via PSE' },
-  { agent: 'ComplianceAgent', color: '#9B30FF', msg: 'KYC score 912 · PREMIUM · acuñado NC-91234' },
-  { agent: 'TradeAgent',      color: '#F7B731', msg: 'Escrow 0xf3a1... fondado · 15,000 USDC' },
-  { agent: 'YieldAgent',      color: '#00FF94', msg: 'APY 4.2% activo · $15,000 en Aave V3' },
-  { agent: 'AuditAgent',      color: '#FF6B35', msg: 'Bundle #42: 499/500 txs · casi lleno' },
-  { agent: 'TradeAgent',      color: '#F7B731', msg: 'LC-NFT #8822 acuñado · mercado secundario' },
-  { agent: 'NexusRouter',     color: '#00D4FF', msg: 'SETTLED en 54s · $8,200 via PSE liquidado' },
-  { agent: 'ComplianceAgent', color: '#9B30FF', msg: 'OFAC check OK · 0 coincidencias' },
-  { agent: 'YieldAgent',      color: '#00FF94', msg: '+$87 USDC distribuido al seller 0x1a2b...' },
-  { agent: 'AuditAgent',      color: '#FF6B35', msg: 'Bundle #42 sellado · Merkle 0xabc123...' },
+  { agent: 'NexusRouter',     color: '#6E8EFB', msg: 'LC $8,200 MX→CO enrutado via PSE' },
+  { agent: 'ComplianceAgent', color: '#A7B0C0', msg: 'KYC score 912 · PREMIUM · acuñado NC-91234' },
+  { agent: 'TradeAgent',      color: '#D9A957', msg: 'Escrow 0xf3a1... fondado · 15,000 USDC' },
+  { agent: 'YieldAgent',      color: '#4CB98A', msg: 'APY 4.2% activo · $15,000 en Aave V3' },
+  { agent: 'AuditAgent',      color: '#C98D6B', msg: 'Bundle #42: 499/500 txs · casi lleno' },
+  { agent: 'TradeAgent',      color: '#D9A957', msg: 'LC-NFT #8822 acuñado · mercado secundario' },
+  { agent: 'NexusRouter',     color: '#6E8EFB', msg: 'SETTLED en 54s · $8,200 via PSE liquidado' },
+  { agent: 'ComplianceAgent', color: '#A7B0C0', msg: 'OFAC check OK · 0 coincidencias' },
+  { agent: 'YieldAgent',      color: '#4CB98A', msg: '+$87 USDC distribuido al seller 0x1a2b...' },
+  { agent: 'AuditAgent',      color: '#C98D6B', msg: 'Bundle #42 sellado · Merkle 0xabc123...' },
 ];
 
 function nowTs() {
@@ -56,11 +57,11 @@ function nowTs() {
 }
 
 const AGENT_COLOR: Record<string, string> = {
-  NexusRouter:     '#00D4FF',
-  ComplianceAgent: '#9B30FF',
-  TradeAgent:      '#F7B731',
-  YieldAgent:      '#00FF94',
-  AuditAgent:      '#FF6B35',
+  NexusRouter:     '#6E8EFB',
+  ComplianceAgent: '#A7B0C0',
+  TradeAgent:      '#D9A957',
+  YieldAgent:      '#4CB98A',
+  AuditAgent:      '#C98D6B',
 };
 
 export function AgentStatusPanel() {
@@ -76,7 +77,7 @@ export function AgentStatusPanel() {
   useEffect(() => {
     if (!sseEvents.length) return;
     const latest = sseEvents[0];
-    const color  = AGENT_COLOR[latest.agent] ?? '#00D4FF';
+    const color  = AGENT_COLOR[latest.agent] ?? '#6E8EFB';
     setFeed(prev => [
       { agent: latest.agent, color, msg: latest.message, id: String(latest.ts), ts: nowTs() },
       ...prev.slice(0, 6),
@@ -118,15 +119,15 @@ export function AgentStatusPanel() {
   }, [sseConnected]);
 
   return (
-    <div className="glass clip-corner border-[#00D4FF18] p-4 space-y-1">
+    <div className="glass clip-corner border-[#6E8EFB18] p-4 space-y-1">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-[#00D4FF12]">
+      <div className="flex items-center justify-between pb-3 border-b border-[#6E8EFB12]">
         <span className="font-orbitron text-xs text-white/50 uppercase tracking-widest">
           Agent Monitor
         </span>
         <div className="flex items-center gap-1.5">
           <span className={`status-dot ${sseConnected ? 'status-online' : 'status-warning'}`} />
-          <span className={`text-xs font-mono ${sseConnected ? 'text-[#00FF94]' : 'text-[#F7B731]'}`}>
+          <span className={`text-xs font-mono ${sseConnected ? 'text-[#4CB98A]' : 'text-[#D9A957]'}`}>
             {sseConnected ? '5 / 5 online · SSE' : '5 / 5 online · sim'}
           </span>
         </div>
@@ -141,7 +142,7 @@ export function AgentStatusPanel() {
               className="w-8 h-8 rounded-lg flex items-center justify-center text-sm shrink-0 mt-0.5"
               style={{ background: `${a.color}18`, border: `1px solid ${a.color}35`, color: a.color }}
             >
-              {a.icon}
+              <Glyph g={a.icon} />
             </div>
 
             <div className="flex-1 min-w-0">
@@ -153,11 +154,11 @@ export function AgentStatusPanel() {
                 <div className="flex items-center gap-1.5">
                   <div
                     className={`w-1.5 h-1.5 rounded-full ${a.status === 'RUNNING' ? 'animate-pulse' : ''}`}
-                    style={{ background: a.status === 'RUNNING' ? a.color : a.status === 'ERROR' ? '#FF3366' : '#00FF94' }}
+                    style={{ background: a.status === 'RUNNING' ? a.color : a.status === 'ERROR' ? '#E06A6F' : '#4CB98A' }}
                   />
                   <span
                     className="text-xs font-mono"
-                    style={{ color: a.status === 'RUNNING' ? a.color : a.status === 'ERROR' ? '#FF3366' : '#00FF94' }}
+                    style={{ color: a.status === 'RUNNING' ? a.color : a.status === 'ERROR' ? '#E06A6F' : '#4CB98A' }}
                   >
                     {a.status}
                   </span>
@@ -177,7 +178,7 @@ export function AgentStatusPanel() {
                   style={{
                     width: `${a.load}%`,
                     background: a.load > 70
-                      ? `linear-gradient(90deg, ${a.color}88, #FF3366)`
+                      ? `linear-gradient(90deg, ${a.color}88, #E06A6F)`
                       : `linear-gradient(90deg, ${a.color}66, ${a.color})`,
                   }}
                 />
@@ -196,12 +197,12 @@ export function AgentStatusPanel() {
       ))}
 
       {/* Live event feed */}
-      <div className="mt-3 pt-3 border-t border-[#00D4FF08]">
+      <div className="mt-3 pt-3 border-t border-[#6E8EFB08]">
         <div className="flex items-center justify-between mb-2">
           <span className="font-orbitron text-xs text-white/30 uppercase tracking-widest">Live Feed</span>
           <span className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00FF94] animate-pulse" />
-            <span className="text-[#00FF94] text-xs font-mono">live</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#4CB98A] animate-pulse" />
+            <span className="text-[#4CB98A] text-xs font-mono">live</span>
           </span>
         </div>
         <div className="space-y-1.5 max-h-[140px] overflow-hidden">

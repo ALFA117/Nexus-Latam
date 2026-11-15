@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useCallback } from 'react';
+import { Glyph } from './Icon';
 
 type ToastType = 'success' | 'error' | 'info' | 'warning';
 
@@ -22,10 +23,10 @@ export function useToast() {
 }
 
 const STYLE: Record<ToastType, { border: string; text: string; bg: string; icon: string }> = {
-  success: { border: '#00FF94', text: '#00FF94', bg: 'rgba(0,255,148,0.08)',   icon: '✓' },
-  error:   { border: '#FF3366', text: '#FF3366', bg: 'rgba(255,51,102,0.08)',  icon: '✕' },
-  info:    { border: '#00D4FF', text: '#00D4FF', bg: 'rgba(0,212,255,0.08)',   icon: '◈' },
-  warning: { border: '#F7B731', text: '#F7B731', bg: 'rgba(247,183,49,0.08)', icon: '⚠' },
+  success: { border: '#4CB98A', text: '#4CB98A', bg: 'rgba(76,185,138,0.08)',   icon: '✓' },
+  error:   { border: '#E06A6F', text: '#E06A6F', bg: 'rgba(224,106,111,0.08)',  icon: '✕' },
+  info:    { border: '#6E8EFB', text: '#6E8EFB', bg: 'rgba(110,142,251,0.08)',   icon: '◈' },
+  warning: { border: '#D9A957', text: '#D9A957', bg: 'rgba(217,169,87,0.08)', icon: '⚠' },
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
@@ -55,7 +56,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               style={{
                 background:  s.bg,
                 border:      `1px solid ${s.border}50`,
-                boxShadow:   `0 0 24px ${s.border}18, 0 4px 20px rgba(0,0,0,0.4)`,
+                boxShadow:   'none',
                 animation:   'toastIn 0.3s ease forwards',
                 backdropFilter: 'blur(12px)',
               }}
@@ -64,7 +65,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 className="font-orbitron font-black text-base leading-none mt-0.5 shrink-0"
                 style={{ color: s.text }}
               >
-                {s.icon}
+                <Glyph g={s.icon} />
               </span>
               <div className="min-w-0">
                 <p

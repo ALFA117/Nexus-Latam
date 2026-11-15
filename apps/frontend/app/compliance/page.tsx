@@ -8,6 +8,8 @@ import { useComplianceStatus }    from '../../hooks/useContracts';
 import { Navbar }                 from '../../components/Navbar';
 import { FadeIn, ScaleIn }        from '../../components/FadeIn';
 import Link                       from 'next/link';
+import { Glyph } from '../../components/Icon';
+import { DemoBadge } from '../../components/DemoBadge';
 
 const SAMPLE_WALLETS = [
   { addr: '0x1a2b3c4d...', country: 'MX', tier: 'VERIFIED', score: 891 },
@@ -16,9 +18,9 @@ const SAMPLE_WALLETS = [
 ];
 
 const TIER_META: Record<string, { color: string; icon: string; desc: string }> = {
-  BASIC:    { color: '#F7B731', icon: '◆', desc: 'KYC nivel básico. Ops ≤$5K' },
-  VERIFIED: { color: '#00D4FF', icon: '◈', desc: 'KYC completo. Sin límite.' },
-  PREMIUM:  { color: '#00FF94', icon: '⬡', desc: 'Due diligence avanzado.' },
+  BASIC:    { color: '#D9A957', icon: '◆', desc: 'KYC nivel básico. Ops ≤$5K' },
+  VERIFIED: { color: '#6E8EFB', icon: '◈', desc: 'KYC completo. Sin límite.' },
+  PREMIUM:  { color: '#4CB98A', icon: '⬡', desc: 'Due diligence avanzado.' },
 };
 
 export default function CompliancePage() {
@@ -57,28 +59,25 @@ export default function CompliancePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
       <Navbar />
 
       <div className="page-inner px-4 sm:px-6 max-w-5xl mx-auto">
         {/* Header */}
-        <div className="py-8 border-b border-[#9B30FF20]">
-          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#9B30FF] transition-colors">
-            ← NEXUS LATAM
+        <div className="py-8 border-b border-[#A7B0C020]">
+          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#A7B0C0] transition-colors">
+            ← Inicio
           </Link>
           <div className="flex flex-wrap items-end justify-between gap-3 mt-1">
             <div>
-              <h1 className="font-orbitron text-2xl font-black">
-                COMPLIANCE <span className="text-[#9B30FF]">REGISTRY</span>
+              <h1 className="font-orbitron text-3xl sm:text-4xl text-[#E8EAEE]">
+                Registro de cumplimiento
               </h1>
               <p className="text-white/40 text-xs font-mono mt-1">
                 KYC/AML on-chain · ComplianceNFT · Arbitrum Sepolia
               </p>
             </div>
-            <div className="flex items-center gap-2 text-xs font-mono text-[#9B30FF]">
-              <span className="w-2 h-2 rounded-full bg-[#9B30FF] pulse-cyan" />
-              ComplianceAgent online
-            </div>
+            <DemoBadge label="KYC simulado, sin consulta real" />
           </div>
         </div>
 
@@ -90,7 +89,7 @@ export default function CompliancePage() {
               className="glass clip-corner-sm p-3 flex items-center gap-3 h-full"
               style={{ borderColor: `${meta.color}25` }}
             >
-              <span className="text-xl" style={{ color: meta.color }}>{meta.icon}</span>
+              <span className="text-xl" style={{ color: meta.color }}><Glyph g={meta.icon} /></span>
               <div>
                 <p className="font-orbitron text-xs font-bold" style={{ color: meta.color }}>{tier}</p>
                 <p className="text-white/35 text-xs font-mono">{meta.desc}</p>
@@ -103,27 +102,27 @@ export default function CompliancePage() {
         {/* On-chain status — visible only when wallet is connected */}
         {isConnected && (
           <FadeIn>
-          <div className="glass clip-corner border-[#9B30FF30] p-5 mb-6">
+          <div className="glass clip-corner border-[#A7B0C030] p-5 mb-6">
             <div className="flex items-center justify-between mb-4">
-              <p className="font-orbitron text-xs text-[#9B30FF] uppercase tracking-widest">
+              <p className="font-orbitron text-xs text-[#A7B0C0] uppercase tracking-widest">
                 Tu Estado On-Chain
               </p>
-              <span className="flex items-center gap-1.5 text-xs font-mono text-[#00FF9480]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00FF94]" />
+              <span className="flex items-center gap-1.5 text-xs font-mono text-[#4CB98A80]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4CB98A]" />
                 Arbitrum Sepolia
               </span>
             </div>
             {compLoading ? (
               <div className="flex items-center gap-2 text-white/40 text-xs font-mono">
-                <span className="w-3 h-3 border border-[#9B30FF] border-t-transparent rounded-full animate-spin" />
+                <span className="w-3 h-3 border border-[#A7B0C0] border-t-transparent rounded-full animate-spin" />
                 Leyendo contrato...
               </div>
             ) : score !== undefined ? (
               <div className="grid grid-cols-3 gap-4 text-center">
                 {[
-                  { label: 'Score',    value: String(score),                                 color: TIER_META[tier ?? 'BASIC']?.color ?? '#9B30FF' },
-                  { label: 'Tier',     value: tier ?? 'UNKNOWN',                             color: TIER_META[tier ?? 'BASIC']?.color ?? '#9B30FF' },
-                  { label: 'Estado',   value: compliant ? 'COMPLIANT' : 'NON-COMP',          color: compliant ? '#00FF94' : '#FF3366' },
+                  { label: 'Score',    value: String(score),                                 color: TIER_META[tier ?? 'BASIC']?.color ?? '#A7B0C0' },
+                  { label: 'Tier',     value: tier ?? 'UNKNOWN',                             color: TIER_META[tier ?? 'BASIC']?.color ?? '#A7B0C0' },
+                  { label: 'Estado',   value: compliant ? 'COMPLIANT' : 'NON-COMP',          color: compliant ? '#4CB98A' : '#E06A6F' },
                 ].map(s => (
                   <div key={s.label} className="glass clip-corner-sm p-3" style={{ borderColor: `${s.color}20` }}>
                     <p className="font-orbitron text-lg font-black" style={{ color: s.color }}>{s.value}</p>
@@ -141,7 +140,7 @@ export default function CompliancePage() {
         )}
 
         {/* Search box */}
-        <div className="glass clip-corner p-6 mb-6 border-[#9B30FF25] relative overflow-hidden">
+        <div className="glass clip-corner p-6 mb-6 border-[#A7B0C025] relative overflow-hidden">
           {/* Scan animation while loading */}
           {loading && <div className="scan-line-anim" />}
 
@@ -151,7 +150,7 @@ export default function CompliancePage() {
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <input
-                className="w-full bg-[#060D17] border border-[#9B30FF33] rounded-lg px-4 py-3 text-[#9B30FF] text-sm placeholder-white/20 focus:outline-none focus:border-[#9B30FF] font-mono transition-colors"
+                className="w-full bg-[#0B0D11] border border-[#A7B0C033] rounded-lg px-4 py-3 text-[#A7B0C0] text-sm placeholder-white/20 focus:outline-none focus:border-[#A7B0C0] font-mono transition-colors"
                 placeholder="0x... wallet address"
                 value={address}
                 onChange={e => setAddress(e.target.value)}
@@ -159,7 +158,7 @@ export default function CompliancePage() {
               />
               {loading && (
                 <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                  <div className="w-4 h-4 border-2 border-[#9B30FF] border-t-transparent rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-[#A7B0C0] border-t-transparent rounded-full animate-spin" />
                 </div>
               )}
             </div>
@@ -167,14 +166,14 @@ export default function CompliancePage() {
               onClick={() => lookup()}
               disabled={loading || !address}
               className="btn-solid-cyan disabled:opacity-40 text-sm px-6 shrink-0 transition-all"
-              style={{ background: loading ? '#9B30FF80' : '#9B30FF', borderColor: '#9B30FF', color: '#fff' }}
+              style={{ background: loading ? '#A7B0C080' : '#A7B0C0', borderColor: '#A7B0C0', color: '#fff' }}
             >
               {loading ? (
                 <span className="flex items-center gap-2">
                   <span className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   Verificando KYC...
                 </span>
-              ) : 'VERIFICAR KYC'}
+              ) : 'Verificar KYC'}
             </button>
           </div>
 
@@ -209,7 +208,7 @@ export default function CompliancePage() {
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-mono text-xs text-white/50 truncate">{w.addr}</span>
                     <span className="font-orbitron text-xs font-bold" style={{ color: meta.color }}>
-                      {meta.icon} {w.tier}
+                      <Glyph g={meta.icon} /> {w.tier}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">

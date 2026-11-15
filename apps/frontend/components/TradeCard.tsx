@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { Glyph } from './Icon';
 
 interface Trade {
   id:             string;
@@ -18,11 +19,11 @@ interface Trade {
 }
 
 const STATE_COLOR: Record<string, string> = {
-  PENDING:   '#F7B731',
-  FUNDED:    '#00D4FF',
-  DELIVERED: '#00E5FF',
-  SETTLED:   '#00FF94',
-  DISPUTED:  '#FF3366',
+  PENDING:   '#D9A957',
+  FUNDED:    '#6E8EFB',
+  DELIVERED: '#6E8EFB',
+  SETTLED:   '#4CB98A',
+  DISPUTED:  '#E06A6F',
 };
 
 const STATE_ICON: Record<string, string> = {
@@ -53,7 +54,7 @@ export function TradeCard({ trade }: { trade: Trade; stateColors?: Record<string
           {/* Header */}
           <div className="flex items-start justify-between mb-4">
             <div>
-              <p className="font-orbitron text-sm font-black text-white group-hover:text-[#00D4FF] transition-colors">
+              <p className="font-orbitron text-sm font-black text-white group-hover:text-[#6E8EFB] transition-colors">
                 {trade.id}
               </p>
               {trade.country && (
@@ -66,7 +67,7 @@ export function TradeCard({ trade }: { trade: Trade; stateColors?: Record<string
               className="flex items-center gap-1.5 clip-corner-sm px-2 py-1"
               style={{ background: `${color}15`, border: `1px solid ${color}35` }}
             >
-              <span style={{ color }} className="text-xs">{icon}</span>
+              <span style={{ color }} className="text-xs"><Glyph g={icon} /></span>
               <span className="font-orbitron text-xs font-bold" style={{ color }}>
                 {trade.state}
               </span>
@@ -86,25 +87,25 @@ export function TradeCard({ trade }: { trade: Trade; stateColors?: Record<string
             {trade.nft && (
               <div className="flex justify-between">
                 <span className="text-white/30 font-mono">LC-NFT</span>
-                <span className="font-mono text-[#9B30FF] font-semibold">{trade.nft}</span>
+                <span className="font-mono text-[#A7B0C0] font-semibold">{trade.nft}</span>
               </div>
             )}
             {trade.lcNFT && (
               <div className="flex justify-between">
                 <span className="text-white/30 font-mono">LC-NFT</span>
-                <span className="font-mono text-[#9B30FF] font-semibold">{trade.lcNFT}</span>
+                <span className="font-mono text-[#A7B0C0] font-semibold">{trade.lcNFT}</span>
               </div>
             )}
             {trade.yieldAPY && (
               <div className="flex justify-between">
                 <span className="text-white/30 font-mono">Yield APY</span>
-                <span className="font-mono text-[#00FF94] font-semibold">{trade.yieldAPY}</span>
+                <span className="font-mono text-[#4CB98A] font-semibold">{trade.yieldAPY}</span>
               </div>
             )}
             {trade.time && trade.time !== '--' && (
               <div className="flex justify-between">
                 <span className="text-white/30 font-mono">Settlement</span>
-                <span className="font-mono font-bold" style={{ color: '#00FF94' }}>{trade.time}</span>
+                <span className="font-mono font-bold" style={{ color: '#4CB98A' }}>{trade.time}</span>
               </div>
             )}
           </div>

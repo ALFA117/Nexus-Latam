@@ -5,6 +5,8 @@ import { Navbar }          from '../../components/Navbar';
 import { FadeIn, ScaleIn } from '../../components/FadeIn';
 import { useVaultStats }   from '../../hooks/useContracts';
 import Link                from 'next/link';
+import { Glyph } from '../../components/Icon';
+import { DemoBadge } from '../../components/DemoBadge';
 
 /* ── Mock positions ──────────────────────────────────────────────── */
 const POSITIONS = [
@@ -15,11 +17,11 @@ const POSITIONS = [
 ];
 
 const HISTORY = [
-  { date: '2026-05-26', event: 'Yield distribuido',   trade: 'NEXUS-8821', amount: '+$312',  color: '#00FF94' },
-  { date: '2026-05-25', event: 'Depósito Aave V3',    trade: 'NEXUS-8820', amount: '$12,500', color: '#00D4FF' },
-  { date: '2026-05-24', event: 'Yield distribuido',   trade: 'NEXUS-8818', amount: '+$1,180', color: '#00FF94' },
-  { date: '2026-05-23', event: 'Rebalanceo posición', trade: 'NEXUS-8820', amount: 'APY 4.1%',color: '#F7B731' },
-  { date: '2026-05-22', event: 'Yield distribuido',   trade: 'NEXUS-8816', amount: '+$208',   color: '#00FF94' },
+  { date: '2026-05-26', event: 'Yield distribuido',   trade: 'NEXUS-8821', amount: '+$312',  color: '#4CB98A' },
+  { date: '2026-05-25', event: 'Depósito Aave V3',    trade: 'NEXUS-8820', amount: '$12,500', color: '#6E8EFB' },
+  { date: '2026-05-24', event: 'Yield distribuido',   trade: 'NEXUS-8818', amount: '+$1,180', color: '#4CB98A' },
+  { date: '2026-05-23', event: 'Rebalanceo posición', trade: 'NEXUS-8820', amount: 'APY 4.1%',color: '#D9A957' },
+  { date: '2026-05-22', event: 'Yield distribuido',   trade: 'NEXUS-8816', amount: '+$208',   color: '#4CB98A' },
 ];
 
 function AnimatedValue({ value, prefix = '' }: { value: number; prefix?: string }) {
@@ -60,8 +62,8 @@ function YieldSimulator() {
   const effectiveRate         = principal > 0 ? (yieldAmt / principal) * 100 : 0;
 
   return (
-    <div className="glass clip-corner border-[#00FF9420] p-5">
-      <p className="font-orbitron text-xs text-[#00FF94] uppercase tracking-widest mb-4">
+    <div className="glass clip-corner border-[#4CB98A20] p-5">
+      <p className="font-orbitron text-xs text-[#4CB98A] uppercase tracking-widest mb-4">
         Simulador de Rendimiento
       </p>
 
@@ -74,7 +76,7 @@ function YieldSimulator() {
         value={amount}
         onChange={e => setAmount(e.target.value)}
         placeholder="10000"
-        className="w-full bg-[#060D17] border border-[#00FF9422] focus:border-[#00FF9466] rounded-lg px-3 py-2.5 text-[#00FF94] text-sm placeholder-white/15 focus:outline-none font-mono transition-colors mb-4"
+        className="w-full bg-[#0B0D11] border border-[#4CB98A22] focus:border-[#4CB98A66] rounded-lg px-3 py-2.5 text-[#4CB98A] text-sm placeholder-white/15 focus:outline-none font-mono transition-colors mb-4"
       />
 
       {/* Duration tabs */}
@@ -86,9 +88,9 @@ function YieldSimulator() {
             onClick={() => setDurIdx(i)}
             className="flex-1 py-1.5 text-xs font-orbitron font-bold rounded transition-all"
             style={{
-              background: durIdx === i ? '#00FF9420' : 'transparent',
-              color:      durIdx === i ? '#00FF94' : 'rgba(255,255,255,0.3)',
-              border:     `1px solid ${durIdx === i ? '#00FF9440' : 'rgba(255,255,255,0.08)'}`,
+              background: durIdx === i ? '#4CB98A20' : 'transparent',
+              color:      durIdx === i ? '#4CB98A' : 'rgba(255,255,255,0.3)',
+              border:     `1px solid ${durIdx === i ? '#4CB98A40' : 'rgba(255,255,255,0.08)'}`,
             }}
           >
             {d.label}
@@ -99,28 +101,28 @@ function YieldSimulator() {
       {/* Result */}
       <div
         className="clip-corner-sm p-4 space-y-2"
-        style={{ background: 'rgba(0,255,148,0.05)', border: '1px solid rgba(0,255,148,0.2)' }}
+        style={{ background: 'rgba(76,185,138,0.05)', border: '1px solid rgba(76,185,138,0.2)' }}
       >
         <div className="flex justify-between text-xs font-mono">
           <span className="text-white/40">APY</span>
-          <span className="text-[#00D4FF] font-bold">{apy}%</span>
+          <span className="text-[#6E8EFB] font-bold">{apy}%</span>
         </div>
         <div className="flex justify-between text-xs font-mono">
           <span className="text-white/40">Yield total</span>
-          <span className="text-[#00FF94] font-bold">+${yieldAmt.toFixed(2)}</span>
+          <span className="text-[#4CB98A] font-bold">+${yieldAmt.toFixed(2)}</span>
         </div>
         <div className="flex justify-between text-xs font-mono">
           <span className="text-white/40">Tu parte (80%)</span>
-          <span className="text-[#00FF94] font-bold">+${sellerYield.toFixed(2)}</span>
+          <span className="text-[#4CB98A] font-bold">+${sellerYield.toFixed(2)}</span>
         </div>
         <div className="flex justify-between text-xs font-mono">
           <span className="text-white/40">Protocolo (20%)</span>
-          <span className="text-[#9B30FF]">${protocolYield.toFixed(2)}</span>
+          <span className="text-[#A7B0C0]">${protocolYield.toFixed(2)}</span>
         </div>
-        <div className="pt-2 border-t border-[#00FF9420]">
+        <div className="pt-2 border-t border-[#4CB98A20]">
           <div className="flex justify-between">
             <span className="text-white/40 text-xs font-mono">Return efectivo</span>
-            <span className="font-orbitron text-sm font-black text-[#00FF94]">
+            <span className="font-orbitron text-sm font-black text-[#4CB98A]">
               {effectiveRate.toFixed(3)}%
             </span>
           </div>
@@ -143,38 +145,35 @@ export default function YieldPage() {
   const displayAPY = apyPct  ?? avgAPY;
 
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
       <Navbar />
 
       <div className="page-inner px-4 sm:px-6 max-w-6xl mx-auto">
         {/* Header */}
-        <div className="py-8 border-b border-[#00FF9420]">
-          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#00FF94] transition-colors">
-            ← NEXUS LATAM
+        <div className="py-8 border-b border-[#4CB98A20]">
+          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#4CB98A] transition-colors">
+            ← Inicio
           </Link>
           <div className="flex flex-wrap items-end justify-between gap-3 mt-1">
             <div>
-              <h1 className="font-orbitron text-2xl font-black">
-                YIELD <span className="text-[#00FF94]">VAULT</span>
+              <h1 className="font-orbitron text-3xl sm:text-4xl text-[#E8EAEE]">
+                Yield vault
               </h1>
               <p className="text-white/40 text-xs font-mono mt-1">
                 Aave V3 · Arbitrum · NexusVault.sol
               </p>
             </div>
-            <span className="flex items-center gap-1.5 text-xs font-mono text-[#00FF94]">
-              <span className="status-dot status-online" />
-              YieldAgent online
-            </span>
+            <DemoBadge label="Vault de ejemplo, contrato sin desplegar" />
           </div>
         </div>
 
         {/* KPI strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 py-6">
           {[
-            { label: 'TVL en Escrow',    icon: '⬡', value: displayTVL,    prefix: '$', suffix: ' USDC', color: '#00FF94' },
-            { label: 'Yield Total',      icon: '📈', value: totalEarned, prefix: '$', suffix: ' USDC', color: '#F7B731' },
-            { label: 'APY Promedio',     icon: '⚡', value: null,  display: vaultLoading ? '...' : `${displayAPY.toFixed(1)}%`,   color: '#00D4FF' },
-            { label: 'Posiciones activas',icon: '◉', value: null, display: `${activePositions}`,        color: '#9B30FF' },
+            { label: 'TVL en Escrow',    icon: '⬡', value: displayTVL,    prefix: '$', suffix: ' USDC', color: '#4CB98A' },
+            { label: 'Yield Total',      icon: '📈', value: totalEarned, prefix: '$', suffix: ' USDC', color: '#D9A957' },
+            { label: 'APY Promedio',     icon: '⚡', value: null,  display: vaultLoading ? '...' : `${displayAPY.toFixed(1)}%`,   color: '#6E8EFB' },
+            { label: 'Posiciones activas',icon: '◉', value: null, display: `${activePositions}`,        color: '#A7B0C0' },
           ].map((k, i) => (
             <ScaleIn key={k.label} delay={i * 0.07}>
             <div className="glass clip-corner p-4 h-full" style={{ borderColor: `${k.color}22` }}>
@@ -183,7 +182,7 @@ export default function YieldPage() {
                   className="w-9 h-9 rounded-lg flex items-center justify-center text-base"
                   style={{ background: `${k.color}15`, border: `1px solid ${k.color}30` }}
                 >
-                  {k.icon}
+                  <Glyph g={k.icon} />
                 </div>
                 <p className="text-white/35 text-xs font-mono">{k.label}</p>
               </div>
@@ -197,21 +196,21 @@ export default function YieldPage() {
         </div>
 
         {/* How yield works */}
-        <div className="glass clip-corner-lg border-[#00FF9420] p-5 mb-6">
-          <p className="font-orbitron text-xs text-[#00FF94] uppercase tracking-widest mb-3">
+        <div className="glass clip-corner-lg border-[#4CB98A20] p-5 mb-6">
+          <p className="font-orbitron text-xs text-[#4CB98A] uppercase tracking-widest mb-3">
             Flujo del Yield
           </p>
           <div className="flex flex-wrap items-center gap-2 text-sm font-mono">
             {[
-              { t: 'Fondos en escrow',   c: '#00D4FF' },
+              { t: 'Fondos en escrow',   c: '#6E8EFB' },
               { t: '→', c: '#ffffff20' },
-              { t: 'NexusVault.deposit()', c: '#F7B731' },
+              { t: 'NexusVault.deposit()', c: '#D9A957' },
               { t: '→', c: '#ffffff20' },
-              { t: 'Aave V3 pool',       c: '#00FF94' },
+              { t: 'Aave V3 pool',       c: '#4CB98A' },
               { t: '→', c: '#ffffff20' },
-              { t: '4.2% APY',           c: '#00FF94' },
+              { t: '4.2% APY',           c: '#4CB98A' },
               { t: '→', c: '#ffffff20' },
-              { t: 'Settlement: 80% seller + 20% protocolo', c: '#9B30FF' },
+              { t: 'Settlement: 80% seller + 20% protocolo', c: '#A7B0C0' },
             ].map((s, i) => (
               <span key={i} className="font-semibold" style={{ color: s.c }}>{s.t}</span>
             ))}
@@ -238,19 +237,19 @@ export default function YieldPage() {
                   <div
                     className="glass clip-corner p-4 card-hover transition-all"
                     style={{
-                      borderColor:  isOpen ? '#00FF9440' : '#00FF9415',
-                      boxShadow:    isOpen ? '0 0 30px rgba(0,255,148,0.08)' : 'none',
+                      borderColor:  isOpen ? '#4CB98A40' : '#4CB98A15',
+                      boxShadow:    isOpen ? 'none' : 'none',
                     }}
                   >
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-3">
-                        <span className="font-orbitron text-sm font-black text-[#00FF94]">{p.tradeId}</span>
+                        <span className="font-orbitron text-sm font-black text-[#4CB98A]">{p.tradeId}</span>
                         <span
                           className="clip-corner-sm text-xs font-mono px-2 py-0.5"
                           style={{
-                            color:      isActive ? '#00D4FF' : '#00FF94',
-                            background: isActive ? '#00D4FF15' : '#00FF9415',
-                            border:     `1px solid ${isActive ? '#00D4FF30' : '#00FF9430'}`,
+                            color:      isActive ? '#6E8EFB' : '#4CB98A',
+                            background: isActive ? '#6E8EFB15' : '#4CB98A15',
+                            border:     `1px solid ${isActive ? '#6E8EFB30' : '#4CB98A30'}`,
                           }}
                         >
                           {p.state}
@@ -266,15 +265,15 @@ export default function YieldPage() {
                       </div>
                       <div>
                         <p className="text-white/30 text-xs font-mono">APY</p>
-                        <p className="font-orbitron text-sm font-bold text-[#00D4FF]">{p.apy}%</p>
+                        <p className="font-orbitron text-sm font-bold text-[#6E8EFB]">{p.apy}%</p>
                       </div>
                       <div>
                         <p className="text-white/30 text-xs font-mono">Yield</p>
-                        <p className="font-orbitron text-sm font-bold text-[#00FF94]">+${p.earned}</p>
+                        <p className="font-orbitron text-sm font-bold text-[#4CB98A]">+${p.earned}</p>
                       </div>
                       <div>
                         <p className="text-white/30 text-xs font-mono">Return</p>
-                        <p className="font-orbitron text-sm font-bold text-[#F7B731]">{earnedPct}%</p>
+                        <p className="font-orbitron text-sm font-bold text-[#D9A957]">{earnedPct}%</p>
                       </div>
                     </div>
 
@@ -284,28 +283,28 @@ export default function YieldPage() {
                         className="h-full rounded-full transition-all duration-1000"
                         style={{
                           width: `${Math.min((p.earned / p.amount) * 100 * 30, 80)}%`,
-                          background: 'linear-gradient(90deg, #00FF9444, #00FF94)',
+                          background: 'linear-gradient(90deg, #4CB98A44, #4CB98A)',
                         }}
                       />
                     </div>
 
                     {isOpen && (
-                      <div className="mt-3 pt-3 border-t border-[#00FF9415] grid grid-cols-2 gap-2 text-xs font-mono">
+                      <div className="mt-3 pt-3 border-t border-[#4CB98A15] grid grid-cols-2 gap-2 text-xs font-mono">
                         <div className="flex justify-between">
                           <span className="text-white/30">Protocolo</span>
-                          <span className="text-[#00FF94]">{p.protocol}</span>
+                          <span className="text-[#4CB98A]">{p.protocol}</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-white/30">Split seller</span>
-                          <span className="text-[#00FF94]">80%</span>
+                          <span className="text-[#4CB98A]">80%</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-white/30">Split protocolo</span>
-                          <span className="text-[#9B30FF]">20%</span>
+                          <span className="text-[#A7B0C0]">20%</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-white/30">Contrato</span>
-                          <span className="text-[#00D4FF]">NexusVault.rs</span>
+                          <span className="text-[#6E8EFB]">NexusVault.rs</span>
                         </div>
                       </div>
                     )}
@@ -322,7 +321,7 @@ export default function YieldPage() {
             <p className="text-white/30 text-xs font-mono uppercase tracking-widest">
               Historial de Yield
             </p>
-            <div className="glass clip-corner border-[#00FF9415] overflow-hidden">
+            <div className="glass clip-corner border-[#4CB98A15] overflow-hidden">
               <div className="divide-y divide-[#ffffff05]">
                 {HISTORY.map((h, i) => (
                   <div key={i} className="px-4 py-3">

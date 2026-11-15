@@ -30,11 +30,11 @@ interface LogLine {
 }
 
 const AGENT_COLORS: Record<string, string> = {
-  ComplianceAgent: '#9B30FF',
-  TradeAgent:      '#F7B731',
-  NexusRouter:     '#00D4FF',
-  YieldAgent:      '#00FF94',
-  AuditAgent:      '#FF6B35',
+  ComplianceAgent: '#A7B0C0',
+  TradeAgent:      '#D9A957',
+  NexusRouter:     '#6E8EFB',
+  YieldAgent:      '#4CB98A',
+  AuditAgent:      '#C98D6B',
   SYSTEM:          '#ffffff44',
 };
 
@@ -137,7 +137,7 @@ export function TradeCreator() {
       });
 
       setStep('confirmed');
-      addLog(`✓ OPERACIÓN ${tradeId} CREADA EXITOSAMENTE`, 'success', 'SYSTEM');
+      addLog(`✓ OPERACIÓN ${tradeId} creada (simulada)`, 'success', 'SYSTEM');
       toast('success', `Operación ${tradeId} creada`, `LC-NFT #${lcId} · ComplianceNFT #${compNft} acuñados`);
     } catch (err) {
       addLog(`ERROR: ${err}`, 'error', 'SYSTEM');
@@ -152,18 +152,18 @@ export function TradeCreator() {
   const stepIdx = STEPS_META.findIndex(s => s.key === step);
 
   return (
-    <div className="glass clip-corner border-[#00D4FF18] overflow-hidden">
+    <div className="glass clip-corner border-[#6E8EFB18] overflow-hidden">
       {/* Persistent across every step -- the "CREADA EXITOSAMENTE" screen at
           the end needs this just as much as the form does. */}
       <div className="flex justify-end px-4 pt-3">
         <DemoBadge label="Simulación, sin backend real" />
       </div>
       {/* Step progress bar */}
-      <div className="flex border-b border-[#00D4FF12]">
+      <div className="flex border-b border-[#6E8EFB12]">
         {STEPS_META.map((s, i) => {
           const active   = s.key === step;
           const done     = i < stepIdx;
-          const color    = done ? '#00FF94' : active ? '#00D4FF' : '#ffffff18';
+          const color    = done ? '#4CB98A' : active ? '#6E8EFB' : '#ffffff18';
           return (
             <div
               key={s.key}
@@ -172,7 +172,7 @@ export function TradeCreator() {
             >
               <span
                 className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-black"
-                style={{ background: done ? '#00FF9430' : active ? '#00D4FF25' : 'transparent', border: `1px solid ${color}` }}
+                style={{ background: done ? '#4CB98A30' : active ? '#6E8EFB25' : 'transparent', border: `1px solid ${color}` }}
               >
                 {done ? '✓' : s.num}
               </span>
@@ -186,7 +186,7 @@ export function TradeCreator() {
         {/* STEP: Form */}
         {step === 'form' && (
           <div className="max-w-lg">
-            <h2 className="font-orbitron text-base font-black text-[#F7B731] mb-2 uppercase tracking-wide">
+            <h2 className="font-orbitron text-base font-black text-[#D9A957] mb-2 uppercase tracking-wide">
               Nueva Operación Comercial
             </h2>
             <p className="text-white/30 text-xs font-mono mb-4">
@@ -207,7 +207,7 @@ export function TradeCreator() {
                     placeholder={placeholder}
                     value={tradeData[key as keyof TradeData]}
                     onChange={e => setTradeData({ ...tradeData, [key]: e.target.value })}
-                    className="w-full bg-[#060D17] border border-[#00D4FF22] focus:border-[#00D4FF66] rounded-lg px-4 py-3 text-[#00D4FF] text-sm placeholder-white/15 focus:outline-none font-mono transition-colors clip-corner-sm"
+                    className="w-full bg-[#0B0D11] border border-[#6E8EFB22] focus:border-[#6E8EFB66] rounded-lg px-4 py-3 text-[#6E8EFB] text-sm placeholder-white/15 focus:outline-none font-mono transition-colors clip-corner-sm"
                   />
                 </div>
               ))}
@@ -219,7 +219,7 @@ export function TradeCreator() {
                 <select
                   value={tradeData.destinationCountry}
                   onChange={e => setTradeData({ ...tradeData, destinationCountry: e.target.value })}
-                  className="w-full bg-[#060D17] border border-[#00D4FF22] focus:border-[#00D4FF66] rounded-lg px-4 py-3 text-white text-sm focus:outline-none font-mono transition-colors"
+                  className="w-full bg-[#0B0D11] border border-[#6E8EFB22] focus:border-[#6E8EFB66] rounded-lg px-4 py-3 text-white text-sm focus:outline-none font-mono transition-colors"
                 >
                   {Object.entries({ MX: 'México (SPEI)', BR: 'Brasil (PIX)', CO: 'Colombia (PSE)', AR: 'Argentina (CVU)', PE: 'Perú (CCI)', CL: 'Chile (TEF)' }).map(([v, l]) => (
                     <option key={v} value={v}>{l}</option>
@@ -232,7 +232,7 @@ export function TradeCreator() {
                 disabled={!tradeData.sellerAddress || !tradeData.amountUSDC}
                 className="btn-solid-cyan w-full py-4 disabled:opacity-40"
               >
-                LANZAR PROTOCOLO →
+                Lanzar operación →
               </button>
 
               <div className="grid grid-cols-3 gap-3 pt-1">
@@ -241,8 +241,8 @@ export function TradeCreator() {
                   { v: '<60s',  l: 'Settlement' },
                   { v: '4.2%',  l: 'Yield APY' },
                 ].map(s => (
-                  <div key={s.l} className="text-center glass clip-corner-sm p-2 border-[#00D4FF12]">
-                    <p className="font-orbitron text-sm font-black text-[#00D4FF]">{s.v}</p>
+                  <div key={s.l} className="text-center glass clip-corner-sm p-2 border-[#6E8EFB12]">
+                    <p className="font-orbitron text-sm font-black text-[#6E8EFB]">{s.v}</p>
                     <p className="text-white/30 text-xs font-mono">{s.l}</p>
                   </div>
                 ))}
@@ -255,8 +255,8 @@ export function TradeCreator() {
         {(step === 'compliance' || step === 'escrow') && (
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-2 h-2 rounded-full bg-[#00D4FF] animate-pulse" />
-              <span className="font-orbitron text-sm text-[#00D4FF] uppercase tracking-wide">
+              <div className="w-2 h-2 rounded-full bg-[#6E8EFB] animate-pulse" />
+              <span className="font-orbitron text-sm text-[#6E8EFB] uppercase tracking-wide">
                 {step === 'compliance' ? 'ComplianceAgent ejecutando...' : 'TradeAgent creando escrow...'}
               </span>
             </div>
@@ -268,8 +268,8 @@ export function TradeCreator() {
         {step === 'confirmed' && result && (
           <div>
             <div className="flex items-center gap-2 mb-5">
-              <span className="text-[#00FF94] text-lg">✓</span>
-              <span className="font-orbitron text-sm text-[#00FF94] uppercase tracking-wide">
+              <span className="text-[#4CB98A] text-lg">✓</span>
+              <span className="font-orbitron text-sm text-[#4CB98A] uppercase tracking-wide">
                 Operación {result.tradeId} creada
               </span>
             </div>
@@ -278,10 +278,10 @@ export function TradeCreator() {
               {Object.entries(result).map(([k, v]) => (
                 <div
                   key={k}
-                  className="glass clip-corner-sm p-3 border-[#00D4FF15]"
+                  className="glass clip-corner-sm p-3 border-[#6E8EFB15]"
                 >
                   <p className="text-white/30 text-xs font-mono uppercase mb-0.5">{k}</p>
-                  <p className="text-[#00D4FF] text-sm font-mono font-semibold truncate">{v}</p>
+                  <p className="text-[#6E8EFB] text-sm font-mono font-semibold truncate">{v}</p>
                 </div>
               ))}
             </div>
@@ -293,13 +293,13 @@ export function TradeCreator() {
                 onClick={reset}
                 className="btn-neon text-xs py-2 px-6"
               >
-                + NUEVA OPERACIÓN
+                + Nueva operación
               </button>
               <a
                 href={`/trades/${result.tradeId}`}
                 className="btn-solid-cyan text-xs py-2 px-6 inline-block"
               >
-                VER OPERACIÓN →
+                Ver operación →
               </a>
             </div>
           </div>
@@ -317,16 +317,16 @@ function Terminal({ logs, loading, logRef }: {
   return (
     <div className="terminal rounded-lg overflow-hidden">
       {/* Header */}
-      <div className="flex items-center gap-2 px-4 py-2 border-b border-[#00D4FF12]">
+      <div className="flex items-center gap-2 px-4 py-2 border-b border-[#6E8EFB12]">
         <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#FF3366]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#F7B731]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#00FF94]" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#E06A6F]" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#D9A957]" />
+          <div className="w-2.5 h-2.5 rounded-full bg-[#4CB98A]" />
         </div>
         <span className="text-white/25 text-xs font-mono ml-2">nexus-protocol — demo-trace</span>
         {loading && (
-          <span className="ml-auto flex items-center gap-1.5 text-xs font-mono text-[#00D4FF]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-pulse" />
+          <span className="ml-auto flex items-center gap-1.5 text-xs font-mono text-[#6E8EFB]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#6E8EFB] animate-pulse" />
             RUNNING
           </span>
         )}
@@ -335,7 +335,7 @@ function Terminal({ logs, loading, logRef }: {
       {/* Log output */}
       <div ref={logRef} className="p-4 space-y-1 max-h-64 overflow-y-auto">
         {logs.map((line, i) => {
-          const agentColor = AGENT_COLORS[line.agent] ?? '#00D4FF';
+          const agentColor = AGENT_COLORS[line.agent] ?? '#6E8EFB';
           return (
             <div key={i} className="flex gap-2 text-xs font-mono leading-relaxed">
               <span className="text-white/15 select-none shrink-0">
@@ -346,9 +346,9 @@ function Terminal({ logs, loading, logRef }: {
               </span>
               <span
                 style={{
-                  color: line.type === 'success' ? '#00FF94'
-                       : line.type === 'cmd'     ? '#F7B731'
-                       : line.type === 'error'   ? '#FF3366'
+                  color: line.type === 'success' ? '#4CB98A'
+                       : line.type === 'cmd'     ? '#D9A957'
+                       : line.type === 'error'   ? '#E06A6F'
                        : 'rgba(255,255,255,0.55)',
                 }}
               >
@@ -360,7 +360,7 @@ function Terminal({ logs, loading, logRef }: {
         {loading && (
           <div className="flex gap-2 text-xs font-mono">
             <span className="text-white/15">··</span>
-            <span className="text-[#00D4FF] blink">█</span>
+            <span className="text-[#6E8EFB] blink">█</span>
           </div>
         )}
       </div>

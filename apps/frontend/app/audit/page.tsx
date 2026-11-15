@@ -5,6 +5,8 @@ import { AuditTrailTable }        from '../../components/AuditTrailTable';
 import { Navbar }                 from '../../components/Navbar';
 import { FadeIn, ScaleIn }        from '../../components/FadeIn';
 import Link                       from 'next/link';
+import { Glyph } from '../../components/Icon';
+import { DemoBadge } from '../../components/DemoBadge';
 
 const BUNDLES = [
   { id: 42, txs: 500,  volume: '$1,250,000', merkle: '0xabc123...', ts: '2026-05-26 14:32', status: 'FINALIZED' },
@@ -18,38 +20,35 @@ export default function AuditPage() {
   const [selected, setSelected] = useState<number | null>(null);
 
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
       <Navbar />
 
       <div className="page-inner px-4 sm:px-6 max-w-6xl mx-auto">
         {/* Header */}
-        <div className="py-8 border-b border-[#FF6B3520]">
-          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#FF6B35] transition-colors">
-            ← NEXUS LATAM
+        <div className="py-8 border-b border-[#C98D6B20]">
+          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#C98D6B] transition-colors">
+            ← Inicio
           </Link>
           <div className="flex flex-wrap items-end justify-between gap-3 mt-1">
             <div>
-              <h1 className="font-orbitron text-2xl font-black">
-                AUDIT <span className="text-[#FF6B35]">TRAIL</span>
+              <h1 className="font-orbitron text-3xl sm:text-4xl text-[#E8EAEE]">
+                Registro de auditoría
               </h1>
               <p className="text-white/40 text-xs font-mono mt-1">
                 Registro inmutable · Merkle Tree · Audit-NFT · Arbitrum Sepolia
               </p>
             </div>
-            <span className="flex items-center gap-1.5 text-xs font-mono text-[#FF6B35]">
-              <span className="w-2 h-2 rounded-full bg-[#FF6B35] pulse-amber" />
-              AuditAgent online
-            </span>
+            <DemoBadge label="Lotes de ejemplo, no emitidos en cadena" />
           </div>
         </div>
 
         {/* KPIs */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 py-6">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-4 py-6">
           {[
-            { label: 'Audit Bundles',  value: '42',      color: '#FF6B35', icon: '◉' },
-            { label: 'Transacciones',  value: '21,000+', color: '#F7B731', icon: '⚡' },
-            { label: 'Volumen total',  value: '$24.5M',  color: '#00D4FF', icon: '📊' },
-            { label: 'Txs/Bundle',     value: '500',     color: '#00FF94', icon: '⬡' },
+            { label: 'Audit Bundles',  value: '42',      color: '#C98D6B', icon: '◉' },
+            { label: 'Transacciones',  value: '21,000+', color: '#D9A957', icon: '⚡' },
+            { label: 'Volumen total',  value: '$24.5M',  color: '#6E8EFB', icon: '📊' },
+            { label: 'Txs/Bundle',     value: '500',     color: '#4CB98A', icon: '⬡' },
           ].map((k, i) => (
             <ScaleIn key={k.label} delay={i * 0.07}>
             <div
@@ -60,7 +59,7 @@ export default function AuditPage() {
                 className="w-10 h-10 rounded-lg flex items-center justify-center text-lg shrink-0"
                 style={{ background: `${k.color}15`, border: `1px solid ${k.color}30` }}
               >
-                {k.icon}
+                <Glyph g={k.icon} />
               </div>
               <div>
                 <p className="font-orbitron text-lg font-black" style={{ color: k.color }}>{k.value}</p>
@@ -72,8 +71,8 @@ export default function AuditPage() {
         </div>
 
         {/* How it works */}
-        <div className="glass clip-corner-lg border-[#FF6B3522] p-5 mb-6">
-          <p className="font-orbitron text-xs text-[#FF6B35] uppercase tracking-widest mb-3">
+        <div className="glass clip-corner-lg border-[#C98D6B22] p-5 mb-6">
+          <p className="font-orbitron text-xs text-[#C98D6B] uppercase tracking-widest mb-3">
             ¿Cómo funciona el Audit Trail?
           </p>
           <div className="flex flex-wrap items-center gap-2 text-sm font-mono text-white/60">
@@ -90,7 +89,7 @@ export default function AuditPage() {
             ].map((s, i) => (
               <span
                 key={i}
-                className={s === '→' ? 'text-[#FF6B3550]' : 'font-semibold text-white/70'}
+                className={s === '→' ? 'text-[#C98D6B50]' : 'font-semibold text-white/70'}
               >
                 {s}
               </span>
@@ -113,21 +112,21 @@ export default function AuditPage() {
                 <div
                   className="glass clip-corner p-4 card-hover transition-all"
                   style={{
-                    borderColor: selected === b.id ? '#FF6B3550' : '#FF6B3515',
-                    boxShadow:   selected === b.id ? '0 0 30px rgba(255,107,53,0.15)' : 'none',
+                    borderColor: selected === b.id ? '#C98D6B50' : '#C98D6B15',
+                    boxShadow:   selected === b.id ? 'none' : 'none',
                   }}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-3">
-                      <span className="font-orbitron text-base font-black text-[#FF6B35]">
+                      <span className="font-orbitron text-base font-black text-[#C98D6B]">
                         BUNDLE #{b.id}
                       </span>
                       <span
                         className="clip-corner-sm text-xs font-mono px-2 py-0.5"
                         style={{
-                          color:      b.status === 'FINALIZED' ? '#00FF94' : '#F7B731',
-                          background: b.status === 'FINALIZED' ? '#00FF9415' : '#F7B73115',
-                          border:     `1px solid ${b.status === 'FINALIZED' ? '#00FF9430' : '#F7B73130'}`,
+                          color:      b.status === 'FINALIZED' ? '#4CB98A' : '#D9A957',
+                          background: b.status === 'FINALIZED' ? '#4CB98A15' : '#D9A95715',
+                          border:     `1px solid ${b.status === 'FINALIZED' ? '#4CB98A30' : '#D9A95730'}`,
                         }}
                       >
                         {b.status}
@@ -142,32 +141,32 @@ export default function AuditPage() {
                       <p className="text-white/30 text-xs font-mono">txs</p>
                     </div>
                     <div>
-                      <p className="font-orbitron text-sm font-bold text-[#F7B731]">{b.volume}</p>
+                      <p className="font-orbitron text-sm font-bold text-[#D9A957]">{b.volume}</p>
                       <p className="text-white/30 text-xs font-mono">volumen</p>
                     </div>
                     <div>
-                      <p className="font-mono text-sm text-[#9B30FF] truncate">{b.merkle}</p>
+                      <p className="font-mono text-sm text-[#A7B0C0] truncate">{b.merkle}</p>
                       <p className="text-white/30 text-xs font-mono">merkle root</p>
                     </div>
                   </div>
 
                   {selected === b.id && (
-                    <div className="mt-4 pt-3 border-t border-[#FF6B3520] grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+                    <div className="mt-4 pt-3 border-t border-[#C98D6B20] grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                       <div className="flex justify-between">
                         <span className="text-white/30">Auditor</span>
-                        <span className="text-[#FF6B35]">NEXUS_AUDIT_AGENT_V1</span>
+                        <span className="text-[#C98D6B]">NEXUS_AUDIT_AGENT_V1</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-white/30">NFT ID</span>
-                        <span className="text-[#9B30FF]">AUDIT #{b.id}</span>
+                        <span className="text-[#A7B0C0]">AUDIT #{b.id}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-white/30">Chain</span>
-                        <span className="text-[#00D4FF]">Arbitrum Sepolia</span>
+                        <span className="text-[#6E8EFB]">Arbitrum Sepolia</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-white/30">Hash algo</span>
-                        <span className="text-[#00FF94]">SHA-256</span>
+                        <span className="text-[#4CB98A]">SHA-256</span>
                       </div>
                     </div>
                   )}
@@ -183,12 +182,12 @@ export default function AuditPage() {
               <p className="text-white/30 text-xs font-mono uppercase tracking-widest mb-3">
                 Merkle Tree — Bundle #42
               </p>
-              <div className="glass clip-corner border-[#FF6B3520] p-4">
+              <div className="glass clip-corner border-[#C98D6B20] p-4">
                 {/* Root */}
                 <div className="flex justify-center mb-3">
                   <div
                     className="px-3 py-1.5 rounded text-xs font-mono font-bold text-center"
-                    style={{ background: '#FF6B3520', border: '1px solid #FF6B3550', color: '#FF6B35' }}
+                    style={{ background: '#C98D6B20', border: '1px solid #C98D6B50', color: '#C98D6B' }}
                   >
                     ROOT<br/>
                     <span className="text-white/40 font-normal text-xs">0xabc123...</span>
@@ -197,12 +196,12 @@ export default function AuditPage() {
 
                 {/* Level 1 connector */}
                 <div className="flex justify-center mb-1">
-                  <div className="w-px h-4 bg-[#FF6B3530]" />
+                  <div className="w-px h-4 bg-[#C98D6B30]" />
                 </div>
                 <div className="flex items-center justify-center gap-1 mb-1">
-                  <div className="flex-1 h-px bg-[#FF6B3530]" />
+                  <div className="flex-1 h-px bg-[#C98D6B30]" />
                   <div className="w-px h-0" />
-                  <div className="flex-1 h-px bg-[#FF6B3530]" />
+                  <div className="flex-1 h-px bg-[#C98D6B30]" />
                 </div>
 
                 {/* Level 1: 2 nodes */}
@@ -211,7 +210,7 @@ export default function AuditPage() {
                     <div
                       key={i}
                       className="flex-1 px-2 py-1 rounded text-xs font-mono text-center"
-                      style={{ background: '#9B30FF15', border: '1px solid #9B30FF35', color: '#9B30FF' }}
+                      style={{ background: '#A7B0C015', border: '1px solid #A7B0C035', color: '#A7B0C0' }}
                     >
                       {h}
                     </div>
@@ -222,7 +221,7 @@ export default function AuditPage() {
                 <div className="flex gap-2 justify-center mb-1">
                   {[0, 1].map(i => (
                     <div key={i} className="flex-1 flex justify-center">
-                      <div className="w-px h-3 bg-[#9B30FF30]" />
+                      <div className="w-px h-3 bg-[#A7B0C030]" />
                     </div>
                   ))}
                 </div>
@@ -233,9 +232,9 @@ export default function AuditPage() {
                     <div
                       key={i}
                       className="flex-1 px-1 py-1 rounded text-center"
-                      style={{ background: '#00D4FF10', border: '1px solid #00D4FF25' }}
+                      style={{ background: '#6E8EFB10', border: '1px solid #6E8EFB25' }}
                     >
-                      <span className="text-[#00D4FF] text-xs font-mono">{h}</span>
+                      <span className="text-[#6E8EFB] text-xs font-mono">{h}</span>
                     </div>
                   ))}
                 </div>
@@ -252,7 +251,7 @@ export default function AuditPage() {
                       key={i}
                       className="flex-1 h-3 rounded-sm"
                       style={{
-                        background: i % 3 === 0 ? '#00FF9425' : i % 3 === 1 ? '#F7B73120' : '#00D4FF18',
+                        background: i % 3 === 0 ? '#4CB98A25' : i % 3 === 1 ? '#D9A95720' : '#6E8EFB18',
                         border: '1px solid rgba(255,255,255,0.05)',
                       }}
                     />
@@ -263,22 +262,22 @@ export default function AuditPage() {
                 </p>
 
                 {/* Stats */}
-                <div className="mt-3 pt-3 border-t border-[#FF6B3515] grid grid-cols-2 gap-2 text-xs font-mono">
+                <div className="mt-3 pt-3 border-t border-[#C98D6B15] grid grid-cols-2 gap-2 text-xs font-mono">
                   <div className="flex justify-between">
                     <span className="text-white/30">Algoritmo</span>
-                    <span className="text-[#00FF94]">SHA-256</span>
+                    <span className="text-[#4CB98A]">SHA-256</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-white/30">Niveles</span>
-                    <span className="text-[#F7B731]">9</span>
+                    <span className="text-[#D9A957]">9</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-white/30">Hojas</span>
-                    <span className="text-[#00D4FF]">500</span>
+                    <span className="text-[#6E8EFB]">500</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-white/30">Nodos</span>
-                    <span className="text-[#9B30FF]">1,023</span>
+                    <span className="text-[#A7B0C0]">1,023</span>
                   </div>
                 </div>
               </div>

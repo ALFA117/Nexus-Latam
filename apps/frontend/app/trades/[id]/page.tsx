@@ -57,30 +57,30 @@ const MOCK: TradeDetail = {
 };
 
 const STATE_COLOR: Record<string, string> = {
-  PENDING:   '#F7B731',
-  FUNDED:    '#00D4FF',
-  DELIVERED: '#00E5FF',
-  SETTLED:   '#00FF94',
-  DISPUTED:  '#FF3366',
+  PENDING:   '#D9A957',
+  FUNDED:    '#6E8EFB',
+  DELIVERED: '#6E8EFB',
+  SETTLED:   '#4CB98A',
+  DISPUTED:  '#E06A6F',
 };
 
 const TIMELINE = [
-  { step: 'Solicitud recibida',      agent: 'NexusRouter',     color: '#00D4FF', done: true,  ts: '14:32:01' },
-  { step: 'KYC/AML verificado',      agent: 'ComplianceAgent', color: '#9B30FF', done: true,  ts: '14:32:14' },
-  { step: 'ComplianceNFT acuñado',   agent: 'ComplianceAgent', color: '#9B30FF', done: true,  ts: '14:32:21' },
-  { step: 'Escrow fondado on-chain', agent: 'TradeAgent',      color: '#F7B731', done: true,  ts: '14:32:35' },
-  { step: 'LC-NFT emitido',          agent: 'TradeAgent',      color: '#F7B731', done: true,  ts: '14:32:48' },
-  { step: 'Fondos en Aave V3',       agent: 'YieldAgent',      color: '#00FF94', done: true,  ts: '14:32:55' },
-  { step: 'Entrega confirmada',       agent: 'TradeAgent',      color: '#F7B731', done: true,  ts: '14:33:08' },
-  { step: 'Yield distribuido',        agent: 'YieldAgent',      color: '#00FF94', done: true,  ts: '14:33:24' },
-  { step: 'Settlement SPEI',         agent: 'NexusRouter',     color: '#00D4FF', done: true,  ts: '14:33:29' },
-  { step: 'Audit Bundle #42',        agent: 'AuditAgent',      color: '#FF6B35', done: true,  ts: '14:34:01' },
+  { step: 'Solicitud recibida',      agent: 'NexusRouter',     color: '#6E8EFB', done: true,  ts: '14:32:01' },
+  { step: 'KYC/AML verificado',      agent: 'ComplianceAgent', color: '#A7B0C0', done: true,  ts: '14:32:14' },
+  { step: 'ComplianceNFT acuñado',   agent: 'ComplianceAgent', color: '#A7B0C0', done: true,  ts: '14:32:21' },
+  { step: 'Escrow fondado on-chain', agent: 'TradeAgent',      color: '#D9A957', done: true,  ts: '14:32:35' },
+  { step: 'LC-NFT emitido',          agent: 'TradeAgent',      color: '#D9A957', done: true,  ts: '14:32:48' },
+  { step: 'Fondos en Aave V3',       agent: 'YieldAgent',      color: '#4CB98A', done: true,  ts: '14:32:55' },
+  { step: 'Entrega confirmada',       agent: 'TradeAgent',      color: '#D9A957', done: true,  ts: '14:33:08' },
+  { step: 'Yield distribuido',        agent: 'YieldAgent',      color: '#4CB98A', done: true,  ts: '14:33:24' },
+  { step: 'Settlement SPEI',         agent: 'NexusRouter',     color: '#6E8EFB', done: true,  ts: '14:33:29' },
+  { step: 'Audit Bundle #42',        agent: 'AuditAgent',      color: '#C98D6B', done: true,  ts: '14:34:01' },
 ];
 
 const NFTS = [
-  { type: 'ComplianceNFT', id: MOCK.complianceNFT, color: '#9B30FF', icon: '◈', collection: 'NEXUS-COMPLIANCE-MX' },
-  { type: 'LC-NFT',        id: MOCK.lcNFT,         color: '#F7B731', icon: '◆', collection: 'NEXUS-LETTERS-OF-CREDIT' },
-  { type: 'Settlement-NFT',id: MOCK.settlementNFT, color: '#00FF94', icon: '⬡', collection: 'NEXUS-SETTLEMENTS' },
+  { type: 'ComplianceNFT', id: MOCK.complianceNFT, color: '#A7B0C0', icon: '◈', collection: 'NEXUS-COMPLIANCE-MX' },
+  { type: 'LC-NFT',        id: MOCK.lcNFT,         color: '#D9A957', icon: '◆', collection: 'NEXUS-LETTERS-OF-CREDIT' },
+  { type: 'Settlement-NFT',id: MOCK.settlementNFT, color: '#4CB98A', icon: '⬡', collection: 'NEXUS-SETTLEMENTS' },
 ];
 
 export default function TradeDetailPage({ params }: { params: { id: string } }) {
@@ -144,11 +144,11 @@ export default function TradeDetailPage({ params }: { params: { id: string } }) 
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#060D17] grid-bg">
+      <div className="min-h-screen bg-[#0B0D11] grid-bg">
         <Navbar />
         <div className="page-inner flex items-center justify-center">
-          <div className="flex items-center gap-3 text-[#00D4FF]">
-            <div className="w-5 h-5 border-2 border-[#00D4FF] border-t-transparent rounded-full animate-spin" />
+          <div className="flex items-center gap-3 text-[#6E8EFB]">
+            <div className="w-5 h-5 border-2 border-[#6E8EFB] border-t-transparent rounded-full animate-spin" />
             <span className="font-orbitron text-sm">Cargando operación...</span>
           </div>
         </div>
@@ -158,12 +158,12 @@ export default function TradeDetailPage({ params }: { params: { id: string } }) 
 
   if (!trade) {
     return (
-      <div className="min-h-screen bg-[#060D17] grid-bg">
+      <div className="min-h-screen bg-[#0B0D11] grid-bg">
         <Navbar />
         <div className="page-inner flex items-center justify-center">
         <div className="text-center">
-          <p className="font-orbitron text-xl text-[#FF3366] mb-4">OPERACIÓN NO ENCONTRADA</p>
-          <Link href="/trades" className="btn-neon text-xs">← VOLVER</Link>
+          <p className="font-orbitron text-xl text-[#E06A6F] mb-4">Operación no encontrada</p>
+          <Link href="/trades" className="btn-neon text-xs">← Volver</Link>
         </div>
         </div>
       </div>
@@ -174,14 +174,14 @@ export default function TradeDetailPage({ params }: { params: { id: string } }) 
   const stateColor   = STATE_COLOR[displayState] ?? '#fff';
 
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
       <Navbar />
 
       <div className="page-inner px-4 sm:px-6 max-w-6xl mx-auto">
         {/* Header */}
-        <div className="py-8 border-b border-[#00D4FF12]">
-          <Link href="/trades" className="text-white/30 text-xs font-mono hover:text-[#00D4FF] transition-colors">
-            ← COMMAND CENTER
+        <div className="py-8 border-b border-[#6E8EFB12]">
+          <Link href="/trades" className="text-white/30 text-xs font-mono hover:text-[#6E8EFB] transition-colors">
+            ← Centro de operaciones
           </Link>
           <div className="flex flex-wrap items-center gap-4 mt-2">
             <h1 className="font-orbitron text-2xl font-black text-white">{trade.id}</h1>
@@ -192,8 +192,8 @@ export default function TradeDetailPage({ params }: { params: { id: string } }) 
               {displayState}
             </span>
             {chainState && (
-              <span className="text-xs font-mono text-[#00FF9480] flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00FF94] inline-block" />
+              <span className="text-xs font-mono text-[#4CB98A80] flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4CB98A] inline-block" />
                 on-chain
               </span>
             )}
@@ -202,28 +202,28 @@ export default function TradeDetailPage({ params }: { params: { id: string } }) 
           {/* Confirmar Entrega — solo visible cuando está FUNDED */}
           {displayState === 'FUNDED' && (
             <FadeIn>
-            <div className="mt-4 p-4 glass border border-[#F7B73130] rounded-lg flex flex-wrap items-center gap-4">
+            <div className="mt-4 p-4 glass border border-[#D9A95730] rounded-lg flex flex-wrap items-center gap-4">
               <div>
-                <p className="text-[#F7B731] font-orbitron text-xs uppercase tracking-widest">Acción requerida</p>
+                <p className="text-[#D9A957] font-orbitron text-xs uppercase tracking-widest">Acción requerida</p>
                 <p className="text-white/60 text-sm mt-0.5">El escrow está fondado. Confirma la entrega de los bienes para liberar los fondos al vendedor.</p>
                 {isConnected && (
-                  <p className="text-[#00FF9460] text-xs font-mono mt-1">
+                  <p className="text-[#4CB98A60] text-xs font-mono mt-1">
                     ⬡ Wallet conectada — llamará al contrato real en Arbitrum Sepolia
                   </p>
                 )}
               </div>
               <button
                 className="shrink-0 clip-corner text-xs font-orbitron font-black px-5 py-2.5 transition-all duration-200 hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2"
-                style={{ background: 'linear-gradient(135deg, #F7B731, #FF6B35)', color: '#060D17' }}
+                style={{ background: 'linear-gradient(135deg, #D9A957, #C98D6B)', color: '#0B0D11' }}
                 onClick={handleConfirmDelivery}
                 disabled={isAnyConfirming}
               >
                 {isAnyConfirming ? (
                   <>
-                    <span className="w-3.5 h-3.5 border-2 border-[#060D17] border-t-transparent rounded-full animate-spin" />
+                    <span className="w-3.5 h-3.5 border-2 border-[#0B0D11] border-t-transparent rounded-full animate-spin" />
                     PROCESANDO...
                   </>
-                ) : '✓ CONFIRMAR ENTREGA'}
+                ) : 'Confirmar entrega'}
               </button>
             </div>
             </FadeIn>
@@ -231,11 +231,11 @@ export default function TradeDetailPage({ params }: { params: { id: string } }) 
           {/* Quick stats */}
           <div className="flex flex-wrap gap-6 mt-4">
             {[
-              { l: 'Monto',      v: `$${trade.amountUSDC} USDC`, c: '#00D4FF' },
-              { l: 'País / Rail',v: `${trade.country} · ${trade.rail}`, c: '#F7B731' },
-              { l: 'Settlement', v: trade.settlementTime,        c: '#00FF94' },
-              { l: 'Yield',      v: trade.yieldEarned,           c: '#00FF94' },
-              { l: 'Costo',      v: trade.totalCost,             c: '#9B30FF' },
+              { l: 'Monto',      v: `$${trade.amountUSDC} USDC`, c: '#6E8EFB' },
+              { l: 'País / Rail',v: `${trade.country} · ${trade.rail}`, c: '#D9A957' },
+              { l: 'Settlement', v: trade.settlementTime,        c: '#4CB98A' },
+              { l: 'Yield',      v: trade.yieldEarned,           c: '#4CB98A' },
+              { l: 'Costo',      v: trade.totalCost,             c: '#A7B0C0' },
             ].map(s => (
               <div key={s.l}>
                 <p className="text-white/30 text-xs font-mono uppercase">{s.l}</p>
@@ -283,14 +283,14 @@ export default function TradeDetailPage({ params }: { params: { id: string } }) 
               <p className="text-white/30 text-xs font-mono uppercase tracking-widest mb-3">
                 Datos On-Chain
               </p>
-              <div className="glass clip-corner border-[#00D4FF15] p-5 space-y-3">
+              <div className="glass clip-corner border-[#6E8EFB15] p-5 space-y-3">
                 {[
-                  { l: 'Escrow Address', v: trade.escrowAddress,  c: '#00D4FF' },
-                  { l: 'Tx Hash',        v: trade.escrowTxHash,   c: '#00D4FF' },
-                  { l: 'Buyer',          v: trade.buyerAddress,   c: '#9B30FF' },
-                  { l: 'Seller',         v: trade.sellerAddress,  c: '#F7B731' },
-                  { l: 'Yield APY',      v: trade.yieldAPY,       c: '#00FF94' },
-                  { l: 'Network',        v: 'Arbitrum Sepolia',   c: '#00D4FF' },
+                  { l: 'Escrow Address', v: trade.escrowAddress,  c: '#6E8EFB' },
+                  { l: 'Tx Hash',        v: trade.escrowTxHash,   c: '#6E8EFB' },
+                  { l: 'Buyer',          v: trade.buyerAddress,   c: '#A7B0C0' },
+                  { l: 'Seller',         v: trade.sellerAddress,  c: '#D9A957' },
+                  { l: 'Yield APY',      v: trade.yieldAPY,       c: '#4CB98A' },
+                  { l: 'Network',        v: 'Arbitrum Sepolia',   c: '#6E8EFB' },
                 ].map(r => (
                   <div key={r.l} className="flex items-center justify-between gap-4 border-b border-[#ffffff05] pb-2 last:border-0 last:pb-0">
                     <span className="text-white/30 text-xs font-mono shrink-0">{r.l}</span>
@@ -321,9 +321,9 @@ export default function TradeDetailPage({ params }: { params: { id: string } }) 
                   <div
                     className="w-7 h-7 rounded-full flex items-center justify-center text-xs shrink-0 relative z-10 mt-1.5"
                     style={{
-                      background: t.done ? `${t.color}20` : '#111D2E',
+                      background: t.done ? `${t.color}20` : '#14181E',
                       border: `1px solid ${t.done ? t.color : '#ffffff15'}`,
-                      boxShadow: t.done ? `0 0 8px ${t.color}40` : 'none',
+                      boxShadow: t.done ? 'none' : 'none',
                     }}
                   >
                     {t.done
@@ -345,8 +345,8 @@ export default function TradeDetailPage({ params }: { params: { id: string } }) 
             </div>
 
             {/* Total time */}
-            <div className="glass clip-corner-sm border-[#00FF9425] p-3 mt-2 text-center">
-              <p className="text-[#00FF94] font-orbitron text-xl font-black">
+            <div className="glass clip-corner-sm border-[#4CB98A25] p-3 mt-2 text-center">
+              <p className="text-[#4CB98A] font-orbitron text-xl font-black">
                 {trade.settlementTime}
               </p>
               <p className="text-white/30 text-xs font-mono">tiempo total E2E</p>

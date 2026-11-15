@@ -9,6 +9,7 @@ import { AgentStatusPanel }                  from '../../components/AgentStatusP
 import { TradeCardSkeleton, KPICardSkeleton } from '../../components/Skeleton';
 import { DemoBadge }                         from '../../components/DemoBadge';
 import Link                                  from 'next/link';
+import { Glyph } from '../../components/Icon';
 
 const STATE_LABELS: Record<string, string> = {
   ALL:       'Todas',
@@ -20,11 +21,11 @@ const STATE_LABELS: Record<string, string> = {
 };
 
 const STATE_COLORS: Record<string, string> = {
-  PENDING:   '#F7B731',
-  FUNDED:    '#00D4FF',
-  DELIVERED: '#00E5FF',
-  SETTLED:   '#00FF94',
-  DISPUTED:  '#FF3366',
+  PENDING:   '#D9A957',
+  FUNDED:    '#6E8EFB',
+  DELIVERED: '#6E8EFB',
+  SETTLED:   '#4CB98A',
+  DISPUTED:  '#E06A6F',
 };
 
 const MOCK_TRADES = [
@@ -37,10 +38,10 @@ const MOCK_TRADES = [
 ];
 
 const KPI = [
-  { label: 'Volumen 24h',    value: '$1.24M', sub: 'USDC',       color: '#00D4FF', icon: '📊' },
-  { label: 'Ops. hoy',       value: '48',     sub: 'operaciones', color: '#F7B731', icon: '⚡' },
-  { label: 'Yield generado', value: '$4,320', sub: 'USDC',       color: '#00FF94', icon: '📈' },
-  { label: 'NFTs acuñados',  value: '144',    sub: 'en cadena',  color: '#9B30FF', icon: '◈' },
+  { label: 'Volumen 24h',    value: '$1.24M', sub: 'USDC',       color: '#6E8EFB', icon: '📊' },
+  { label: 'Ops. hoy',       value: '48',     sub: 'operaciones', color: '#D9A957', icon: '⚡' },
+  { label: 'Yield generado', value: '$4,320', sub: 'USDC',       color: '#4CB98A', icon: '📈' },
+  { label: 'NFTs acuñados',  value: '144',    sub: 'en cadena',  color: '#A7B0C0', icon: '◈' },
 ];
 
 export default function TradesPage() {
@@ -73,30 +74,30 @@ export default function TradesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
       <Navbar />
 
-      <div className="page-inner px-4 sm:px-6 max-w-7xl mx-auto">
+      <div className="page-inner px-4 sm:px-6 max-w-[1328px] mx-auto">
         {/* Header */}
-        <div className="flex flex-wrap items-end justify-between gap-4 py-8 border-b border-[#00D4FF12]">
+        <div className="flex flex-wrap items-end justify-between gap-4 py-8 border-b border-[#6E8EFB12]">
           <div>
-            <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#00D4FF] transition-colors">
-              ← NEXUS LATAM
+            <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#6E8EFB] transition-colors">
+              ← Inicio
             </Link>
-            <h1 className="font-orbitron text-2xl font-black text-white mt-1">
-              COMMAND <span className="text-[#00D4FF]">CENTER</span>
+            <h1 className="font-orbitron text-3xl sm:text-4xl text-[#E8EAEE] mt-1">
+              Centro de operaciones
             </h1>
             <p className="text-white/40 text-xs font-mono mt-1">
-              Operaciones comerciales B2B en tiempo real
+              Operaciones comerciales B2B · datos de ejemplo
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {usingMock && <DemoBadge label="Datos de ejemplo, sin backend" />}
             <button
               onClick={() => setTab('new')}
-              className="btn-solid-cyan text-xs py-2 px-5"
+              className="btn-solid-cyan"
             >
-              + NUEVA OP
+              + Nueva operación
             </button>
           </div>
         </div>
@@ -118,7 +119,7 @@ export default function TradesPage() {
                 className="w-10 h-10 rounded-lg flex items-center justify-center text-lg shrink-0"
                 style={{ background: `${k.color}15`, border: `1px solid ${k.color}30` }}
               >
-                {k.icon}
+                <Glyph g={k.icon} />
               </div>
               <div>
                 <p className="font-orbitron text-lg font-black" style={{ color: k.color }}>
@@ -132,18 +133,18 @@ export default function TradesPage() {
 
         {/* Tab nav */}
 
-        <div className="flex gap-1 mb-6 border-b border-[#00D4FF12]">
+        <div className="flex gap-1 mb-6 border-b border-[#6E8EFB12]">
           {(['list', 'new'] as const).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
               className={`px-5 py-2.5 text-xs font-orbitron uppercase tracking-widest transition-all border-b-2 -mb-px ${
                 tab === t
-                  ? 'text-[#00D4FF] border-[#00D4FF]'
+                  ? 'text-[#6E8EFB] border-[#6E8EFB]'
                   : 'text-white/30 border-transparent hover:text-white/60'
               }`}
             >
-              {t === 'list' ? 'OPERACIONES' : 'NUEVA OP'}
+              {t === 'list' ? 'Operaciones' : 'Nueva operación'}
             </button>
           ))}
         </div>
@@ -162,7 +163,7 @@ export default function TradesPage() {
                     placeholder="Buscar por ID, wallet, país..."
                     value={search}
                     onChange={e => setSearch(e.target.value)}
-                    className="w-full bg-[#060D17] border border-[#00D4FF18] focus:border-[#00D4FF44] rounded-lg pl-8 pr-4 py-2.5 text-white/70 text-xs placeholder-white/20 focus:outline-none font-mono transition-colors"
+                    className="w-full bg-[#0B0D11] border border-[#6E8EFB18] focus:border-[#6E8EFB44] rounded-lg pl-8 pr-4 py-2.5 text-white/70 text-xs placeholder-white/20 focus:outline-none font-mono transition-colors"
                   />
                   {search && (
                     <button
@@ -184,9 +185,9 @@ export default function TradesPage() {
                     onClick={() => setFilter(f)}
                     className="clip-corner-sm px-3 py-1 text-xs font-mono uppercase tracking-wider transition-all"
                     style={{
-                      background: filter === f ? (STATE_COLORS[f] ?? '#00D4FF') + '25' : 'transparent',
-                      color:      filter === f ? (STATE_COLORS[f] ?? '#00D4FF') : 'rgba(255,255,255,0.35)',
-                      border:     `1px solid ${filter === f ? (STATE_COLORS[f] ?? '#00D4FF') + '60' : 'rgba(255,255,255,0.08)'}`,
+                      background: filter === f ? (STATE_COLORS[f] ?? '#6E8EFB') + '25' : 'transparent',
+                      color:      filter === f ? (STATE_COLORS[f] ?? '#6E8EFB') : 'rgba(255,255,255,0.35)',
+                      border:     `1px solid ${filter === f ? (STATE_COLORS[f] ?? '#6E8EFB') + '60' : 'rgba(255,255,255,0.08)'}`,
                     }}
                   >
                     {STATE_LABELS[f]}
@@ -201,8 +202,8 @@ export default function TradesPage() {
               )}
 
               {error && (
-                <div className="glass border-[#FF336640] p-4 rounded mb-4 text-[#FF3366] text-sm font-mono">
-                  ⚠ {error}
+                <div className="glass border-[#E06A6F40] p-4 rounded mb-4 text-[#E06A6F] text-sm font-mono">
+                  {error}
                 </div>
               )}
 
@@ -236,9 +237,9 @@ export default function TradesPage() {
                           </span>
                           <span className="font-orbitron text-sm font-bold text-white">{trade.amount}</span>
                           <span className="text-xs font-mono text-white/50">{trade.country} · {trade.rail}</span>
-                          <span className="text-xs font-mono text-[#9B30FF]">{trade.nft}</span>
+                          <span className="text-xs font-mono text-[#A7B0C0]">{trade.nft}</span>
                           <span className="text-xs font-mono font-bold"
-                            style={{ color: trade.time !== '--' ? '#00FF94' : 'rgba(255,255,255,0.25)' }}>
+                            style={{ color: trade.time !== '--' ? '#4CB98A' : 'rgba(255,255,255,0.25)' }}>
                             {trade.time}
                           </span>
                         </div>
@@ -260,8 +261,8 @@ export default function TradesPage() {
                             <span className="font-orbitron text-base font-bold text-white">{trade.amount}</span>
                             <div className="flex items-center gap-2 text-xs font-mono">
                               <span className="text-white/40">{trade.country} · {trade.rail}</span>
-                              <span className="text-[#9B30FF]">{trade.nft}</span>
-                              <span style={{ color: trade.time !== '--' ? '#00FF94' : 'rgba(255,255,255,0.25)' }}>
+                              <span className="text-[#A7B0C0]">{trade.nft}</span>
+                              <span style={{ color: trade.time !== '--' ? '#4CB98A' : 'rgba(255,255,255,0.25)' }}>
                                 {trade.time}
                               </span>
                             </div>
@@ -273,12 +274,12 @@ export default function TradesPage() {
                 </div>
               ) : (
                 <div className="text-center py-20 text-white/25">
-                  <p className="font-orbitron text-xl mb-3">SIN OPERACIONES</p>
+                  <p className="font-orbitron text-xl mb-3">Sin operaciones</p>
                   <button
                     onClick={() => setTab('new')}
                     className="btn-neon text-xs"
                   >
-                    CREAR PRIMERA
+                    Crear la primera
                   </button>
                 </div>
               )}

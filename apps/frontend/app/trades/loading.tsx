@@ -2,13 +2,13 @@ import { KPICardSkeleton, TradeCardSkeleton } from '../../components/Skeleton';
 
 export default function TradesLoading() {
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
       {/* Navbar placeholder */}
-      <div className="h-16 border-b border-[#00D4FF10]" />
+      <div className="h-16 border-b border-[#6E8EFB10]" />
 
       <div className="px-4 sm:px-6 max-w-7xl mx-auto" style={{ paddingTop: '80px' }}>
         {/* Header skeleton */}
-        <div className="py-8 border-b border-[#00D4FF12] space-y-2">
+        <div className="py-8 border-b border-[#6E8EFB12] space-y-2">
           <div className="h-3 w-24 rounded bg-[#ffffff08]" />
           <div className="h-8 w-56 rounded bg-[#ffffff08]" />
         </div>

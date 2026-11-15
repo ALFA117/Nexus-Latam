@@ -2,12 +2,12 @@ import { Skeleton, KPICardSkeleton } from '../../components/Skeleton';
 
 export default function AuditLoading() {
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
       <div className="h-16 border-b border-white/5" />
 
       <div className="page-inner px-4 sm:px-6 max-w-6xl mx-auto">
         {/* Header */}
-        <div className="py-8 border-b border-[#FF6B3520] space-y-3">
+        <div className="py-8 border-b border-[#C98D6B20] space-y-3">
           <Skeleton className="h-3 w-24" />
           <Skeleton className="h-7 w-48" />
           <Skeleton className="h-3 w-52" />
@@ -29,7 +29,7 @@ export default function AuditLoading() {
           <div className="lg:col-span-2 space-y-3">
             <Skeleton className="h-3 w-36" />
             {[0, 1, 2, 3, 4].map(i => (
-              <div key={i} className="glass clip-corner border-[#FF6B3515] p-4 space-y-3">
+              <div key={i} className="glass clip-corner border-[#C98D6B15] p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <Skeleton className="h-4 w-24" />
@@ -53,7 +53,7 @@ export default function AuditLoading() {
           <div className="space-y-5">
             <div>
               <Skeleton className="h-3 w-40 mb-3" />
-              <div className="glass clip-corner border-[#FF6B3520] p-4 space-y-3">
+              <div className="glass clip-corner border-[#C98D6B20] p-4 space-y-3">
                 <Skeleton className="h-8 w-32 mx-auto rounded" />
                 <Skeleton className="h-px w-full" />
                 <div className="flex gap-2 justify-center">

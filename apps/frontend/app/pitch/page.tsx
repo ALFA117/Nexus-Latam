@@ -4,38 +4,39 @@ import { Navbar }              from '../../components/Navbar';
 import { Footer }              from '../../components/Footer';
 import { FadeIn, ScaleIn, SlideIn } from '../../components/FadeIn';
 import Link                    from 'next/link';
+import { Glyph } from '../../components/Icon';
 
 const PROBLEM_POINTS = [
-  { stat: '40M+',   label: 'PYMEs en LATAM sin acceso a trade finance formal', color: '#FF3366' },
-  { stat: '$350B',  label: 'Brecha anual de financiamiento comercial regional', color: '#FF3366' },
-  { stat: '30–90d', label: 'Tiempo promedio de liquidación con métodos actuales', color: '#F7B731' },
-  { stat: '3–8%',   label: 'Comisiones ocultas en cartas de crédito tradicionales', color: '#F7B731' },
+  { stat: '40M+',   label: 'PYMEs en LATAM sin acceso a trade finance formal', color: '#E06A6F' },
+  { stat: '$350B',  label: 'Brecha anual de financiamiento comercial regional', color: '#E06A6F' },
+  { stat: '30–90d', label: 'Tiempo promedio de liquidación con métodos actuales', color: '#D9A957' },
+  { stat: '3–8%',   label: 'Comisiones ocultas en cartas de crédito tradicionales', color: '#D9A957' },
 ];
 
 const SOLUTION_POINTS = [
-  { icon: '⬡', color: '#00D4FF', title: 'NexusRouter',     desc: 'Clasifica solicitudes y orquesta el flujo completo en <1s' },
-  { icon: '◈', color: '#9B30FF', title: 'ComplianceAgent', desc: 'KYC/AML vía Bitso Business · ComplianceNFT on-chain' },
-  { icon: '◆', color: '#F7B731', title: 'TradeAgent',       desc: 'Escrow en Arbitrum Stylus (Rust) · LC-NFT transferible' },
-  { icon: '⬡', color: '#00FF94', title: 'YieldAgent',       desc: 'Fondos en Aave V3 durante escrow · APY 4.2%' },
-  { icon: '◉', color: '#FF6B35', title: 'AuditAgent',       desc: 'Merkle bundles de 500 txs · Audit-NFT permanente' },
+  { icon: '⬡', color: '#6E8EFB', title: 'NexusRouter',     desc: 'Clasifica solicitudes y orquesta el flujo completo en <1s' },
+  { icon: '◈', color: '#A7B0C0', title: 'ComplianceAgent', desc: 'KYC/AML vía Bitso Business · ComplianceNFT on-chain' },
+  { icon: '◆', color: '#D9A957', title: 'TradeAgent',       desc: 'Escrow en Arbitrum Stylus (Rust) · LC-NFT transferible' },
+  { icon: '⬡', color: '#4CB98A', title: 'YieldAgent',       desc: 'Fondos en Aave V3 durante escrow · APY 4.2%' },
+  { icon: '◉', color: '#C98D6B', title: 'AuditAgent',       desc: 'Merkle bundles de 500 txs · Audit-NFT permanente' },
 ];
 
 const TECH_STACK = [
-  { name: 'Arbitrum Stylus',  desc: 'Smart contracts en Rust — 10× más eficiente que Solidity',  color: '#00D4FF' },
-  { name: 'Claude Opus 4.7',  desc: 'AI con adaptive thinking + prompt caching ($0.30/1M tokens)', color: '#9B30FF' },
-  { name: 'Bitso Business',   desc: 'HMAC-SHA256 API · SPEI/PIX/PSE/CVU/CCI/TEF multi-rail',     color: '#00FF94' },
-  { name: 'Rare Protocol',    desc: 'Mint de NFTs on-chain — LC, Compliance, Settlement, Audit',  color: '#FF6B35' },
-  { name: 'Next.js 14',       desc: 'App Router · wagmi v2 · TypeScript · Tailwind CSS',          color: '#F7B731' },
-  { name: 'Aave V3',          desc: 'Yield automático sobre fondos en escrow · Arbitrum pool',    color: '#00FF94' },
+  { name: 'Arbitrum Stylus',  desc: 'Smart contracts en Rust — 10× más eficiente que Solidity',  color: '#6E8EFB' },
+  { name: 'Claude Opus 4.7',  desc: 'AI con adaptive thinking + prompt caching ($0.30/1M tokens)', color: '#A7B0C0' },
+  { name: 'Bitso Business',   desc: 'HMAC-SHA256 API · SPEI/PIX/PSE/CVU/CCI/TEF multi-rail',     color: '#4CB98A' },
+  { name: 'Rare Protocol',    desc: 'Mint de NFTs on-chain — LC, Compliance, Settlement, Audit',  color: '#C98D6B' },
+  { name: 'Next.js 14',       desc: 'App Router · wagmi v2 · TypeScript · Tailwind CSS',          color: '#D9A957' },
+  { name: 'Aave V3',          desc: 'Yield automático sobre fondos en escrow · Arbitrum pool',    color: '#4CB98A' },
 ];
 
 const METRICS = [
-  { value: '<60s',  label: 'Settlement E2E',      color: '#00FF94' },
-  { value: '0.3%',  label: 'Fee del protocolo',   color: '#00D4FF' },
-  { value: '4.2%',  label: 'APY yield (Aave V3)', color: '#F7B731' },
-  { value: '3',     label: 'NFTs por operación',  color: '#9B30FF' },
-  { value: '500',   label: 'Txs / audit bundle',  color: '#FF6B35' },
-  { value: '6',     label: 'Países LATAM',         color: '#00D4FF' },
+  { value: '<60s',  label: 'Settlement E2E',      color: '#4CB98A' },
+  { value: '0.3%',  label: 'Fee del protocolo',   color: '#6E8EFB' },
+  { value: '4.2%',  label: 'APY yield (Aave V3)', color: '#D9A957' },
+  { value: '3',     label: 'NFTs por operación',  color: '#A7B0C0' },
+  { value: '500',   label: 'Txs / audit bundle',  color: '#C98D6B' },
+  { value: '6',     label: 'Países LATAM',         color: '#6E8EFB' },
 ];
 
 const TIMELINE = [
@@ -47,25 +48,24 @@ const TIMELINE = [
 
 export default function PitchPage() {
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
       <Navbar />
 
       <div className="page-inner px-4 sm:px-6 max-w-5xl mx-auto pb-20">
 
         {/* ── Header ─────────────────────────────────────────────── */}
-        <div className="py-10 border-b border-[#00D4FF12] text-center">
-          <div className="inline-flex items-center gap-2 mb-4 glass border-cyan rounded-full px-4 py-1.5 text-xs font-mono text-[#00D4FF] uppercase tracking-widest">
+        <div className="py-10 border-b border-[#6E8EFB12] text-center">
+          <div className="inline-flex items-center gap-2 mb-4 glass border-cyan rounded-full px-4 py-1.5 text-xs font-mono text-[#6E8EFB] uppercase tracking-widest">
             <span className="status-dot status-online" />
             ETH México 2026 · Arbitrum Track · Hackathon Pitch
           </div>
           <h1 className="font-orbitron text-4xl sm:text-5xl font-black mb-3">
-            <span className="text-white">NEXUS </span>
-            <span className="gradient-text-cyan">LATAM</span>
+            Nexus LATAM
           </h1>
           <p className="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed">
             El primer protocolo autónomo de financiamiento comercial B2B para América Latina.
             5 agentes IA que liquidan, financian y auditan en{' '}
-            <span className="text-[#F7B731] font-semibold">menos de 60 segundos</span>.
+            <span className="text-[#D9A957] font-semibold">menos de 60 segundos</span>.
           </p>
         </div>
 
@@ -73,8 +73,8 @@ export default function PitchPage() {
         <section className="py-12">
           <FadeIn>
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-1 h-8 bg-[#FF3366] rounded-full" />
-              <h2 className="font-orbitron text-2xl font-black text-white">EL PROBLEMA</h2>
+              <div className="w-1 h-8 bg-[#E06A6F] rounded-full" />
+              <h2 className="font-orbitron text-2xl font-black text-white">El problema</h2>
             </div>
           </FadeIn>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -95,11 +95,11 @@ export default function PitchPage() {
         </section>
 
         {/* ── Solución ────────────────────────────────────────────── */}
-        <section className="py-12 border-t border-[#00D4FF08]">
+        <section className="py-12 border-t border-[#6E8EFB08]">
           <FadeIn>
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-1 h-8 bg-[#00D4FF] rounded-full" />
-              <h2 className="font-orbitron text-2xl font-black text-white">LA SOLUCIÓN</h2>
+              <div className="w-1 h-8 bg-[#6E8EFB] rounded-full" />
+              <h2 className="font-orbitron text-2xl font-black text-white">La solución</h2>
             </div>
             <p className="text-white/50 text-sm mb-8 max-w-2xl">
               NEXUS LATAM usa 5 agentes IA coordinados por Claude Opus 4.7 para automatizar
@@ -117,7 +117,7 @@ export default function PitchPage() {
                   className="w-10 h-10 rounded-lg flex items-center justify-center text-xl shrink-0"
                   style={{ background: `${s.color}18`, border: `1px solid ${s.color}40`, color: s.color }}
                 >
-                  {s.icon}
+                  <Glyph g={s.icon} />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-3">
@@ -138,10 +138,10 @@ export default function PitchPage() {
         </section>
 
         {/* ── Métricas ────────────────────────────────────────────── */}
-        <section className="py-12 border-t border-[#00D4FF08]">
+        <section className="py-12 border-t border-[#6E8EFB08]">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-1 h-8 bg-[#00FF94] rounded-full" />
-            <h2 className="font-orbitron text-2xl font-black text-white">MÉTRICAS CLAVE</h2>
+            <div className="w-1 h-8 bg-[#4CB98A] rounded-full" />
+            <h2 className="font-orbitron text-2xl font-black text-white">Métricas clave</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             {METRICS.map((m) => (
@@ -152,7 +152,7 @@ export default function PitchPage() {
               >
                 <p
                   className="font-orbitron text-3xl font-black mb-1"
-                  style={{ color: m.color, textShadow: `0 0 20px ${m.color}50` }}
+                  style={{ color: m.color }}
                 >
                   {m.value}
                 </p>
@@ -163,10 +163,10 @@ export default function PitchPage() {
         </section>
 
         {/* ── Tech Stack ──────────────────────────────────────────── */}
-        <section className="py-12 border-t border-[#00D4FF08]">
+        <section className="py-12 border-t border-[#6E8EFB08]">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-1 h-8 bg-[#9B30FF] rounded-full" />
-            <h2 className="font-orbitron text-2xl font-black text-white">TECH STACK</h2>
+            <div className="w-1 h-8 bg-[#A7B0C0] rounded-full" />
+            <h2 className="font-orbitron text-2xl font-black text-white">Stack técnico</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {TECH_STACK.map((t) => (
@@ -177,7 +177,7 @@ export default function PitchPage() {
               >
                 <div
                   className="w-2 h-2 rounded-full mt-1.5 shrink-0"
-                  style={{ background: t.color, boxShadow: `0 0 6px ${t.color}` }}
+                  style={{ background: t.color, boxShadow: 'none' }}
                 />
                 <div>
                   <p className="font-orbitron text-xs font-black" style={{ color: t.color }}>{t.name}</p>
@@ -189,10 +189,10 @@ export default function PitchPage() {
         </section>
 
         {/* ── Roadmap ─────────────────────────────────────────────── */}
-        <section className="py-12 border-t border-[#00D4FF08]">
+        <section className="py-12 border-t border-[#6E8EFB08]">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-1 h-8 bg-[#F7B731] rounded-full" />
-            <h2 className="font-orbitron text-2xl font-black text-white">ROADMAP</h2>
+            <div className="w-1 h-8 bg-[#D9A957] rounded-full" />
+            <h2 className="font-orbitron text-2xl font-black text-white">Hoja de ruta</h2>
           </div>
           <div className="space-y-3">
             {TIMELINE.map((t, i) => (
@@ -200,19 +200,19 @@ export default function PitchPage() {
                 <div
                   className="w-3 h-3 rounded-full shrink-0"
                   style={{
-                    background: t.done ? '#00FF94' : 'transparent',
-                    border:     `2px solid ${t.done ? '#00FF94' : 'rgba(255,255,255,0.2)'}`,
-                    boxShadow:  t.done ? '0 0 8px rgba(0,255,148,0.6)' : 'none',
+                    background: t.done ? '#4CB98A' : 'transparent',
+                    border:     `2px solid ${t.done ? '#4CB98A' : 'rgba(255,255,255,0.2)'}`,
+                    boxShadow:  t.done ? 'none' : 'none',
                   }}
                 />
                 <div
                   className="flex-1 glass clip-corner-sm p-3 flex flex-wrap items-center justify-between gap-2"
-                  style={{ borderColor: t.done ? '#00FF9425' : 'rgba(255,255,255,0.06)' }}
+                  style={{ borderColor: t.done ? '#4CB98A25' : 'rgba(255,255,255,0.06)' }}
                 >
                   <div>
                     <span
                       className="font-orbitron text-xs font-black"
-                      style={{ color: t.done ? '#00FF94' : 'rgba(255,255,255,0.6)' }}
+                      style={{ color: t.done ? '#4CB98A' : 'rgba(255,255,255,0.6)' }}
                     >
                       {t.phase}
                     </span>
@@ -220,7 +220,7 @@ export default function PitchPage() {
                   </div>
                   <span
                     className="text-xs font-mono"
-                    style={{ color: t.done ? '#00FF94' : '#F7B731' }}
+                    style={{ color: t.done ? '#4CB98A' : '#D9A957' }}
                   >
                     {t.date}
                     {t.done && ' ✓'}
@@ -235,8 +235,8 @@ export default function PitchPage() {
         <div
           className="py-10 px-8 clip-corner-lg text-center"
           style={{
-            background: 'linear-gradient(135deg, rgba(0,212,255,0.05), rgba(155,48,255,0.05))',
-            border: '1px solid rgba(0,212,255,0.2)',
+            background: 'linear-gradient(135deg, rgba(110,142,251,0.05), rgba(167,176,192,0.05))',
+            border: '1px solid rgba(110,142,251,0.2)',
           }}
         >
           <h3 className="font-orbitron text-xl font-black text-white mb-2">
@@ -247,10 +247,10 @@ export default function PitchPage() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/demo">
-              <button className="btn-solid-cyan px-8 py-3">▶ VER DEMO</button>
+              <button className="btn-solid-cyan px-8 py-3">Ver la demo</button>
             </Link>
             <Link href="/agents">
-              <button className="btn-neon px-8 py-3">AGENTES IA</button>
+              <button className="btn-neon px-8 py-3">Agentes de IA</button>
             </Link>
             <a
               href="https://github.com/ALFA117/Nexus-Latam"
@@ -265,12 +265,12 @@ export default function PitchPage() {
           {/* Hackathon badges */}
           <div className="flex flex-wrap justify-center gap-2 mt-8">
             {[
-              { l: 'ETH México 2026',  c: '#9B30FF' },
-              { l: 'Arbitrum Stylus',  c: '#00D4FF' },
-              { l: 'Claude Opus 4.7',  c: '#F7B731' },
-              { l: 'Bitso Business',   c: '#00FF94' },
-              { l: 'Rare Protocol',    c: '#FF6B35' },
-              { l: 'Aave V3',          c: '#00D4FF' },
+              { l: 'ETH México 2026',  c: '#A7B0C0' },
+              { l: 'Arbitrum Stylus',  c: '#6E8EFB' },
+              { l: 'Claude Opus 4.7',  c: '#D9A957' },
+              { l: 'Bitso Business',   c: '#4CB98A' },
+              { l: 'Rare Protocol',    c: '#C98D6B' },
+              { l: 'Aave V3',          c: '#6E8EFB' },
             ].map(b => (
               <span
                 key={b.l}

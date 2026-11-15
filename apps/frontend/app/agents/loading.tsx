@@ -2,12 +2,12 @@ import { Skeleton } from '../../components/Skeleton';
 
 export default function AgentsLoading() {
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
-      <div className="h-16 border-b border-[#9B30FF10]" />
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
+      <div className="h-16 border-b border-[#A7B0C010]" />
 
       <div className="px-4 sm:px-6 max-w-7xl mx-auto pb-16" style={{ paddingTop: '80px' }}>
         {/* Header */}
-        <div className="py-8 border-b border-[#9B30FF20] space-y-3">
+        <div className="py-8 border-b border-[#A7B0C020] space-y-3">
           <Skeleton className="h-3 w-20" />
           <Skeleton className="h-9 w-64" />
           <Skeleton className="h-3 w-80" />

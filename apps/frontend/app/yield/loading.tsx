@@ -2,12 +2,12 @@ import { Skeleton, KPICardSkeleton } from '../../components/Skeleton';
 
 export default function YieldLoading() {
   return (
-    <div className="min-h-screen bg-[#060D17] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
       <div className="h-16 border-b border-white/5" />
 
       <div className="page-inner px-4 sm:px-6 max-w-6xl mx-auto">
         {/* Header */}
-        <div className="py-8 border-b border-[#00FF9420] space-y-3">
+        <div className="py-8 border-b border-[#4CB98A20] space-y-3">
           <Skeleton className="h-3 w-24" />
           <Skeleton className="h-7 w-48" />
           <Skeleton className="h-3 w-40" />
@@ -29,7 +29,7 @@ export default function YieldLoading() {
           <div className="lg:col-span-2 space-y-3">
             <Skeleton className="h-3 w-40" />
             {[0, 1, 2, 3].map(i => (
-              <div key={i} className="glass clip-corner border-[#00FF9415] p-4 space-y-3">
+              <div key={i} className="glass clip-corner border-[#4CB98A15] p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <Skeleton className="h-4 w-28" />
                   <Skeleton className="h-5 w-20" />
@@ -49,7 +49,7 @@ export default function YieldLoading() {
 
           {/* Sidebar */}
           <div className="space-y-4">
-            <div className="glass clip-corner border-[#00FF9420] p-5 space-y-3">
+            <div className="glass clip-corner border-[#4CB98A20] p-5 space-y-3">
               <Skeleton className="h-3 w-36" />
               <Skeleton className="h-10 w-full rounded-lg" />
               <div className="flex gap-2">
@@ -58,7 +58,7 @@ export default function YieldLoading() {
               <Skeleton className="h-24 w-full rounded-lg" />
             </div>
             <Skeleton className="h-3 w-36" />
-            <div className="glass clip-corner border-[#00FF9415] divide-y divide-[#ffffff05]">
+            <div className="glass clip-corner border-[#4CB98A15] divide-y divide-[#ffffff05]">
               {[0, 1, 2, 3, 4].map(i => (
                 <div key={i} className="px-4 py-3 space-y-1.5">
                   <div className="flex justify-between">

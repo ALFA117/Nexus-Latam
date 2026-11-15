@@ -30,14 +30,14 @@ export function AuditTrailTable({ tradeId }: { tradeId?: string }) {
   }, [tradeId]);
 
   return (
-    <div className="glass clip-corner border-[#FF6B3518] overflow-hidden">
+    <div className="glass clip-corner border-[#C98D6B18] overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-[#FF6B3515]">
-        <span className="font-orbitron text-xs text-[#FF6B35] uppercase tracking-widest">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-[#C98D6B15]">
+        <span className="font-orbitron text-xs text-[#C98D6B] uppercase tracking-widest">
           Audit NFTs
         </span>
-        <span className="flex items-center gap-1.5 text-xs font-mono text-[#FF6B35]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B35] animate-pulse" />
+        <span className="flex items-center gap-1.5 text-xs font-mono text-[#C98D6B]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#C98D6B] animate-pulse" />
           on-chain
         </span>
       </div>
@@ -47,7 +47,7 @@ export function AuditTrailTable({ tradeId }: { tradeId?: string }) {
         {entries.map((e) => (
           <div key={e.batchId} className="px-4 py-3 hover:bg-[#ffffff03] transition-colors">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="font-orbitron text-sm font-bold text-[#FF6B35]">
+              <span className="font-orbitron text-sm font-bold text-[#C98D6B]">
                 BUNDLE {e.batchId}
               </span>
               <span className="text-white/30 text-xs font-mono">{e.timestamp}</span>
@@ -59,13 +59,13 @@ export function AuditTrailTable({ tradeId }: { tradeId?: string }) {
               </div>
               <div>
                 <span className="text-white/25 text-xs font-mono">vol </span>
-                <span className="text-[#F7B731] text-xs font-mono font-semibold">
+                <span className="text-[#D9A957] text-xs font-mono font-semibold">
                   ${(e.volumeUSDC / 1_000_000).toFixed(2)}M
                 </span>
               </div>
               <div>
                 <span className="text-white/25 text-xs font-mono">nft </span>
-                <span className="text-[#9B30FF] text-xs font-mono">{e.nftId}</span>
+                <span className="text-[#A7B0C0] text-xs font-mono">{e.nftId}</span>
               </div>
               <div className="overflow-hidden">
                 <span className="text-white/25 text-xs font-mono">∑ </span>

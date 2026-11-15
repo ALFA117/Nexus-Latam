@@ -10,15 +10,15 @@ interface ComplianceData {
 }
 
 const TIER_COLORS: Record<string, string> = {
-  BASIC:    '#F7B731',
-  VERIFIED: '#00D4FF',
-  PREMIUM:  '#00FF88',
+  BASIC:    '#D9A957',
+  VERIFIED: '#6E8EFB',
+  PREMIUM:  '#4CB98A',
 };
 
 export function ComplianceNFTCard({ data }: { data: ComplianceData }) {
   if (!data.approved) {
     return (
-      <div className="bg-[#1A2840] rounded-xl p-6 border border-red-500/30 max-w-lg">
+      <div className="bg-[#1B2029] rounded-xl p-6 border border-red-500/30 max-w-lg">
         <div className="text-red-400 font-bold text-lg mb-2">✗ Empresa No Aprobada</div>
         <p className="text-gray-400 text-sm">{data.reasoning ?? 'No cumple con los requisitos KYC/AML de NEXUS LATAM.'}</p>
       </div>
@@ -30,11 +30,11 @@ export function ComplianceNFTCard({ data }: { data: ComplianceData }) {
   const scoreBar  = ((data.score ?? 0) / 1000) * 100;
 
   return (
-    <div className="bg-[#1A2840] rounded-xl p-6 border border-[#00D4FF22] max-w-lg">
+    <div className="bg-[#1B2029] rounded-xl p-6 border border-[#6E8EFB22] max-w-lg">
       <div className="flex justify-between items-start mb-4">
         <div>
           <p className="text-gray-400 text-xs uppercase tracking-wider">Compliance NFT</p>
-          <p className="text-[#00D4FF] font-bold text-lg">{data.nftId ?? 'N/A'}</p>
+          <p className="text-[#6E8EFB] font-bold text-lg">{data.nftId ?? 'N/A'}</p>
         </div>
         <span
           className="px-3 py-1 rounded-full text-xs font-bold border"
@@ -49,7 +49,7 @@ export function ComplianceNFTCard({ data }: { data: ComplianceData }) {
           <span className="text-gray-400">KYC Score</span>
           <span style={{ color }} className="font-bold">{data.score ?? 0}/1000</span>
         </div>
-        <div className="h-2 bg-[#0D1B2A] rounded-full overflow-hidden">
+        <div className="h-2 bg-[#101318] rounded-full overflow-hidden">
           <div
             className="h-full rounded-full transition-all"
             style={{ width: `${scoreBar}%`, backgroundColor: color }}
@@ -58,7 +58,7 @@ export function ComplianceNFTCard({ data }: { data: ComplianceData }) {
       </div>
 
       {data.reasoning && (
-        <p className="text-gray-400 text-xs border-t border-[#00D4FF22] pt-3 mt-3">
+        <p className="text-gray-400 text-xs border-t border-[#6E8EFB22] pt-3 mt-3">
           {data.reasoning}
         </p>
       )}
