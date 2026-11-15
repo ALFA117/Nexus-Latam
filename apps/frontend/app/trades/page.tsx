@@ -2,14 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { useNexusAPI }                       from '../../hooks/useNexusAPI';
-import { TradeCard }                         from '../../components/TradeCard';
 import { Navbar }                            from '../../components/Navbar';
 import { TradeCreator }                      from '../../components/TradeCreator';
 import { AgentStatusPanel }                  from '../../components/AgentStatusPanel';
 import { TradeCardSkeleton, KPICardSkeleton } from '../../components/Skeleton';
 import { DemoBadge }                         from '../../components/DemoBadge';
 import Link                                  from 'next/link';
-import { Glyph } from '../../components/Icon';
+import { Icon } from '../../components/Icon';
 
 const STATE_LABELS: Record<string, string> = {
   ALL:       'Todas',
@@ -20,29 +19,38 @@ const STATE_LABELS: Record<string, string> = {
   DISPUTED:  'Disputa',
 };
 
-const STATE_COLORS: Record<string, string> = {
-  PENDING:   '#D9A957',
-  FUNDED:    '#6E8EFB',
-  DELIVERED: '#6E8EFB',
-  SETTLED:   '#4CB98A',
-  DISPUTED:  '#E06A6F',
-};
-
 const MOCK_TRADES = [
   { id: 'NEXUS-8821', state: 'SETTLED',   amount: '$25,000', buyer: '0x1a2b...', seller: '0xcd34...', country: 'MX', rail: 'SPEI', time: '58s',  nft: '#8821' },
-  { id: 'NEXUS-8820', state: 'FUNDED',    amount: '$12,500', buyer: '0xef56...', seller: '0x78ab...', country: 'BR', rail: 'PIX',  time: '--',    nft: '#8820' },
-  { id: 'NEXUS-8819', state: 'PENDING',   amount: '$8,000',  buyer: '0xcd12...', seller: '0x34ef...', country: 'CO', rail: 'PSE',  time: '--',    nft: '#8819' },
+  { id: 'NEXUS-8820', state: 'FUNDED',    amount: '$12,500', buyer: '0xef56...', seller: '0x78ab...', country: 'BR', rail: 'PIX',  time: '—',    nft: '#8820' },
+  { id: 'NEXUS-8819', state: 'PENDING',   amount: '$8,000',  buyer: '0xcd12...', seller: '0x34ef...', country: 'CO', rail: 'PSE',  time: '—',    nft: '#8819' },
   { id: 'NEXUS-8818', state: 'SETTLED',   amount: '$50,000', buyer: '0xab89...', seller: '0xcd67...', country: 'AR', rail: 'CVU',  time: '52s',   nft: '#8818' },
-  { id: 'NEXUS-8817', state: 'DISPUTED',  amount: '$3,200',  buyer: '0x90ef...', seller: '0x12ab...', country: 'PE', rail: 'CCI',  time: '--',    nft: '#8817' },
-  { id: 'NEXUS-8816', state: 'DELIVERED', amount: '$18,750', buyer: '0xbc23...', seller: '0x45de...', country: 'CL', rail: 'TEF',  time: '--',    nft: '#8816' },
+  { id: 'NEXUS-8817', state: 'DISPUTED',  amount: '$3,200',  buyer: '0x90ef...', seller: '0x12ab...', country: 'PE', rail: 'CCI',  time: '—',    nft: '#8817' },
+  { id: 'NEXUS-8816', state: 'DELIVERED', amount: '$18,750', buyer: '0xbc23...', seller: '0x45de...', country: 'CL', rail: 'TEF',  time: '—',    nft: '#8816' },
 ];
 
-const KPI = [
-  { label: 'Volumen 24h',    value: '$1.24M', sub: 'USDC',       color: '#6E8EFB', icon: '📊' },
-  { label: 'Ops. hoy',       value: '48',     sub: 'operaciones', color: '#D9A957', icon: '⚡' },
-  { label: 'Yield generado', value: '$4,320', sub: 'USDC',       color: '#4CB98A', icon: '📈' },
-  { label: 'NFTs acuñados',  value: '144',    sub: 'en cadena',  color: '#A7B0C0', icon: '◈' },
-];
+const STATE_TONE: Record<string, { fg: string; bg: string; bd: string }> = {
+  PENDING:   { fg: '#D9A957', bg: 'rgba(217,169,87,0.10)',  bd: 'rgba(217,169,87,0.35)' },
+  FUNDED:    { fg: '#C7D1FD', bg: 'rgba(110,142,251,0.10)', bd: 'rgba(110,142,251,0.35)' },
+  DELIVERED: { fg: '#C7D1FD', bg: 'rgba(110,142,251,0.10)', bd: 'rgba(110,142,251,0.35)' },
+  SETTLED:   { fg: '#4CB98A', bg: 'rgba(76,185,138,0.10)',  bd: 'rgba(76,185,138,0.35)' },
+  DISPUTED:  { fg: '#E06A6F', bg: 'rgba(224,106,111,0.10)', bd: 'rgba(224,106,111,0.35)' },
+};
+
+function StateChip({ state }: { state: string }) {
+  const t = STATE_TONE[state] ?? { fg: '#A3ABB8', bg: 'transparent', bd: '#323A47' };
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs whitespace-nowrap"
+      style={{ color: t.fg, background: t.bg, border: `1px solid ${t.bd}` }}
+    >
+      <span className="w-1.5 h-1.5 rounded-full" style={{ background: t.fg }} />
+      {STATE_LABELS[state] ?? state}
+    </span>
+  );
+}
+
+const toNumber = (v: unknown) => Number(String(v ?? '').replace(/[^0-9.]/g, '')) || 0;
+const usd = (n: number) => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
 
 export default function TradesPage() {
   const { loading, error, getTrades } = useNexusAPI();
@@ -73,75 +81,80 @@ export default function TradesPage() {
     return matchState && matchSearch;
   });
 
+  /* Summary derived from the rows on screen — no invented totals. */
+  const summary = [
+    { label: 'Operaciones',   value: String(displayTrades.length) },
+    { label: 'Monto total',   value: usd(displayTrades.reduce((s, t) => s + toNumber(t.amount), 0)), unit: 'USDC' },
+    { label: 'Liquidadas',    value: String(displayTrades.filter(t => t.state === 'SETTLED').length) },
+    { label: 'En disputa',    value: String(displayTrades.filter(t => t.state === 'DISPUTED').length) },
+  ];
+
   return (
-    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white">
       <Navbar />
 
-      <div className="page-inner px-4 sm:px-6 max-w-[1328px] mx-auto">
+      <div className="page-inner px-4 sm:px-6 max-w-[1280px] mx-auto">
         {/* Header */}
-        <div className="flex flex-wrap items-end justify-between gap-4 py-8 border-b border-[#6E8EFB12]">
-          <div>
-            <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#6E8EFB] transition-colors">
-              ← Inicio
-            </Link>
-            <h1 className="font-orbitron text-3xl sm:text-4xl text-[#E8EAEE] mt-1">
-              Centro de operaciones
-            </h1>
-            <p className="text-white/40 text-xs font-mono mt-1">
-              Operaciones comerciales B2B · datos de ejemplo
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            {usingMock && <DemoBadge label="Datos de ejemplo, sin backend" />}
-            <button
-              onClick={() => setTab('new')}
-              className="btn-solid-cyan"
-            >
-              + Nueva operación
+        <header className="pt-6 pb-8 border-b border-[#232934]">
+          <Link href="/" className="inline-flex items-center min-h-[44px] text-sm text-[#A3ABB8] hover:text-[#E8EAEE] transition-colors">
+            ← Inicio
+          </Link>
+          <div className="flex flex-wrap items-end justify-between gap-6 mt-2">
+            <div className="max-w-2xl">
+              <div className="mb-4">
+                <DemoBadge label={usingMock ? 'Datos de ejemplo · sin backend' : 'Demo · Arbitrum Sepolia'} />
+              </div>
+              <h1 className="font-display text-[34px] sm:text-[44px] text-[#E8EAEE]">
+                Centro de operaciones
+              </h1>
+              <p className="text-[#A3ABB8] text-base mt-3 leading-relaxed">
+                Cartas de crédito B2B entre países de Latinoamérica: estado, monto, riel de pago y documento on-chain de cada operación.
+              </p>
+            </div>
+            <button onClick={() => setTab('new')} className="btn-primary">
+              <Icon name="plus" size={16} />
+              Nueva operación
             </button>
           </div>
-        </div>
+        </header>
 
-        {/* KPI strip -- always illustrative, no endpoint backs these numbers */}
-        <div className="pt-6 flex justify-end">
-          <DemoBadge label="KPIs de ejemplo" />
-        </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-2 pb-6">
-          {loading
-            ? Array.from({ length: 4 }).map((_, i) => <KPICardSkeleton key={i} />)
-            : KPI.map((k) => (
-            <div
-              key={k.label}
-              className="glass clip-corner p-4 flex items-center gap-3"
-              style={{ borderColor: `${k.color}22` }}
-            >
-              <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center text-lg shrink-0"
-                style={{ background: `${k.color}15`, border: `1px solid ${k.color}30` }}
-              >
-                <Glyph g={k.icon} />
-              </div>
-              <div>
-                <p className="font-orbitron text-lg font-black" style={{ color: k.color }}>
-                  {k.value}
-                </p>
-                <p className="text-white/35 text-xs font-mono">{k.label}</p>
-              </div>
+        {/* Summary of the sample */}
+        <section aria-labelledby="resumen" className="py-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+            <h2 id="resumen" className="text-sm font-medium text-[#E8EAEE]">Resumen de la muestra</h2>
+            <span className="text-xs text-[#A3ABB8]">Calculado sobre las operaciones listadas abajo</span>
+          </div>
+          {loading ? (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              {Array.from({ length: 4 }).map((_, i) => <KPICardSkeleton key={i} />)}
             </div>
-          ))}
-        </div>
+          ) : (
+            <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#232934] border border-[#232934] rounded-[10px] overflow-hidden">
+              {summary.map(k => (
+                <div key={k.label} className="bg-[#14181E] px-4 sm:px-5 py-4 flex flex-col-reverse">
+                  <dt className="text-sm text-[#A3ABB8] mt-1">{k.label}</dt>
+                  <dd className="font-mono text-xl sm:text-2xl text-[#E8EAEE]">
+                    {k.value}
+                    {k.unit && <span className="text-xs text-[#A3ABB8] ml-1.5">{k.unit}</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </section>
 
-        {/* Tab nav */}
-
-        <div className="flex gap-1 mb-6 border-b border-[#6E8EFB12]">
+        {/* Tabs */}
+        <div role="tablist" className="flex gap-6 mb-6 border-b border-[#232934]">
           {(['list', 'new'] as const).map((t) => (
             <button
               key={t}
+              role="tab"
+              aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={`px-5 py-2.5 text-xs font-orbitron uppercase tracking-widest transition-all border-b-2 -mb-px ${
+              className={`min-h-[44px] text-[15px] transition-colors border-b-2 -mb-px ${
                 tab === t
-                  ? 'text-[#6E8EFB] border-[#6E8EFB]'
-                  : 'text-white/30 border-transparent hover:text-white/60'
+                  ? 'text-[#E8EAEE] border-[#6E8EFB]'
+                  : 'text-[#A3ABB8] border-transparent hover:text-[#E8EAEE]'
               }`}
             >
               {t === 'list' ? 'Operaciones' : 'Nueva operación'}
@@ -151,156 +164,145 @@ export default function TradesPage() {
 
         {/* Tab: List */}
         {tab === 'list' && (
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 pb-12">
-            {/* Main trades list — 3 cols */}
-            <div className="lg:col-span-3">
-              {/* Search + count */}
-              <div className="flex flex-col sm:flex-row gap-3 mb-4">
-                <div className="relative flex-1">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white/25 text-xs font-mono">⌕</span>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 pb-16">
+            <div className="min-w-0">
+              {/* Search + filters */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
+                <label className="relative flex-1">
+                  <span className="sr-only">Buscar operaciones</span>
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A3ABB8]">
+                    <Icon name="search" size={16} />
+                  </span>
                   <input
                     type="text"
-                    placeholder="Buscar por ID, wallet, país..."
+                    placeholder="Buscar por ID, wallet o país"
                     value={search}
                     onChange={e => setSearch(e.target.value)}
-                    className="w-full bg-[#0B0D11] border border-[#6E8EFB18] focus:border-[#6E8EFB44] rounded-lg pl-8 pr-4 py-2.5 text-white/70 text-xs placeholder-white/20 focus:outline-none font-mono transition-colors"
+                    className="w-full min-h-[44px] bg-[#14181E] border border-[#232934] focus:border-[#6E8EFB] rounded-lg pl-10 pr-10 text-base sm:text-sm text-[#E8EAEE] placeholder:text-[#A3ABB8]/80 focus:outline-none transition-colors"
                   />
                   {search && (
                     <button
                       onClick={() => setSearch('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 text-xs"
-                    >×</button>
+                      aria-label="Limpiar búsqueda"
+                      className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-[#A3ABB8] hover:text-[#E8EAEE]"
+                    >
+                      <Icon name="close" size={14} />
+                    </button>
                   )}
-                </div>
-                <span className="self-center text-white/25 text-xs font-mono shrink-0">
-                  {filtered.length} / {displayTrades.length} ops
+                </label>
+                <span className="text-sm text-[#A3ABB8] shrink-0">
+                  <span className="font-mono text-[#E8EAEE]">{filtered.length}</span> de <span className="font-mono">{displayTrades.length}</span> operaciones
                 </span>
               </div>
 
-              {/* Filter chips */}
-              <div className="flex flex-wrap gap-2 mb-5">
+              <div className="flex flex-wrap gap-2 mb-5" role="group" aria-label="Filtrar por estado">
                 {Object.keys(STATE_LABELS).map((f) => (
                   <button
                     key={f}
                     onClick={() => setFilter(f)}
-                    className="clip-corner-sm px-3 py-1 text-xs font-mono uppercase tracking-wider transition-all"
-                    style={{
-                      background: filter === f ? (STATE_COLORS[f] ?? '#6E8EFB') + '25' : 'transparent',
-                      color:      filter === f ? (STATE_COLORS[f] ?? '#6E8EFB') : 'rgba(255,255,255,0.35)',
-                      border:     `1px solid ${filter === f ? (STATE_COLORS[f] ?? '#6E8EFB') + '60' : 'rgba(255,255,255,0.08)'}`,
-                    }}
+                    aria-pressed={filter === f}
+                    className={`min-h-[44px] px-3.5 rounded-md text-sm border transition-colors ${
+                      filter === f
+                        ? 'border-[#6E8EFB] bg-[#6E8EFB]/10 text-[#E8EAEE]'
+                        : 'border-[#232934] text-[#A3ABB8] hover:border-[#323A47] hover:text-[#E8EAEE]'
+                    }`}
                   >
                     {STATE_LABELS[f]}
                   </button>
                 ))}
               </div>
 
-              {loading && (
-                <div className="space-y-3">
-                  {Array.from({ length: 4 }).map((_, i) => <TradeCardSkeleton key={i} />)}
-                </div>
+              {!loading && usingMock && (
+                <p className="flex items-start gap-2 text-sm text-[#A3ABB8] mb-4">
+                  <span className="text-[#D9A957] mt-0.5 shrink-0"><Icon name="alert" size={16} /></span>
+                  La API de operaciones no está desplegada en esta demo, así que se muestran operaciones de ejemplo.
+                </p>
               )}
 
-              {error && (
-                <div className="glass border-[#E06A6F40] p-4 rounded mb-4 text-[#E06A6F] text-sm font-mono">
+              {error && !usingMock && (
+                <div role="alert" className="border border-[#E06A6F55] bg-[#E06A6F10] rounded-lg p-4 mb-4 text-[#E06A6F] text-sm">
                   {error}
                 </div>
               )}
 
-              {/* Trade table */}
-              {filtered.length > 0 ? (
-                <div className="space-y-2">
-                  {/* Header row — oculto en mobile */}
-                  <div className="hidden sm:grid grid-cols-6 gap-2 px-4 text-white/25 text-xs font-mono uppercase tracking-widest pb-1">
+              {loading ? (
+                <div className="space-y-3">
+                  {Array.from({ length: 4 }).map((_, i) => <TradeCardSkeleton key={i} />)}
+                </div>
+              ) : filtered.length > 0 ? (
+                <div className="panel overflow-hidden">
+                  {/* Header row — desktop */}
+                  <div className="hidden md:grid grid-cols-[1.3fr_1.2fr_1fr_1fr_0.8fr_0.6fr] gap-4 px-5 py-3 text-xs text-[#A3ABB8] border-b border-[#232934] bg-[#101318]">
                     <span>ID</span>
                     <span>Estado</span>
-                    <span>Monto</span>
-                    <span>País / Rail</span>
+                    <span className="text-right">Monto</span>
+                    <span>País · riel</span>
                     <span>LC-NFT</span>
-                    <span>Tiempo</span>
+                    <span className="text-right">Tiempo</span>
                   </div>
-                  {filtered.map((trade) => {
-                    const color = STATE_COLORS[trade.state] ?? '#fff';
-                    return (
-                      <Link key={trade.id} href={`/trades/${trade.id}`}>
-                        {/* Desktop: grid 6 cols */}
-                        <div
-                          className="hidden sm:grid grid-cols-6 gap-2 glass clip-corner px-4 py-3 card-hover cursor-pointer"
-                          style={{ borderColor: `${color}20` }}
+                  <ul className="divide-y divide-[#232934]">
+                    {filtered.map((trade) => (
+                      <li key={trade.id}>
+                        <Link
+                          href={`/trades/${trade.id}`}
+                          className="block px-4 md:px-5 py-3.5 hover:bg-[#1B2029] transition-colors"
                         >
-                          <span className="font-mono text-xs text-white/70 truncate">{trade.id}</span>
-                          <span
-                            className="text-xs font-orbitron font-bold clip-corner-sm px-2 py-0.5 self-center text-center"
-                            style={{ color, background: `${color}15`, border: `1px solid ${color}35` }}
-                          >
-                            {trade.state}
-                          </span>
-                          <span className="font-orbitron text-sm font-bold text-white">{trade.amount}</span>
-                          <span className="text-xs font-mono text-white/50">{trade.country} · {trade.rail}</span>
-                          <span className="text-xs font-mono text-[#A7B0C0]">{trade.nft}</span>
-                          <span className="text-xs font-mono font-bold"
-                            style={{ color: trade.time !== '--' ? '#4CB98A' : 'rgba(255,255,255,0.25)' }}>
-                            {trade.time}
-                          </span>
-                        </div>
-                        {/* Mobile: card layout */}
-                        <div
-                          className="sm:hidden glass clip-corner px-4 py-3 card-hover cursor-pointer"
-                          style={{ borderColor: `${color}20` }}
-                        >
-                          <div className="flex items-center justify-between mb-2">
-                            <span className="font-mono text-xs text-white/70">{trade.id}</span>
-                            <span
-                              className="text-xs font-orbitron font-bold clip-corner-sm px-2 py-0.5"
-                              style={{ color, background: `${color}15`, border: `1px solid ${color}35` }}
-                            >
-                              {trade.state}
-                            </span>
+                          {/* Desktop */}
+                          <div className="hidden md:grid grid-cols-[1.3fr_1.2fr_1fr_1fr_0.8fr_0.6fr] gap-4 items-center text-sm">
+                            <span className="font-mono text-[#E8EAEE] truncate">{trade.id}</span>
+                            <span><StateChip state={trade.state} /></span>
+                            <span className="font-mono text-[#E8EAEE] text-right">{trade.amount}</span>
+                            <span className="text-[#A3ABB8]">{trade.country} · {trade.rail}</span>
+                            <span className="font-mono text-[#A3ABB8]">{trade.nft}</span>
+                            <span className="font-mono text-right text-[#A3ABB8]">{trade.time}</span>
                           </div>
-                          <div className="flex items-center justify-between">
-                            <span className="font-orbitron text-base font-bold text-white">{trade.amount}</span>
-                            <div className="flex items-center gap-2 text-xs font-mono">
-                              <span className="text-white/40">{trade.country} · {trade.rail}</span>
-                              <span className="text-[#A7B0C0]">{trade.nft}</span>
-                              <span style={{ color: trade.time !== '--' ? '#4CB98A' : 'rgba(255,255,255,0.25)' }}>
-                                {trade.time}
-                              </span>
+                          {/* Mobile */}
+                          <div className="md:hidden">
+                            <div className="flex items-center justify-between gap-3 mb-1.5">
+                              <span className="font-mono text-sm text-[#E8EAEE]">{trade.id}</span>
+                              <StateChip state={trade.state} />
+                            </div>
+                            <div className="flex items-center justify-between gap-3 text-sm">
+                              <span className="font-mono text-[#E8EAEE]">{trade.amount}</span>
+                              <span className="text-[#A3ABB8]">{trade.country} · {trade.rail} · <span className="font-mono">{trade.time}</span></span>
                             </div>
                           </div>
-                        </div>
-                      </Link>
-                    );
-                  })}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ) : (
-                <div className="text-center py-20 text-white/25">
-                  <p className="font-orbitron text-xl mb-3">Sin operaciones</p>
-                  <button
-                    onClick={() => setTab('new')}
-                    className="btn-neon text-xs"
-                  >
-                    Crear la primera
-                  </button>
+                <div className="panel text-center py-16 px-6">
+                  <p className="font-display text-2xl text-[#E8EAEE] mb-2">Sin resultados</p>
+                  <p className="text-[#A3ABB8] text-sm mb-6">Ninguna operación coincide con la búsqueda o el filtro.</p>
+                  <div className="flex flex-wrap justify-center gap-3">
+                    <button onClick={() => { setSearch(''); setFilter('ALL'); }} className="btn-secondary">
+                      Limpiar filtros
+                    </button>
+                    <button onClick={() => setTab('new')} className="btn-primary">
+                      Nueva operación
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
 
-            {/* Sidebar — agent panel */}
-            <div className="space-y-4">
+            <aside className="min-w-0">
               <AgentStatusPanel />
-            </div>
+            </aside>
           </div>
         )}
 
         {/* Tab: New trade */}
         {tab === 'new' && (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-12">
-            <div className="lg:col-span-2">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 pb-16">
+            <div className="min-w-0">
               <TradeCreator />
             </div>
-            <div>
+            <aside className="min-w-0">
               <AgentStatusPanel />
-            </div>
+            </aside>
           </div>
         )}
       </div>

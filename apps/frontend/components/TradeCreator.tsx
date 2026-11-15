@@ -29,15 +29,6 @@ interface LogLine {
   agent: string;
 }
 
-const AGENT_COLORS: Record<string, string> = {
-  ComplianceAgent: '#A7B0C0',
-  TradeAgent:      '#D9A957',
-  NexusRouter:     '#6E8EFB',
-  YieldAgent:      '#4CB98A',
-  AuditAgent:      '#C98D6B',
-  SYSTEM:          '#ffffff44',
-};
-
 const RAILS: Record<string, string> = { MX: 'SPEI', BR: 'PIX', CO: 'PSE', AR: 'CVU', PE: 'CCI', CL: 'TEF' };
 
 const STEPS_META = [
@@ -112,7 +103,7 @@ export function TradeCreator() {
 
       /* ── LC NFT ───────────────────────────────────────────────── */
       const lcId = Math.floor(Math.random() * 9000) + 1000;
-      addLog(`Acuñando Carta de Crédito NFT...`, 'agent', 'TradeAgent');
+      addLog(`Acuñando carta de crédito NFT...`, 'agent', 'TradeAgent');
       await delay(700);
       addLog(`rare mint --name "LC-#${lcId}" --attribute "amount_usdc=${tradeData.amountUSDC},status=ACTIVE,rail=${rail}"`, 'cmd', 'TradeAgent');
       await delay(1400);
@@ -132,12 +123,12 @@ export function TradeCreator() {
         lcNFT:         `#${lcId}`,
         escrowTx:      `${escrowAddr}...`,
         yieldAPY:      '4.2%',
-        settlement:    `<60s via ${rail}`,
+        settlement:    `<60s vía ${rail}`,
         cost:          '30 bps (0.3%)',
       });
 
       setStep('confirmed');
-      addLog(`✓ OPERACIÓN ${tradeId} creada (simulada)`, 'success', 'SYSTEM');
+      addLog(`✓ Operación ${tradeId} creada (simulada)`, 'success', 'SYSTEM');
       toast('success', `Operación ${tradeId} creada`, `LC-NFT #${lcId} · ComplianceNFT #${compNft} acuñados`);
     } catch (err) {
       addLog(`ERROR: ${err}`, 'error', 'SYSTEM');
@@ -152,26 +143,26 @@ export function TradeCreator() {
   const stepIdx = STEPS_META.findIndex(s => s.key === step);
 
   return (
-    <div className="glass clip-corner border-[#6E8EFB18] overflow-hidden">
-      {/* Persistent across every step -- the "CREADA EXITOSAMENTE" screen at
+    <div className="surface rounded-[10px] overflow-hidden">
+      {/* Persistent across every step -- the confirmation screen at
           the end needs this just as much as the form does. */}
       <div className="flex justify-end px-4 pt-3">
         <DemoBadge label="Simulación, sin backend real" />
       </div>
       {/* Step progress bar */}
-      <div className="flex border-b border-[#6E8EFB12]">
+      <div className="flex border-b border-[#232934]">
         {STEPS_META.map((s, i) => {
           const active   = s.key === step;
           const done     = i < stepIdx;
-          const color    = done ? '#4CB98A' : active ? '#6E8EFB' : '#ffffff18';
+          const color    = done ? '#4CB98A' : active ? '#6E8EFB' : '#A3ABB8';
           return (
             <div
               key={s.key}
-              className="flex-1 flex items-center justify-center gap-1.5 py-3 text-xs font-orbitron uppercase tracking-wider transition-all"
+              className="flex-1 flex items-center justify-center gap-1.5 py-3 text-xs font-semibold tabular-nums transition-all"
               style={{ color, borderBottom: active ? `2px solid ${color}` : '2px solid transparent' }}
             >
               <span
-                className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-black"
+                className="w-5 h-5 rounded-full flex items-center justify-center text-xs"
                 style={{ background: done ? '#4CB98A30' : active ? '#6E8EFB25' : 'transparent', border: `1px solid ${color}` }}
               >
                 {done ? '✓' : s.num}
@@ -186,20 +177,20 @@ export function TradeCreator() {
         {/* STEP: Form */}
         {step === 'form' && (
           <div className="max-w-lg">
-            <h2 className="font-orbitron text-base font-black text-[#D9A957] mb-2 uppercase tracking-wide">
-              Nueva Operación Comercial
+            <h2 className="font-display text-2xl text-[#E8EAEE] mb-2">
+              Nueva operación comercial
             </h2>
-            <p className="text-white/30 text-xs font-mono mb-4">
+            <p className="text-[#A3ABB8] text-sm mb-6">
               El flujo de abajo es un guion local (setTimeout): no llama a ningún backend ni firma nada on-chain.
             </p>
             <div className="space-y-4">
               {[
-                { label: 'Dirección del Vendedor', key: 'sellerAddress', placeholder: '0x...', type: 'text' },
+                { label: 'Dirección del vendedor', key: 'sellerAddress', placeholder: '0x...', type: 'text' },
                 { label: 'Monto (USDC)',            key: 'amountUSDC',   placeholder: '25000', type: 'number' },
                 { label: 'Plazo (días)',             key: 'deadlineDays', placeholder: '30',    type: 'number' },
               ].map(({ label, key, placeholder, type }) => (
                 <div key={key}>
-                  <label className="text-white/40 text-xs font-mono uppercase tracking-widest block mb-1.5">
+                  <label className="text-[#E8EAEE] text-sm block mb-1.5">
                     {label}
                   </label>
                   <input
@@ -207,19 +198,19 @@ export function TradeCreator() {
                     placeholder={placeholder}
                     value={tradeData[key as keyof TradeData]}
                     onChange={e => setTradeData({ ...tradeData, [key]: e.target.value })}
-                    className="w-full bg-[#0B0D11] border border-[#6E8EFB22] focus:border-[#6E8EFB66] rounded-lg px-4 py-3 text-[#6E8EFB] text-sm placeholder-white/15 focus:outline-none font-mono transition-colors clip-corner-sm"
+                    className="w-full min-h-[44px] bg-[#0B0D11] border border-[#323A47] focus:border-[#6E8EFB] rounded-lg px-4 py-2.5 text-[#E8EAEE] text-base placeholder:text-[#A3ABB8]/70 focus:outline-none font-mono transition-colors"
                   />
                 </div>
               ))}
 
               <div>
-                <label className="text-white/40 text-xs font-mono uppercase tracking-widest block mb-1.5">
-                  País de Destino
+                <label className="text-[#E8EAEE] text-sm block mb-1.5">
+                  País de destino
                 </label>
                 <select
                   value={tradeData.destinationCountry}
                   onChange={e => setTradeData({ ...tradeData, destinationCountry: e.target.value })}
-                  className="w-full bg-[#0B0D11] border border-[#6E8EFB22] focus:border-[#6E8EFB66] rounded-lg px-4 py-3 text-white text-sm focus:outline-none font-mono transition-colors"
+                  className="w-full min-h-[44px] bg-[#0B0D11] border border-[#323A47] focus:border-[#6E8EFB] rounded-lg px-4 py-2.5 text-[#E8EAEE] text-base focus:outline-none transition-colors"
                 >
                   {Object.entries({ MX: 'México (SPEI)', BR: 'Brasil (PIX)', CO: 'Colombia (PSE)', AR: 'Argentina (CVU)', PE: 'Perú (CCI)', CL: 'Chile (TEF)' }).map(([v, l]) => (
                     <option key={v} value={v}>{l}</option>
@@ -230,20 +221,20 @@ export function TradeCreator() {
               <button
                 onClick={createTrade}
                 disabled={!tradeData.sellerAddress || !tradeData.amountUSDC}
-                className="btn-solid-cyan w-full py-4 disabled:opacity-40"
+                className="btn-primary w-full disabled:opacity-40"
               >
                 Lanzar operación →
               </button>
 
               <div className="grid grid-cols-3 gap-3 pt-1">
                 {[
-                  { v: '0.3%',  l: 'Fee protocolo' },
-                  { v: '<60s',  l: 'Settlement' },
-                  { v: '4.2%',  l: 'Yield APY' },
+                  { v: '0.3%',  l: 'Comisión' },
+                  { v: '<60s',  l: 'Liquidación' },
+                  { v: '4.2%',  l: 'APY Aave' },
                 ].map(s => (
-                  <div key={s.l} className="text-center glass clip-corner-sm p-2 border-[#6E8EFB12]">
-                    <p className="font-orbitron text-sm font-black text-[#6E8EFB]">{s.v}</p>
-                    <p className="text-white/30 text-xs font-mono">{s.l}</p>
+                  <div key={s.l} className="border-l border-[#232934] pl-3">
+                    <p className="font-mono text-sm text-[#E8EAEE]">{s.v}</p>
+                    <p className="text-[#A3ABB8] text-xs">{s.l}</p>
                   </div>
                 ))}
               </div>
@@ -256,8 +247,8 @@ export function TradeCreator() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-2 h-2 rounded-full bg-[#6E8EFB] animate-pulse" />
-              <span className="font-orbitron text-sm text-[#6E8EFB] uppercase tracking-wide">
-                {step === 'compliance' ? 'ComplianceAgent ejecutando...' : 'TradeAgent creando escrow...'}
+              <span className="text-sm text-[#E8EAEE]">
+                {step === 'compliance' ? 'ComplianceAgent verificando…' : 'TradeAgent creando el escrow…'}
               </span>
             </div>
             <Terminal logs={logs} loading={loading} logRef={logRef} />
@@ -269,7 +260,7 @@ export function TradeCreator() {
           <div>
             <div className="flex items-center gap-2 mb-5">
               <span className="text-[#4CB98A] text-lg">✓</span>
-              <span className="font-orbitron text-sm text-[#4CB98A] uppercase tracking-wide">
+              <span className="text-sm text-[#4CB98A]">
                 Operación {result.tradeId} creada
               </span>
             </div>
@@ -278,10 +269,10 @@ export function TradeCreator() {
               {Object.entries(result).map(([k, v]) => (
                 <div
                   key={k}
-                  className="glass clip-corner-sm p-3 border-[#6E8EFB15]"
+                  className="rounded-md p-3 border border-[#232934] bg-[#101318]"
                 >
-                  <p className="text-white/30 text-xs font-mono uppercase mb-0.5">{k}</p>
-                  <p className="text-[#6E8EFB] text-sm font-mono font-semibold truncate">{v}</p>
+                  <p className="text-[#A3ABB8] text-xs mb-0.5">{k}</p>
+                  <p className="text-[#E8EAEE] text-sm font-mono truncate">{v}</p>
                 </div>
               ))}
             </div>
@@ -291,13 +282,13 @@ export function TradeCreator() {
             <div className="flex flex-wrap gap-3 mt-4">
               <button
                 onClick={reset}
-                className="btn-neon text-xs py-2 px-6"
+                className="btn-secondary"
               >
                 + Nueva operación
               </button>
               <a
                 href={`/trades/${result.tradeId}`}
-                className="btn-solid-cyan text-xs py-2 px-6 inline-block"
+                className="btn-primary"
               >
                 Ver operación →
               </a>
@@ -317,17 +308,12 @@ function Terminal({ logs, loading, logRef }: {
   return (
     <div className="terminal rounded-lg overflow-hidden">
       {/* Header */}
-      <div className="flex items-center gap-2 px-4 py-2 border-b border-[#6E8EFB12]">
-        <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#E06A6F]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#D9A957]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#4CB98A]" />
-        </div>
-        <span className="text-white/25 text-xs font-mono ml-2">nexus-protocol — demo-trace</span>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 px-4 py-2.5 border-b border-[#232934] font-sans">
+        <span className="text-[#E8EAEE] text-[13px]">Bitácora de agentes</span><span className="text-xs text-[#A3ABB8]">· simulada</span>
         {loading && (
           <span className="ml-auto flex items-center gap-1.5 text-xs font-mono text-[#6E8EFB]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#6E8EFB] animate-pulse" />
-            RUNNING
+            Procesando
           </span>
         )}
       </div>
@@ -335,21 +321,20 @@ function Terminal({ logs, loading, logRef }: {
       {/* Log output */}
       <div ref={logRef} className="p-4 space-y-1 max-h-64 overflow-y-auto">
         {logs.map((line, i) => {
-          const agentColor = AGENT_COLORS[line.agent] ?? '#6E8EFB';
-          return (
-            <div key={i} className="flex gap-2 text-xs font-mono leading-relaxed">
-              <span className="text-white/15 select-none shrink-0">
+                    return (
+            <div key={i} className="flex gap-2 text-[13px] font-mono leading-relaxed min-w-0 break-words">
+              <span className="text-[#A3ABB8]/60 select-none shrink-0">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <span className="shrink-0 font-bold" style={{ color: agentColor }}>
-                [{line.agent}]
+              <span className="shrink-0 text-[#A3ABB8]">
+                {line.agent}
               </span>
               <span
                 style={{
                   color: line.type === 'success' ? '#4CB98A'
-                       : line.type === 'cmd'     ? '#D9A957'
+                       : line.type === 'cmd'     ? '#C7D1FD'
                        : line.type === 'error'   ? '#E06A6F'
-                       : 'rgba(255,255,255,0.55)',
+                       : '#E8EAEE',
                 }}
               >
                 {line.text}
@@ -360,7 +345,7 @@ function Terminal({ logs, loading, logRef }: {
         {loading && (
           <div className="flex gap-2 text-xs font-mono">
             <span className="text-white/15">··</span>
-            <span className="text-[#6E8EFB] blink">█</span>
+            <span className="text-[#6E8EFB] blink">▍</span>
           </div>
         )}
       </div>
