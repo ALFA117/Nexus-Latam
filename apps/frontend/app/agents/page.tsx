@@ -43,7 +43,7 @@ para liquidar operaciones en < 60 segundos. Siempre verifica compliance primero.
     model: 'claude-opus-4-7',
     thinking: 'adaptive',
     description:
-      'Ejecuta KYC/AML completo via Bitso Business API con HMAC-SHA256. Valida contra listas OFAC, SAT y DIAN. Acuña un ComplianceNFT en Arbitrum con score (0-1000), tier y vigencia.',
+      'Ejecuta KYC/AML completo vía Bitso Business API con HMAC-SHA256. Valida contra listas OFAC, SAT y DIAN. Acuña un ComplianceNFT en Arbitrum con score (0-1000), tier y vigencia.',
     tools: [
       { name: 'bitso_kyc_verify',  desc: 'POST /v3/kyc/verify con HMAC-SHA256 auth' },
       { name: 'ofac_check',        desc: 'Cruza contra lista OFAC/SAT/DIAN en tiempo real' },
@@ -63,23 +63,23 @@ FATF compliance obligatorio en cada transacción.`,
   {
     id: 'trade',
     name: 'Trade Agent',
-    role: 'Cartas de Crédito & LC',
+    role: 'Cartas de crédito',
     color: '#D9A957',
     icon: '◆',
     level: 94,
     model: 'claude-opus-4-7',
     thinking: 'adaptive',
     description:
-      'Emite Cartas de Crédito programables como NFTs (LC-NFTs) transferibles. Gestiona el escrow on-chain en TradeEscrow.sol (Rust/Stylus) y liquida cuando se confirma la entrega del bien.',
+      'Emite cartas de crédito programables como NFTs (LC-NFTs) transferibles. Gestiona el escrow on-chain en TradeEscrow.sol (Rust/Stylus) y liquida cuando se confirma la entrega del bien.',
     tools: [
       { name: 'create_escrow',     desc: 'TradeEscrow::create_trade() en Arbitrum Stylus' },
       { name: 'mint_lc_nft',       desc: 'Acuña LC-NFT con monto, ruta y condiciones' },
       { name: 'confirm_delivery',  desc: 'Verifica entrega y libera fondos del escrow' },
-      { name: 'bitso_fx_quote',    desc: 'Obtiene cotización FX USDC→FIAT via Bitso' },
+      { name: 'bitso_fx_quote',    desc: 'Obtiene cotización FX USDC→FIAT vía Bitso' },
     ],
     metrics: { volume: '$1.2M', lcs: '891', settled: '99.1%', avg_time: '58s' },
     prompt: `Eres TradeAgent de NEXUS LATAM.
-Tu misión: emitir Cartas de Crédito programables y gestionar escrow on-chain.
+Tu misión: emitir cartas de crédito programables y gestionar escrow on-chain.
 Verifica compliance ANTES de crear cualquier escrow. El LC-NFT es transferible
 en mercado secundario. Settlement automático al confirmar entrega.`,
     skills: ['Letter of Credit', 'Escrow Mgmt', 'LC-NFT Mint', 'Settlement'],
@@ -106,7 +106,7 @@ en mercado secundario. Settlement automático al confirmar entrega.`,
     ],
     metrics: { tvl: '$842K', apy: '4.2%', earned: '$32,104', positions: '4 activas' },
     prompt: `Eres YieldAgent de NEXUS LATAM.
-Tu misión: maximizar el rendimiento de los fondos en escrow via Aave V3.
+Tu misión: maximizar el rendimiento de los fondos en escrow vía Aave V3.
 Deposita USDC inmediatamente al crear el escrow. Al settlement, calcula el yield
 exacto y distribúyelo: 80% al seller, 20% al protocolo. APY target: > 3.5%.`,
     skills: ['Aave V3', 'Yield Farming', 'Auto-compound', 'Risk Mgmt'],
@@ -131,7 +131,7 @@ exacto y distribúyelo: 80% al seller, 20% al protocolo. APY target: > 3.5%.`,
       { name: 'pin_ipfs',          desc: 'Pina metadata del bundle en IPFS' },
       { name: 'generate_report',   desc: 'Genera reporte PDF de auditoría descargable' },
     ],
-    metrics: { bundles: '42', transactions: '21,000+', volume: '$24.5M', uptime: '100%' },
+    metrics: { bundles: '5', transactions: '2,312', volume: '$4.82M', uptime: '100%' },
     prompt: `Eres AuditAgent de NEXUS LATAM.
 Tu misión: mantener trazabilidad inmutable de TODAS las operaciones.
 Cada 500 transacciones: construye Merkle tree, acuña Audit-NFT, pina en IPFS.
@@ -154,42 +154,50 @@ const FLOW_STEPS = [
   { agent: 'AuditAgent',      color: '#C98D6B', action: 'Acuña Audit-NFT + Merkle root' },
 ];
 
+const METRIC_LABEL: Record<string, string> = {
+  processed: 'Procesadas', uptime: 'Disponibilidad', latency: 'Latencia', errors: 'Errores',
+  verified: 'Verificados', nfts: 'NFTs', accuracy: 'Precisión', avg_score: 'Score promedio',
+  volume: 'Volumen', lcs: 'Cartas emitidas', settled: 'Liquidadas', avg_time: 'Tiempo promedio',
+  tvl: 'TVL', apy: 'APY', earned: 'Rendimiento', positions: 'Posiciones',
+  bundles: 'Lotes', transactions: 'Transacciones',
+};
+
 export default function AgentsPage() {
   const [selected, setSelected] = useState<string>('router');
   const agent = AGENTS.find(a => a.id === selected)!;
 
   return (
-    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white">
       <Navbar />
 
       <div className="page-inner px-4 sm:px-6 max-w-[1328px] mx-auto pb-16">
         {/* Header */}
         <div className="py-8 border-b border-[#A7B0C020]">
-          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#A7B0C0] transition-colors">
+          <Link href="/" className="text-white/30 text-xs hover:text-[#A7B0C0] transition-colors">
             ← Inicio
           </Link>
           <FadeIn>
           <div className="flex flex-wrap items-end justify-between gap-3 mt-2">
             <div>
-              <h1 className="font-orbitron text-3xl sm:text-4xl text-[#E8EAEE]">
+              <h1 className="font-display text-[34px] sm:text-[44px] text-[#E8EAEE]">
                 Capa de agentes
               </h1>
-              <p className="text-white/40 text-xs font-mono mt-1">
+              <p className="text-white/40 text-xs mt-1">
                 5 agentes autónomos · Claude Opus 4.7 · Adaptive Thinking · Prompt Caching
               </p>
             </div>
             <div className="flex items-center gap-4">
               <div className="text-center">
-                <p className="font-orbitron text-lg font-black text-[#A7B0C0]">5</p>
-                <p className="text-white/30 text-xs font-mono">Agentes</p>
+                <p className="font-semibold tabular-nums text-lg text-[#E8EAEE]">5</p>
+                <p className="text-white/30 text-xs">Agentes</p>
               </div>
               <div className="text-center">
-                <p className="font-orbitron text-lg font-black text-[#6E8EFB]">Opus 4.7</p>
-                <p className="text-white/30 text-xs font-mono">Modelo</p>
+                <p className="font-semibold tabular-nums text-lg text-[#E8EAEE]">Opus 4.7</p>
+                <p className="text-white/30 text-xs">Modelo</p>
               </div>
               <div className="text-center">
-                <p className="font-orbitron text-lg font-black text-[#4CB98A]">$0.30</p>
-                <p className="text-white/30 text-xs font-mono">/1M tokens cache</p>
+                <p className="font-semibold tabular-nums text-lg text-[#E8EAEE]">$0.30</p>
+                <p className="text-white/30 text-xs">/1M tokens cache</p>
               </div>
             </div>
           </div>
@@ -202,11 +210,11 @@ export default function AgentsPage() {
             <button
               key={a.id}
               onClick={() => setSelected(a.id)}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-orbitron font-bold uppercase tracking-wide whitespace-nowrap transition-all shrink-0"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold tabular-nums tracking-wide whitespace-nowrap transition-all shrink-0"
               style={{
-                background:  selected === a.id ? `${a.color}20` : 'transparent',
-                color:       selected === a.id ? a.color : 'rgba(255,255,255,0.35)',
-                border:      `1px solid ${selected === a.id ? `${a.color}50` : 'rgba(255,255,255,0.08)'}`,
+                background:  selected === a.id ? 'rgba(110,142,251,0.10)' : 'transparent',
+                color:       selected === a.id ? '#E8EAEE' : '#A3ABB8',
+                border:      `1px solid ${selected === a.id ? '#6E8EFB' : '#232934'}`,
               }}
             >
               <span><Glyph g={a.icon} /></span>
@@ -224,60 +232,37 @@ export default function AgentsPage() {
           <div className="lg:col-span-2 space-y-4">
             {/* Agent card header */}
             <div
-              className="glass clip-corner p-6"
-              style={{ borderColor: `${agent.color}30`, boxShadow: 'none' }}
+              className="surface rounded-[10px] p-6"
+              style={{ borderColor: '#232934', boxShadow: 'none' }}
             >
               <div className="flex items-start gap-4 mb-4">
                 <div
                   className="w-16 h-16 rounded-xl flex items-center justify-center text-3xl shrink-0"
-                  style={{ background: `${agent.color}15`, border: `2px solid ${agent.color}40`, color: agent.color }}
+                  style={{ background: '#1B2029', border: '1px solid #323A47', color: '#E8EAEE' }}
                 >
                   <Glyph g={agent.icon} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-3 mb-1">
-                    <h2 className="font-orbitron text-xl font-black" style={{ color: agent.color }}>
+                    <h2 className="font-display text-2xl" style={{ color: '#E8EAEE' }}>
                       {agent.name}
                     </h2>
-                    <span
-                      className="clip-corner-sm text-xs font-orbitron px-2 py-0.5"
-                      style={{ color: '#4CB98A', background: '#4CB98A15', border: '1px solid #4CB98A30' }}
-                    >
-                      LVL {agent.level}
-                    </span>
-                    <span className="flex items-center gap-1.5 text-xs font-mono text-[#4CB98A]">
-                      <span className="status-dot status-online" />
-                      ONLINE
+                    <span className="flex items-center gap-1.5 text-xs text-[#D9A957]">
+                      <span className="status-dot status-warning" />
+                      Simulado
                     </span>
                   </div>
-                  <p className="text-white/50 text-xs font-mono uppercase tracking-widest mb-2">
+                  <p className="text-white/50 text-xs mb-2">
                     {agent.role}
                   </p>
                   <p className="text-white/60 text-sm leading-relaxed">{agent.description}</p>
                 </div>
               </div>
-
-              {/* XP bar */}
-              <div className="flex items-center gap-3">
-                <span className="text-white/30 text-xs font-mono w-6">XP</span>
-                <div className="flex-1 progress-bar">
-                  <div
-                    className="progress-fill"
-                    style={{
-                      width: `${agent.xp}%`,
-                      background: `linear-gradient(90deg, ${agent.color}88, ${agent.color})`,
-                    }}
-                  />
-                </div>
-                <span className="text-xs font-mono font-bold" style={{ color: agent.color }}>
-                  {agent.xp}%
-                </span>
-              </div>
-            </div>
+                          </div>
 
             {/* Tools */}
-            <div className="glass clip-corner p-5" style={{ borderColor: `${agent.color}18` }}>
-              <p className="font-orbitron text-xs uppercase tracking-widest mb-4" style={{ color: agent.color }}>
+            <div className="surface rounded-[10px] p-5" style={{ borderColor: '#232934' }}>
+              <p className="font-semibold tabular-nums text-xs mb-4" style={{ color: '#E8EAEE' }}>
                 Herramientas (Tool Use)
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -285,12 +270,12 @@ export default function AgentsPage() {
                   <div
                     key={tool.name}
                     className="rounded-lg p-3"
-                    style={{ background: `${agent.color}08`, border: `1px solid ${agent.color}20` }}
+                    style={{ background: '#1B2029', border: '1px solid #323A47' }}
                   >
-                    <p className="font-mono text-xs font-bold mb-1" style={{ color: agent.color }}>
+                    <p className="font-mono text-xs font-bold mb-1" style={{ color: '#E8EAEE' }}>
                       {tool.name}()
                     </p>
-                    <p className="text-white/40 text-xs font-mono leading-relaxed">{tool.desc}</p>
+                    <p className="text-white/40 text-xs leading-relaxed">{tool.desc}</p>
                   </div>
                 ))}
               </div>
@@ -299,21 +284,16 @@ export default function AgentsPage() {
             {/* System prompt preview */}
             <div className="terminal rounded-lg overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#6E8EFB12]">
-                <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#E06A6F]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#D9A957]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#4CB98A]" />
-                </div>
-                <span className="text-white/25 text-xs font-mono ml-2">system_prompt.txt</span>
+                <span className="text-[#A3ABB8] text-xs font-mono">system_prompt.txt</span>
                 <span
-                  className="ml-auto text-xs font-mono clip-corner-sm px-2 py-0.5"
-                  style={{ color: agent.color, background: `${agent.color}15`, border: `1px solid ${agent.color}30` }}
+                  className="ml-auto text-xs font-mono rounded-md px-2 py-0.5"
+                  style={{ color: '#E8EAEE', background: '#1B2029', border: '1px solid #323A47' }}
                 >
                   {agent.model}
                 </span>
               </div>
               <pre className="p-4 text-xs font-mono leading-relaxed whitespace-pre-wrap"
-                style={{ color: `${agent.color}cc` }}>
+                style={{ color: '#E8EAEE' }}>
                 {agent.prompt}
               </pre>
             </div>
@@ -322,15 +302,15 @@ export default function AgentsPage() {
           {/* Right: metrics + config */}
           <div className="space-y-4">
             {/* Metrics */}
-            <div className="glass clip-corner p-4" style={{ borderColor: `${agent.color}20` }}>
-              <p className="font-orbitron text-xs uppercase tracking-widest mb-4 text-white/40">
-                Métricas de ejemplo
+            <div className="surface rounded-[10px] p-4" style={{ borderColor: '#232934' }}>
+              <p className="font-semibold tabular-nums text-xs mb-4 text-white/40">
+                Métricas ilustrativas · no medidas
               </p>
               <div className="space-y-3">
                 {Object.entries(agent.metrics).map(([k, v]) => (
                   <div key={k} className="flex justify-between items-center">
-                    <span className="text-white/35 text-xs font-mono uppercase">{k}</span>
-                    <span className="font-orbitron text-sm font-bold" style={{ color: agent.color }}>
+                    <span className="text-[#A3ABB8] text-sm">{METRIC_LABEL[k] ?? k}</span>
+                    <span className="font-semibold tabular-nums text-sm" style={{ color: '#E8EAEE' }}>
                       {v}
                     </span>
                   </div>
@@ -339,8 +319,8 @@ export default function AgentsPage() {
             </div>
 
             {/* Config */}
-            <div className="glass clip-corner p-4" style={{ borderColor: `${agent.color}20` }}>
-              <p className="font-orbitron text-xs uppercase tracking-widest mb-4 text-white/40">
+            <div className="surface rounded-[10px] p-4" style={{ borderColor: '#232934' }}>
+              <p className="font-semibold tabular-nums text-xs mb-4 text-white/40">
                 Configuración Claude
               </p>
               <div className="space-y-2.5 text-xs font-mono">
@@ -353,23 +333,23 @@ export default function AgentsPage() {
                 ].map(({ k, v }) => (
                   <div key={k} className="flex justify-between">
                     <span className="text-white/30">{k}:</span>
-                    <span style={{ color: agent.color }}>{v}</span>
+                    <span style={{ color: '#E8EAEE' }}>{v}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Skills */}
-            <div className="glass clip-corner p-4" style={{ borderColor: `${agent.color}20` }}>
-              <p className="font-orbitron text-xs uppercase tracking-widest mb-3 text-white/40">
+            <div className="surface rounded-[10px] p-4" style={{ borderColor: '#232934' }}>
+              <p className="font-semibold tabular-nums text-xs mb-3 text-white/40">
                 Skills
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {agent.skills.map(sk => (
                   <span
                     key={sk}
-                    className="clip-corner-sm text-xs font-mono px-2.5 py-1"
-                    style={{ color: agent.color, background: `${agent.color}10`, border: `1px solid ${agent.color}30` }}
+                    className="rounded-md text-xs font-mono px-2.5 py-1"
+                    style={{ color: '#E8EAEE', background: '#1B2029', border: '1px solid #323A47' }}
                   >
                     {sk}
                   </span>
@@ -378,8 +358,8 @@ export default function AgentsPage() {
             </div>
 
             {/* Connections */}
-            <div className="glass clip-corner p-4" style={{ borderColor: `${agent.color}20` }}>
-              <p className="font-orbitron text-xs uppercase tracking-widest mb-3 text-white/40">
+            <div className="surface rounded-[10px] p-4" style={{ borderColor: '#232934' }}>
+              <p className="font-semibold tabular-nums text-xs mb-3 text-white/40">
                 Se comunica con
               </p>
               <div className="space-y-1.5">
@@ -387,7 +367,7 @@ export default function AgentsPage() {
                   const connected = AGENTS.find(a => a.name === c);
                   return (
                     <div key={c} className="flex items-center gap-2 text-xs font-mono">
-                      <span style={{ color: connected?.color ?? '#fff' }}>
+                      <span style={{ color: '#A3ABB8' }}>
                         <Glyph g={connected?.icon} />
                       </span>
                       <span className="text-white/55">{c}</span>
@@ -401,42 +381,42 @@ export default function AgentsPage() {
 
         {/* Operation flow */}
         <div className="mt-10">
-          <p className="font-orbitron text-xs text-white/30 uppercase tracking-widest mb-4 text-center">
+          <p className="font-semibold tabular-nums text-xs text-white/30 mb-4 text-center">
             Flujo de Orquestación · Operación Completa
           </p>
-          <div className="glass clip-corner-lg p-5 border-[#6E8EFB12]">
+          <div className="surface rounded-[14px] p-5 border-[#6E8EFB12]">
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
               {FLOW_STEPS.map((s, i) => (
                 <div key={i} className="text-center">
                   <div
-                    className="w-8 h-8 rounded-lg mx-auto mb-1.5 flex items-center justify-center text-xs font-orbitron font-black"
-                    style={{ background: `${s.color}20`, border: `1px solid ${s.color}40`, color: s.color }}
+                    className="w-8 h-8 rounded-lg mx-auto mb-1.5 flex items-center justify-center text-xs font-semibold tabular-nums"
+                    style={{ background: '#1B2029', border: '1px solid #323A47', color: '#E8EAEE' }}
                   >
                     {i + 1}
                   </div>
-                  <p className="text-xs font-orbitron font-bold mb-1" style={{ color: s.color }}>
+                  <p className="text-xs font-semibold tabular-nums mb-1" style={{ color: '#E8EAEE' }}>
                     {s.agent.replace('Agent', '').replace('Nexus', 'NX')}
                   </p>
-                  <p className="text-white/35 text-xs font-mono leading-tight">{s.action}</p>
+                  <p className="text-white/35 text-xs leading-tight">{s.action}</p>
                 </div>
               ))}
             </div>
             <div className="mt-4 pt-4 border-t border-[#6E8EFB10] flex flex-wrap items-center justify-center gap-6 text-center">
               <div>
-                <p className="font-orbitron text-lg font-black text-[#D9A957]">&lt; 60s</p>
-                <p className="text-white/30 text-xs font-mono">End-to-end</p>
+                <p className="font-semibold tabular-nums text-lg text-[#E8EAEE]">&lt; 60s</p>
+                <p className="text-white/30 text-xs">End-to-end</p>
               </div>
               <div>
-                <p className="font-orbitron text-lg font-black text-[#A7B0C0]">Claude Opus 4.7</p>
-                <p className="text-white/30 text-xs font-mono">Modelo base</p>
+                <p className="font-semibold tabular-nums text-lg text-[#E8EAEE]">Claude Opus 4.7</p>
+                <p className="text-white/30 text-xs">Modelo base</p>
               </div>
               <div>
-                <p className="font-orbitron text-lg font-black text-[#4CB98A]">$0.30/1M</p>
-                <p className="text-white/30 text-xs font-mono">Con prompt caching</p>
+                <p className="font-semibold tabular-nums text-lg text-[#E8EAEE]">$0.30/1M</p>
+                <p className="text-white/30 text-xs">Con prompt caching</p>
               </div>
               <div>
-                <p className="font-orbitron text-lg font-black text-[#6E8EFB]">Adaptive</p>
-                <p className="text-white/30 text-xs font-mono">Thinking mode</p>
+                <p className="font-semibold tabular-nums text-lg text-[#E8EAEE]">Adaptive</p>
+                <p className="text-white/30 text-xs">Thinking mode</p>
               </div>
             </div>
           </div>
@@ -448,17 +428,17 @@ export default function AgentsPage() {
         {/* CTA */}
         <div className="flex flex-wrap items-center justify-center gap-4 mt-10">
           <Link href="/demo">
-            <button className="btn-solid-cyan text-sm px-8 py-3">
+            <button className="btn-primary text-sm px-8 py-3">
               Ver la demo
             </button>
           </Link>
           <Link href="/trades">
-            <button className="btn-neon text-sm px-8 py-3">
+            <button className="btn-secondary text-sm px-8 py-3">
               Centro de operaciones
             </button>
           </Link>
           <Link href="/pitch">
-            <button className="text-white/40 hover:text-white/60 text-sm font-mono transition-colors border border-white/10 hover:border-white/20 px-6 py-3 rounded">
+            <button className="text-white/40 hover:text-white/60 text-sm transition-colors border border-white/10 hover:border-white/20 px-6 py-3 rounded">
               Pitch
             </button>
           </Link>
@@ -490,11 +470,11 @@ const MOCK_RESPONSES: Record<string, string[]> = {
   ],
   trade: [
     'Crear un escrow cuesta 0.3% del monto (30 bps). Ejemplo: $25,000 USDC → fee $75 USDC. Gas en Arbitrum: ~$0.02. Total real: $75.02.',
-    'LC-NFT #8821: SETTLED ✓ — $25,000 USDC liquidados en 58s via SPEI. Yield generado: +$312 USDC. Audit: Bundle #42.',
+    'LC-NFT #8821: SETTLED ✓ — $25,000 USDC liquidados en 58s vía SPEI. Yield generado: +$312 USDC. Audit: Bundle #42.',
     'Si el plazo expira sin confirm_delivery, el escrow entra en DISPUTED. TradeAgent notifica a ambas partes y escala al NexusOrchestrator.',
   ],
   yield: [
-    'APY actual en Aave V3 Arbitrum pool USDC: 4.2%. Este dato se actualiza en tiempo real cada 15 minutos via NexusVault.getAPY().',
+    'APY actual en Aave V3 Arbitrum pool USDC: 4.2%. Este dato se actualiza en tiempo real cada 15 minutos vía NexusVault.getAPY().',
     'Proyección para $25,000 USDC a 30 días al 4.2% APY: +$86.30 USDC. Split: $69.04 al seller (80%) + $17.26 al protocolo (20%).',
     'El yield se distribuye automáticamente cuando TradeAgent ejecuta release_funds() en el settlement. Sin acción manual requerida.',
   ],
@@ -540,18 +520,18 @@ function AgentQueryPanel({ agent }: { agent: { id: string; color: string; name: 
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
   return (
-    <div className="mt-10 glass clip-corner-lg p-6" style={{ borderColor: `${agent.color}25` }}>
+    <div className="mt-10 surface rounded-[14px] p-6" style={{ borderColor: '#232934' }}>
       <div className="flex items-center gap-3 mb-5">
-        <span className="text-xl" style={{ color: agent.color }}><Glyph g={agent.icon} /></span>
+        <span className="text-xl" style={{ color: '#E8EAEE' }}><Glyph g={agent.icon} /></span>
         <div>
-          <p className="font-orbitron text-sm font-black" style={{ color: agent.color }}>
+          <p className="font-semibold tabular-nums text-sm" style={{ color: '#E8EAEE' }}>
             Consultar {agent.name}
           </p>
-          <p className="text-white/35 text-xs font-mono">Simulación de respuesta del agente</p>
+          <p className="text-white/35 text-xs">Simulación de respuesta del agente</p>
         </div>
         <div className="ml-auto flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: agent.color }} />
-          <span className="text-xs font-mono" style={{ color: agent.color }}>ONLINE</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#D9A957]" />
+          <span className="text-xs text-[#D9A957]">Simulado</span>
         </div>
       </div>
 
@@ -561,11 +541,11 @@ function AgentQueryPanel({ agent }: { agent: { id: string; color: string; name: 
           <button
             key={s}
             onClick={() => sendQuery(s)}
-            className="text-xs font-mono px-3 py-1.5 rounded-lg transition-all hover:scale-105"
+            className="text-sm min-h-[44px] px-3.5 rounded-lg transition-colors hover:!border-[#4A5466] text-left"
             style={{
-              background: `${agent.color}10`,
-              border:     `1px solid ${agent.color}30`,
-              color:      `${agent.color}cc`,
+              background: '#1B2029',
+              border: '1px solid #323A47',
+              color: '#E8EAEE',
             }}
           >
             {s}
@@ -581,16 +561,15 @@ function AgentQueryPanel({ agent }: { agent: { id: string; color: string; name: 
           onChange={e => setQuery(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && sendQuery(query)}
           placeholder={`Pregunta a ${agent.name}...`}
-          className="flex-1 bg-[#0B0D11] rounded-lg px-4 py-2.5 text-white/70 text-xs placeholder-white/20 focus:outline-none font-mono transition-colors"
-          style={{ border: `1px solid ${agent.color}25` }}
+          className="flex-1 min-w-0 min-h-[44px] bg-[#0B0D11] rounded-lg px-4 text-[#E8EAEE] text-base sm:text-sm placeholder:text-[#A3ABB8]/70 focus:outline-none transition-colors"
+          style={{ border: '1px solid #323A47' }}
         />
         <button
           onClick={() => sendQuery(query)}
           disabled={typing || !query.trim()}
-          className="px-5 py-2.5 rounded-lg text-xs font-orbitron font-black transition-all disabled:opacity-40"
-          style={{ background: `${agent.color}25`, color: agent.color, border: `1px solid ${agent.color}50` }}
+          className="btn-secondary disabled:opacity-40"
         >
-          SEND
+          Enviar
         </button>
       </div>
 
@@ -598,14 +577,14 @@ function AgentQueryPanel({ agent }: { agent: { id: string; color: string; name: 
       {(displayed || typing) && (
         <div
           className="terminal rounded-lg p-4 text-xs font-mono leading-relaxed"
-          style={{ borderColor: `${agent.color}25` }}
+          style={{ borderColor: '#232934' }}
         >
-          <div className="flex items-center gap-2 mb-2 pb-2 border-b" style={{ borderColor: `${agent.color}20` }}>
-            <span style={{ color: agent.color }}>[{agent.name}]</span>
+          <div className="flex items-center gap-2 mb-2 pb-2 border-b" style={{ borderColor: '#232934' }}>
+            <span style={{ color: '#E8EAEE' }}>[{agent.name}]</span>
             <span className="text-white/25">→ respuesta</span>
-            {typing && <span className="ml-auto text-xs font-mono animate-pulse" style={{ color: agent.color }}>typing...</span>}
+            {typing && <span className="ml-auto text-xs font-mono animate-pulse" style={{ color: '#E8EAEE' }}>escribiendo…</span>}
           </div>
-          <p style={{ color: `${agent.color}cc` }}>
+          <p style={{ color: '#E8EAEE' }}>
             {displayed}
             {typing && <span className="blink text-white/60">█</span>}
           </p>

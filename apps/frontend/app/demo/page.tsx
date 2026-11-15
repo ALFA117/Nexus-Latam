@@ -4,7 +4,8 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { Navbar }   from '../../components/Navbar';
 import { useToast } from '../../components/ToastProvider';
 import Link         from 'next/link';
-import { Glyph } from '../../components/Icon';
+import { Glyph, Icon } from '../../components/Icon';
+import { DemoBadge } from '../../components/DemoBadge';
 
 /* ── Demo steps ────────────────────────────────────────────────────── */
 const STEPS = [
@@ -15,7 +16,7 @@ const STEPS = [
     icon: '⬡',
     title: 'Solicitud recibida',
     subtitle: 'Empresa MX necesita pagar proveedor BR',
-    description: 'NexusRouter clasifica la solicitud: Carta de Crédito por $25,000 USDC de México a Brasil via PIX. Verifica SLA y enruta a ComplianceAgent.',
+    description: 'NexusRouter clasifica la solicitud: carta de crédito por $25,000 USDC de México a Brasil vía PIX. Verifica SLA y enruta a ComplianceAgent.',
     logs: [
       { t: 0,    c: '#6E8EFB', text: '[NexusRouter] Solicitud entrante: LC $25,000 MX→BR PIX' },
       { t: 600,  c: '#ffffff44', text: '[NexusRouter] Clasificando tipo de operación...' },
@@ -61,7 +62,7 @@ const STEPS = [
     icon: '◆',
     title: 'Escrow + LC-NFT creados',
     subtitle: 'TradeEscrow.sol (Rust/Stylus) · Rare Protocol',
-    description: 'TradeAgent despliega un escrow en TradeEscrow.sol y acuña la Carta de Crédito como NFT transferible en Arbitrum. Los fondos quedan bloqueados hasta confirmar entrega.',
+    description: 'TradeAgent despliega un escrow en TradeEscrow.sol y acuña la carta de crédito como NFT transferible en Arbitrum. Los fondos quedan bloqueados hasta confirmar entrega.',
     logs: [
       { t: 0,    c: '#D9A957', text: '[TradeAgent] TradeEscrow::create_trade(amount=25000_000000)' },
       { t: 900,  c: '#D9A957', text: '[TradeAgent] Escrow 0xa1b2c3... · 25,000 USDC bloqueados' },
@@ -93,7 +94,7 @@ const STEPS = [
     icon: '◆',
     title: 'Entrega confirmada · Settlement',
     subtitle: 'Liberación del escrow + yield distribuido',
-    description: 'La empresa confirmó la recepción de la mercancía. TradeAgent libera el escrow. YieldAgent distribuye el yield generado. Settlement via PIX en Brasil completado.',
+    description: 'La empresa confirmó la recepción de la mercancía. TradeAgent libera el escrow. YieldAgent distribuye el yield generado. Settlement vía PIX en Brasil completado.',
     logs: [
       { t: 0,    c: '#D9A957', text: '[TradeAgent] confirm_delivery(trade=NEXUS-8821) llamado' },
       { t: 700,  c: '#D9A957', text: '[TradeAgent] TradeEscrow::release_funds() ejecutado' },
@@ -142,61 +143,53 @@ function TerminalLog({ logs, running }: { logs: { t: number; c: string; text: st
   }, [visible]);
 
   return (
-    <div className="terminal rounded-lg overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#6E8EFB12]">
-        <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#E06A6F]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#D9A957]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-[#4CB98A]" />
-        </div>
-        <span className="text-white/25 text-xs font-mono ml-2">nexus — agent-trace</span>
+    <div className="terminal rounded-[10px] overflow-hidden">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 px-4 py-2.5 border-b border-[#232934] font-sans">
+        <span className="text-[13px] text-[#E8EAEE]">Bitácora del agente</span>
+        <span className="text-xs text-[#A3ABB8]">· script, sin backend</span>
         {running && (
-          <span className="ml-auto flex items-center gap-1.5 text-xs font-mono text-[#6E8EFB]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#6E8EFB] animate-pulse" />
-            RUNNING
+          <span className="ml-auto flex items-center gap-1.5 text-xs text-[#A3ABB8]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#6E8EFB]" />
+            Reproduciendo
           </span>
         )}
       </div>
       <div ref={ref} className="p-4 space-y-1.5 min-h-[160px] max-h-[220px] overflow-y-auto">
-        {logs.map((l, i) => (
-          <div
-            key={i}
-            className="text-xs font-mono transition-all duration-300"
-            style={{
-              opacity: visible.includes(i) ? 1 : 0,
-              transform: visible.includes(i) ? 'none' : 'translateX(-8px)',
-              color: l.c,
-            }}
-          >
-            {l.text}
-          </div>
-        ))}
+        {logs.map((l, i) => {
+          const ok = l.text.includes('✓');
+          const m = l.text.match(/^\[([^\]]+)\]\s*(.*)$/);
+          const body = (m ? m[2] : l.text).replace('✓ ', '');
+          return (
+            <div
+              key={i}
+              className="text-[13px] font-mono leading-relaxed transition-opacity duration-300 break-words"
+              style={{ opacity: visible.includes(i) ? 1 : 0 }}
+            >
+              {m && <span className="text-[#A3ABB8]">{m[1]} </span>}
+              <span className={ok ? 'text-[#4CB98A]' : 'text-[#E8EAEE]'}>{body}</span>
+            </div>
+          );
+        })}
         {running && visible.length < logs.length && (
-          <span className="text-[#6E8EFB] text-xs font-mono blink">█</span>
+          <span className="text-[#6E8EFB] text-xs font-mono blink">▍</span>
         )}
       </div>
     </div>
   );
 }
 
-/* ── NFT Badge ─────────────────────────────────────────────────────── */
+/* ── On-chain document row ─────────────────────────────────────────── */
 function NFTBadge({ nft }: { nft: NonNullable<typeof STEPS[0]['nft']> }) {
   return (
-    <div
-      className="glass clip-corner p-4 text-center float"
-      style={{ borderColor: `${nft.color}35`, boxShadow: 'none' }}
-    >
-      <div
-        className="w-12 h-12 rounded-xl mx-auto mb-2 flex items-center justify-center text-2xl"
-        style={{ background: `${nft.color}20`, border: `2px solid ${nft.color}50`, color: nft.color }}
-      >
-        <Glyph g={nft.icon} />
+    <div className="flex items-center gap-3 px-4 py-3 border-b border-[#232934] last:border-0">
+      <span className="w-8 h-8 rounded-md border border-[#323A47] bg-[#1B2029] flex items-center justify-center text-[#A3ABB8] shrink-0">
+        <Glyph g={nft.icon} size={16} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm text-[#E8EAEE]">{nft.type}</p>
+        <p className="font-mono text-xs text-[#A3ABB8] truncate">{nft.id}</p>
       </div>
-      <p className="font-orbitron text-xs font-black mb-0.5" style={{ color: nft.color }}>
-        {nft.type}
-      </p>
-      <p className="font-mono text-sm font-bold text-white">{nft.id}</p>
-      <p className="text-[#4CB98A] text-xs font-mono mt-1">✓ Acuñado</p>
+      <span className="text-xs text-[#D9A957]">Simulado</span>
     </div>
   );
 }
@@ -264,7 +257,7 @@ export default function DemoPage() {
         setCompleted(true);
         stopProgress();
         setStepProgress(100);
-        toast('success', '¡Demo completado!', 'Flujo completo: KYC → Escrow → LC-NFT → Yield → Settlement → Audit en 58s');
+        toast('success', 'Demo completada', 'Flujo completo: KYC → Escrow → LC-NFT → Yield → Settlement → Audit en 58s');
         return;
       }
       goTo(idx);
@@ -306,35 +299,38 @@ export default function DemoPage() {
   const progress = ((current + 1) / STEPS.length) * 100;
 
   return (
-    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white">
       <Navbar />
 
-      <div className="page-inner px-4 sm:px-6 max-w-[1328px] mx-auto pb-16">
+      <div className="page-inner px-4 sm:px-6 max-w-[1280px] mx-auto pb-16">
 
         {/* Header */}
-        <div className="py-8 border-b border-[#6E8EFB12]">
-          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#6E8EFB] transition-colors">
+        <header className="pt-6 pb-8 border-b border-[#232934]">
+          <Link href="/" className="inline-flex items-center min-h-[44px] text-sm text-[#A3ABB8] hover:text-[#E8EAEE] transition-colors">
             ← Inicio
           </Link>
-          <div className="flex flex-wrap items-end justify-between gap-4 mt-2">
-            <div>
-              <h1 className="font-orbitron text-3xl sm:text-4xl text-[#E8EAEE]">
+          <div className="flex flex-wrap items-end justify-between gap-6 mt-2">
+            <div className="max-w-2xl">
+              <div className="mb-4"><DemoBadge label="Recorrido simulado · sin contratos desplegados" /></div>
+              <h1 className="font-display text-[34px] sm:text-[44px] text-[#E8EAEE]">
                 Demo interactiva
               </h1>
-              <p className="text-white/40 text-xs font-mono mt-1">
-                Flujo completo de una Carta de Crédito MX → BR · $25,000 USDC · &lt;60s
+              <p className="text-[#A3ABB8] text-base mt-3 leading-relaxed">
+                El flujo completo de una carta de crédito de México a Brasil por{' '}
+                <span className="font-mono text-[#E8EAEE]">25,000&nbsp;USDC</span>, paso a paso, con los cinco agentes del protocolo.
               </p>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={startAutoPlay}
-                className={playing ? 'btn-neon' : 'btn-solid-cyan'}
+                className={playing ? 'btn-secondary' : 'btn-primary'}
               >
+                <Icon name={playing ? 'pause' : 'play'} size={15} />
                 {playing ? 'Pausar' : 'Reproducir'}
               </button>
               <button
                 onClick={() => { setMintedNfts([]); goTo(0); setPlaying(false); }}
-                className="btn-neon"
+                className="btn-secondary"
               >
                 Reiniciar
               </button>
@@ -342,113 +338,87 @@ export default function DemoPage() {
                 onClick={copyLink}
                 className="btn-ghost"
               >
-                {copied ? 'Copiado' : 'Compartir'}
+                {copied ? 'Enlace copiado' : 'Copiar enlace'}
               </button>
             </div>
           </div>
-        </div>
+        </header>
 
-        {/* Progress bar */}
-        <div className="py-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-white/30 text-xs font-mono">
-              Paso {current + 1} de {STEPS.length}
+        {/* Stepper */}
+        <nav aria-label="Pasos de la demo" className="pt-6">
+          <div className="flex items-center justify-between mb-3 text-sm">
+            <span className="text-[#A3ABB8]">
+              Paso <span className="font-mono text-[#E8EAEE]">{current + 1}</span> de <span className="font-mono">{STEPS.length}</span>
             </span>
-            <span className="text-xs font-mono" style={{ color: step.color }}>
-              {step.agent}
-            </span>
+            <span className="text-[#A3ABB8]">{step.agent}</span>
           </div>
-          {/* Main progress bar */}
-          <div className="h-1.5 bg-white/5 rounded-full overflow-hidden mb-2">
+          <div className="h-1 bg-[#1B2029] rounded-full overflow-hidden">
             <div
-              className="h-full rounded-full transition-all duration-500"
-              style={{
-                width: `${progress}%`,
-                background: `linear-gradient(90deg, #6E8EFB, ${step.color})`,
-              }}
+              className="h-full rounded-full bg-[#6E8EFB] transition-all duration-500"
+              style={{ width: `${progress}%` }}
             />
           </div>
-          {/* Step countdown bar (only during auto-play) */}
-          {playing && (
-            <div className="h-0.5 bg-white/5 rounded-full overflow-hidden">
-              <div
-                className="h-full rounded-full"
-                style={{
-                  width: `${stepProgress}%`,
-                  background: `${step.color}80`,
-                  transition: 'width 50ms linear',
-                }}
-              />
-            </div>
-          )}
-        </div>
-
-        {/* Step selector */}
-        <div className="flex gap-1.5 overflow-x-auto scroll-x pb-3 mb-6">
-          {STEPS.map((s, i) => (
-            <button
-              key={s.id}
-              onClick={() => { goTo(i); setPlaying(false); }}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono whitespace-nowrap shrink-0 transition-all"
-              style={{
-                background:  current === i ? `${s.color}20` : i < current ? `${s.color}08` : 'transparent',
-                color:       current === i ? s.color : i < current ? `${s.color}80` : 'rgba(255,255,255,0.25)',
-                border:      `1px solid ${current === i ? `${s.color}50` : i < current ? `${s.color}25` : 'rgba(255,255,255,0.06)'}`,
-              }}
-            >
-              <span
-                className="w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold"
-                style={{ background: i < current ? `${s.color}30` : 'transparent' }}
-              >
-                {i < current ? '✓' : s.id}
-              </span>
-              <span className="hidden sm:inline">{s.agent}</span>
-            </button>
-          ))}
-        </div>
+          <div className="h-0.5 mt-1 mb-4 rounded-full overflow-hidden">
+            {playing && (
+              <div className="h-full bg-[#6E8EFB]/40" style={{ width: `${stepProgress}%`, transition: 'width 50ms linear' }} />
+            )}
+          </div>
+          <ol className="grid grid-cols-7 gap-1.5">
+            {STEPS.map((s, i) => {
+              const state = current === i ? 'now' : i < current ? 'done' : 'next';
+              return (
+                <li key={s.id} className="min-w-0">
+                  <button
+                    onClick={() => { goTo(i); setPlaying(false); }}
+                    aria-current={state === 'now' ? 'step' : undefined}
+                    aria-label={`Paso ${s.id}: ${s.title}`}
+                    className={`w-full min-h-[44px] flex flex-col items-center lg:items-start justify-center gap-0.5 px-1 lg:px-3 py-2 rounded-md border text-left transition-colors ${
+                      state === 'now'
+                        ? 'border-[#6E8EFB] bg-[#6E8EFB]/10'
+                        : state === 'done'
+                          ? 'border-[#323A47] bg-[#14181E] hover:border-[#4A5466]'
+                          : 'border-[#232934] hover:border-[#323A47]'
+                    }`}
+                  >
+                    <span className={`font-mono text-xs ${state === 'now' ? 'text-[#6E8EFB]' : state === 'done' ? 'text-[#4CB98A]' : 'text-[#A3ABB8]'}`}>
+                      {state === 'done' ? '✓' : String(s.id).padStart(2, '0')}
+                    </span>
+                    <span className={`hidden lg:block text-xs truncate max-w-full ${state === 'next' ? 'text-[#A3ABB8]' : 'text-[#E8EAEE]'}`}>
+                      {s.title}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
 
         {/* Main content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
 
           {/* Left: step detail */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-4 min-w-0">
 
-            {/* Step card */}
-            <div
-              className="glass clip-corner p-6 transition-all duration-500"
-              style={{ borderColor: `${step.color}30`, boxShadow: 'none' }}
-            >
-              <div className="flex items-start gap-4 mb-4">
-                <div
-                  className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl shrink-0"
-                  style={{ background: `${step.color}18`, border: `2px solid ${step.color}45`, color: step.color }}
-                >
-                  <Glyph g={step.icon} />
-                </div>
-                <div>
-                  <div className="flex items-center gap-3 mb-1 flex-wrap">
-                    <h2 className="font-orbitron text-lg font-black text-white">{step.title}</h2>
-                    <span className="text-xs font-orbitron font-bold" style={{ color: step.color }}>
-                      [{step.agent}]
-                    </span>
-                  </div>
-                  <p className="text-xs font-mono mb-2" style={{ color: `${step.color}99` }}>
-                    {step.subtitle}
+            <article className="panel p-6 sm:p-8">
+              <div className="flex items-baseline gap-4 mb-4">
+                <span className="font-mono text-sm text-[#6E8EFB] shrink-0">{String(step.id).padStart(2, '0')}</span>
+                <div className="min-w-0">
+                  <h2 className="font-display text-2xl sm:text-[28px] text-[#E8EAEE]">{step.title}</h2>
+                  <p className="text-sm text-[#A3ABB8] mt-1">
+                    <span className="text-[#E8EAEE]">{step.agent}</span> · {step.subtitle}
                   </p>
-                  <p className="text-white/60 text-sm leading-relaxed">{step.description}</p>
                 </div>
               </div>
-            </div>
+              <p className="text-[#E8EAEE] text-base leading-relaxed sm:pl-9">{step.description}</p>
+            </article>
 
-            {/* Terminal */}
             <TerminalLog
               key={`${current}-${logKey}`}
               logs={step.logs}
               running={playing}
             />
 
-            {/* Navigation */}
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex items-center justify-between gap-3 pt-1">
               <button
                 onClick={() => { if (current > 0) { goTo(current - 1); setPlaying(false); } }}
                 disabled={current === 0}
@@ -456,127 +426,108 @@ export default function DemoPage() {
               >
                 ← Anterior
               </button>
-              <span className="text-white/15 text-xs font-mono hidden sm:block">
-                ← → teclado · espacio = play
+              <span className="text-[#A3ABB8] text-xs hidden sm:block">
+                Teclado: ← → para navegar · espacio para reproducir
               </span>
               <button
                 onClick={() => { if (current < STEPS.length - 1) { goTo(current + 1); setPlaying(false); } }}
                 disabled={current === STEPS.length - 1}
-                className="btn-neon disabled:opacity-30"
+                className="btn-secondary disabled:opacity-30"
               >
                 Siguiente →
               </button>
             </div>
           </div>
 
-          {/* Right: stats + NFTs */}
-          <div className="space-y-4">
+          {/* Right: operation + documents */}
+          <aside className="space-y-4">
 
-            {/* Operation info */}
-            <div className="glass clip-corner p-4 border-[#6E8EFB15]">
-              <p className="font-orbitron text-xs text-white/30 uppercase tracking-widest mb-3">
-                Operación Demo
-              </p>
-              <div className="space-y-2 text-xs font-mono">
+            <section className="panel">
+              <h3 className="px-4 pt-4 pb-3 text-sm font-medium text-[#E8EAEE] border-b border-[#232934]">Operación de ejemplo</h3>
+              <dl className="divide-y divide-[#232934]">
                 {[
-                  { k: 'ID',        v: 'NEXUS-8821',   c: '#6E8EFB' },
-                  { k: 'Monto',     v: '$25,000 USDC', c: '#D9A957' },
-                  { k: 'Ruta',      v: 'MX → BR',      c: '#A7B0C0' },
-                  { k: 'Rail',      v: 'PIX',           c: '#4CB98A' },
-                  { k: 'Fee',       v: '0.3% (30bps)',  c: '#C98D6B' },
-                  { k: 'Yield APY', v: '4.2%',          c: '#4CB98A' },
-                ].map(({ k, v, c }) => (
-                  <div key={k} className="flex justify-between">
-                    <span className="text-white/30">{k}</span>
-                    <span className="font-bold" style={{ color: c }}>{v}</span>
+                  { k: 'ID',         v: 'NEXUS-8821' },
+                  { k: 'Monto',      v: '25,000 USDC' },
+                  { k: 'Ruta',       v: 'MX → BR' },
+                  { k: 'Riel',       v: 'PIX' },
+                  { k: 'Comisión',   v: '0.30 %' },
+                  { k: 'APY (Aave)', v: '4.2 %' },
+                ].map(({ k, v }) => (
+                  <div key={k} className="flex justify-between gap-4 px-4 py-2.5 text-sm">
+                    <dt className="text-[#A3ABB8]">{k}</dt>
+                    <dd className="font-mono text-[#E8EAEE]">{v}</dd>
                   </div>
                 ))}
-              </div>
-            </div>
+              </dl>
+            </section>
 
-            {/* NFTs minted */}
-            <div>
-              <p className="font-orbitron text-xs text-white/30 uppercase tracking-widest mb-3">
-                NFTs Acuñados
-                <span className="ml-2 text-[#6E8EFB] text-xs">{mintedNfts.length}/3</span>
-              </p>
+            <section className="panel">
+              <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-[#232934]">
+                <h3 className="text-sm font-medium text-[#E8EAEE]">Documentos on-chain</h3>
+                <span className="font-mono text-xs text-[#A3ABB8]">{mintedNfts.length} / 3</span>
+              </div>
               {mintedNfts.length === 0 ? (
-                <div className="glass clip-corner p-4 text-center text-white/20 text-xs font-mono border-[#ffffff08]">
-                  Los NFTs aparecerán aquí al acuñarse
-                </div>
+                <p className="px-4 py-5 text-sm text-[#A3ABB8]">
+                  Aparecen aquí cuando el paso correspondiente los emite (pasos 2, 4 y 6).
+                </p>
               ) : (
-                <div className="space-y-3">
+                <div>
                   {mintedNfts.map((n, i) => n && (
                     <NFTBadge key={i} nft={n} />
                   ))}
                 </div>
               )}
-            </div>
+            </section>
 
-            {/* Resultado final — celebración */}
             {completed && (
-              <div
-                className="glass clip-corner p-5 text-center space-y-3"
-                style={{ borderColor: '#4CB98A40', boxShadow: 'none' }}
-              >
-                <div
-                  className="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center text-2xl text-[#4CB98A]"
-                  style={{ background: '#4CB98A15', border: '2px solid #4CB98A50' }}
-                >
-                  <Glyph g="✓" size={26} />
+              <section className="panel p-4 space-y-4" style={{ borderColor: '#4CB98A55' }}>
+                <div className="flex items-center gap-2 text-[#4CB98A]">
+                  <Glyph g="✓" size={18} />
+                  <p className="text-sm">Recorrido completo</p>
                 </div>
-                <p className="font-orbitron text-xs text-[#4CB98A] uppercase tracking-widest">
-                  Demo completado
-                </p>
-                <div className="grid grid-cols-2 gap-2 text-center">
+                <dl className="grid grid-cols-2 gap-px bg-[#232934] rounded-md overflow-hidden border border-[#232934]">
                   {[
-                    { l: 'Tiempo E2E', v: '58s',    c: '#4CB98A' },
-                    { l: 'Yield',      v: '+$312',   c: '#D9A957' },
-                    { l: 'Fee total',  v: '0.3%',    c: '#A7B0C0' },
-                    { l: 'NFTs',       v: '3 / 3',   c: '#6E8EFB' },
-                  ].map(({ l, v, c }) => (
-                    <div key={l} className="glass p-2 rounded-lg">
-                      <p className="font-orbitron text-base font-black" style={{ color: c }}>{v}</p>
-                      <p className="text-white/30 text-xs font-mono">{l}</p>
+                    { l: 'Tiempo total', v: '58 s' },
+                    { l: 'Rendimiento',  v: '+312 USDC' },
+                    { l: 'Comisión',     v: '0.30 %' },
+                    { l: 'Documentos',   v: '3 / 3' },
+                  ].map(({ l, v }) => (
+                    <div key={l} className="bg-[#14181E] p-3 flex flex-col-reverse">
+                      <dt className="text-xs text-[#A3ABB8] mt-0.5">{l}</dt>
+                      <dd className="font-mono text-base text-[#E8EAEE]">{v}</dd>
                     </div>
                   ))}
-                </div>
+                </dl>
                 <button
                   onClick={() => { setCompleted(false); setMintedNfts([]); goTo(0); }}
-                  className="w-full btn-neon text-xs py-2"
+                  className="w-full btn-secondary"
                 >
                   Repetir demo
                 </button>
-              </div>
+              </section>
             )}
-          </div>
+          </aside>
         </div>
 
-        {/* Bottom CTAs */}
-        <div className="mt-10 glass clip-corner-lg border-[#6E8EFB12] p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="font-orbitron text-sm font-black text-white mb-1">
-                ¿Quieres armar tu propia operación?
-              </p>
-              <p className="text-white/40 text-xs font-mono">
-                Lanza el protocolo y recorre el flujo con tus datos (simulado, sin contratos desplegados)
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/trades">
-                <button className="btn-solid-cyan text-xs py-2.5 px-6">
-                  Abrir centro de operaciones
-                </button>
-              </Link>
-              <Link href="/agents">
-                <button className="btn-neon text-xs py-2.5 px-6">
-                  Ver agentes de IA
-                </button>
-              </Link>
-            </div>
+        {/* Bottom CTA */}
+        <section className="mt-14 border-t border-[#232934] pt-10 flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <h2 className="font-display text-[28px] text-[#E8EAEE] mb-2">
+              ¿Quieres armar tu propia operación?
+            </h2>
+            <p className="text-[#A3ABB8] text-base leading-relaxed">
+              Abre el centro de operaciones y recorre el flujo con tus datos. Todo corre simulado en el navegador; no hay contratos desplegados.
+            </p>
           </div>
-        </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/trades" className="btn-primary">
+              Abrir centro de operaciones
+            </Link>
+            <Link href="/agents" className="btn-secondary">
+              Ver agentes
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );

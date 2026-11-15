@@ -30,56 +30,31 @@ export function AuditTrailTable({ tradeId }: { tradeId?: string }) {
   }, [tradeId]);
 
   return (
-    <div className="glass clip-corner border-[#C98D6B18] overflow-hidden">
-      {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-[#C98D6B15]">
-        <span className="font-orbitron text-xs text-[#C98D6B] uppercase tracking-widest">
-          Audit NFTs
-        </span>
-        <span className="flex items-center gap-1.5 text-xs font-mono text-[#C98D6B]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C98D6B] animate-pulse" />
-          on-chain
-        </span>
+    <div className="panel overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-[#232934]">
+        <span className="text-sm text-[#E8EAEE]">Audit-NFT</span>
+        <span className="text-xs text-[#D9A957]">Ejemplo · no emitidos</span>
       </div>
 
-      {/* Entries */}
-      <div className="divide-y divide-[#ffffff05]">
+      <ul className="divide-y divide-[#232934]">
         {entries.map((e) => (
-          <div key={e.batchId} className="px-4 py-3 hover:bg-[#ffffff03] transition-colors">
+          <li key={e.batchId} className="px-4 py-3">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="font-orbitron text-sm font-bold text-[#C98D6B]">
-                BUNDLE {e.batchId}
-              </span>
-              <span className="text-white/30 text-xs font-mono">{e.timestamp}</span>
+              <span className="text-sm text-[#E8EAEE]">Lote <span className="font-mono">{e.batchId}</span></span>
+              <span className="font-mono text-xs text-[#A3ABB8]">{e.timestamp}</span>
             </div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-              <div>
-                <span className="text-white/25 text-xs font-mono">txs </span>
-                <span className="text-white/70 text-xs font-mono font-semibold">{e.txCount}</span>
-              </div>
-              <div>
-                <span className="text-white/25 text-xs font-mono">vol </span>
-                <span className="text-[#D9A957] text-xs font-mono font-semibold">
-                  ${(e.volumeUSDC / 1_000_000).toFixed(2)}M
-                </span>
-              </div>
-              <div>
-                <span className="text-white/25 text-xs font-mono">nft </span>
-                <span className="text-[#A7B0C0] text-xs font-mono">{e.nftId}</span>
-              </div>
-              <div className="overflow-hidden">
-                <span className="text-white/25 text-xs font-mono">∑ </span>
-                <span className="text-white/40 text-xs font-mono truncate">{e.merkleRoot}</span>
-              </div>
-            </div>
-          </div>
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+              <div className="flex gap-1.5"><dt className="text-[#A3ABB8]">Txs</dt><dd className="font-mono text-[#E8EAEE]">{e.txCount}</dd></div>
+              <div className="flex gap-1.5"><dt className="text-[#A3ABB8]">Vol.</dt><dd className="font-mono text-[#E8EAEE]">${(e.volumeUSDC / 1_000_000).toFixed(2)}M</dd></div>
+              <div className="flex gap-1.5"><dt className="text-[#A3ABB8]">NFT</dt><dd className="font-mono text-[#E8EAEE]">{e.nftId}</dd></div>
+              <div className="flex gap-1.5 min-w-0"><dt className="text-[#A3ABB8]">Raíz</dt><dd className="font-mono text-[#A3ABB8] truncate">{e.merkleRoot}</dd></div>
+            </dl>
+          </li>
         ))}
-      </div>
+      </ul>
 
       {entries.length === 0 && (
-        <div className="text-center text-white/20 py-8 text-xs font-mono">
-          Sin bundles aún
-        </div>
+        <p className="text-center text-[#A3ABB8] py-8 text-sm">Sin lotes todavía</p>
       )}
     </div>
   );

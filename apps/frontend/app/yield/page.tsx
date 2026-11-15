@@ -62,13 +62,13 @@ function YieldSimulator() {
   const effectiveRate         = principal > 0 ? (yieldAmt / principal) * 100 : 0;
 
   return (
-    <div className="glass clip-corner border-[#4CB98A20] p-5">
-      <p className="font-orbitron text-xs text-[#4CB98A] uppercase tracking-widest mb-4">
+    <div className="surface rounded-[10px] border-[#4CB98A20] p-5">
+      <p className="font-semibold tabular-nums text-xs text-[#4CB98A] mb-4">
         Simulador de Rendimiento
       </p>
 
       {/* Amount */}
-      <label className="text-white/40 text-xs font-mono block mb-1.5">
+      <label className="text-white/40 text-xs block mb-1.5">
         Principal (USDC)
       </label>
       <input
@@ -80,13 +80,13 @@ function YieldSimulator() {
       />
 
       {/* Duration tabs */}
-      <label className="text-white/40 text-xs font-mono block mb-2">Duración</label>
+      <label className="text-white/40 text-xs block mb-2">Duración</label>
       <div className="flex gap-2 mb-5">
         {DURATIONS.map((d, i) => (
           <button
             key={d.label}
             onClick={() => setDurIdx(i)}
-            className="flex-1 py-1.5 text-xs font-orbitron font-bold rounded transition-all"
+            className="flex-1 py-1.5 text-xs font-semibold tabular-nums rounded transition-all"
             style={{
               background: durIdx === i ? '#4CB98A20' : 'transparent',
               color:      durIdx === i ? '#4CB98A' : 'rgba(255,255,255,0.3)',
@@ -100,7 +100,7 @@ function YieldSimulator() {
 
       {/* Result */}
       <div
-        className="clip-corner-sm p-4 space-y-2"
+        className="rounded-md p-4 space-y-2"
         style={{ background: 'rgba(76,185,138,0.05)', border: '1px solid rgba(76,185,138,0.2)' }}
       >
         <div className="flex justify-between text-xs font-mono">
@@ -121,15 +121,15 @@ function YieldSimulator() {
         </div>
         <div className="pt-2 border-t border-[#4CB98A20]">
           <div className="flex justify-between">
-            <span className="text-white/40 text-xs font-mono">Return efectivo</span>
-            <span className="font-orbitron text-sm font-black text-[#4CB98A]">
+            <span className="text-white/40 text-xs">Return efectivo</span>
+            <span className="font-semibold tabular-nums text-sm text-[#4CB98A]">
               {effectiveRate.toFixed(3)}%
             </span>
           </div>
         </div>
       </div>
 
-      <p className="text-white/20 text-xs font-mono mt-3 text-center">
+      <p className="text-white/20 text-xs mt-3 text-center">
         Tasas indicativas · Aave V3 · Arbitrum
       </p>
     </div>
@@ -145,21 +145,21 @@ export default function YieldPage() {
   const displayAPY = apyPct  ?? avgAPY;
 
   return (
-    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white">
       <Navbar />
 
       <div className="page-inner px-4 sm:px-6 max-w-6xl mx-auto">
         {/* Header */}
         <div className="py-8 border-b border-[#4CB98A20]">
-          <Link href="/" className="text-white/30 text-xs font-mono hover:text-[#4CB98A] transition-colors">
+          <Link href="/" className="text-white/30 text-xs hover:text-[#4CB98A] transition-colors">
             ← Inicio
           </Link>
           <div className="flex flex-wrap items-end justify-between gap-3 mt-1">
             <div>
-              <h1 className="font-orbitron text-3xl sm:text-4xl text-[#E8EAEE]">
+              <h1 className="font-display text-[34px] sm:text-[44px] text-[#E8EAEE]">
                 Yield vault
               </h1>
-              <p className="text-white/40 text-xs font-mono mt-1">
+              <p className="text-white/40 text-xs mt-1">
                 Aave V3 · Arbitrum · NexusVault.sol
               </p>
             </div>
@@ -176,19 +176,19 @@ export default function YieldPage() {
             { label: 'Posiciones activas',icon: '◉', value: null, display: `${activePositions}`,        color: '#A7B0C0' },
           ].map((k, i) => (
             <ScaleIn key={k.label} delay={i * 0.07}>
-            <div className="glass clip-corner p-4 h-full" style={{ borderColor: `${k.color}22` }}>
+            <div className="surface rounded-[10px] p-4 h-full" style={{ borderColor: '#232934' }}>
               <div className="flex items-center gap-2 mb-2">
                 <div
                   className="w-9 h-9 rounded-lg flex items-center justify-center text-base"
-                  style={{ background: `${k.color}15`, border: `1px solid ${k.color}30` }}
+                  style={{ background: '#1B2029', border: '1px solid #323A47' }}
                 >
                   <Glyph g={k.icon} />
                 </div>
-                <p className="text-white/35 text-xs font-mono">{k.label}</p>
+                <p className="text-white/35 text-xs">{k.label}</p>
               </div>
-              <p className="font-orbitron text-2xl font-black" style={{ color: k.color }}>
+              <p className="font-semibold tabular-nums text-2xl" style={{ color: '#E8EAEE' }}>
                 {k.value !== null ? <AnimatedValue value={k.value} prefix={k.prefix} /> : k.display}
-                {k.suffix && <span className="text-xs text-white/30 font-mono ml-1">{k.suffix}</span>}
+                {k.suffix && <span className="text-xs text-white/30 ml-1">{k.suffix}</span>}
               </p>
             </div>
             </ScaleIn>
@@ -196,8 +196,8 @@ export default function YieldPage() {
         </div>
 
         {/* How yield works */}
-        <div className="glass clip-corner-lg border-[#4CB98A20] p-5 mb-6">
-          <p className="font-orbitron text-xs text-[#4CB98A] uppercase tracking-widest mb-3">
+        <div className="surface rounded-[14px] border-[#4CB98A20] p-5 mb-6">
+          <p className="font-semibold tabular-nums text-xs text-[#4CB98A] mb-3">
             Flujo del Yield
           </p>
           <div className="flex flex-wrap items-center gap-2 text-sm font-mono">
@@ -220,7 +220,7 @@ export default function YieldPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-12">
           {/* Positions */}
           <div className="lg:col-span-2 space-y-3">
-            <p className="text-white/30 text-xs font-mono uppercase tracking-widest mb-1">
+            <p className="text-white/30 text-xs mb-1">
               Posiciones en Aave V3
             </p>
             {POSITIONS.map(p => {
@@ -235,7 +235,7 @@ export default function YieldPage() {
                   className="w-full text-left"
                 >
                   <div
-                    className="glass clip-corner p-4 card-hover transition-all"
+                    className="surface rounded-[10px] p-4 card-hover transition-all"
                     style={{
                       borderColor:  isOpen ? '#4CB98A40' : '#4CB98A15',
                       boxShadow:    isOpen ? 'none' : 'none',
@@ -243,9 +243,9 @@ export default function YieldPage() {
                   >
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-3">
-                        <span className="font-orbitron text-sm font-black text-[#4CB98A]">{p.tradeId}</span>
+                        <span className="font-semibold tabular-nums text-sm text-[#4CB98A]">{p.tradeId}</span>
                         <span
-                          className="clip-corner-sm text-xs font-mono px-2 py-0.5"
+                          className="rounded-md text-xs font-mono px-2 py-0.5"
                           style={{
                             color:      isActive ? '#6E8EFB' : '#4CB98A',
                             background: isActive ? '#6E8EFB15' : '#4CB98A15',
@@ -255,25 +255,25 @@ export default function YieldPage() {
                           {p.state}
                         </span>
                       </div>
-                      <span className="text-white/30 text-xs font-mono">{p.days}d</span>
+                      <span className="text-white/30 text-xs">{p.days}d</span>
                     </div>
 
                     <div className="grid grid-cols-4 gap-3 mb-3">
                       <div>
-                        <p className="text-white/30 text-xs font-mono">Principal</p>
-                        <p className="font-orbitron text-sm font-bold text-white">${p.amount.toLocaleString()}</p>
+                        <p className="text-white/30 text-xs">Principal</p>
+                        <p className="font-semibold tabular-nums text-sm text-white">${p.amount.toLocaleString()}</p>
                       </div>
                       <div>
-                        <p className="text-white/30 text-xs font-mono">APY</p>
-                        <p className="font-orbitron text-sm font-bold text-[#6E8EFB]">{p.apy}%</p>
+                        <p className="text-white/30 text-xs">APY</p>
+                        <p className="font-semibold tabular-nums text-sm text-[#6E8EFB]">{p.apy}%</p>
                       </div>
                       <div>
-                        <p className="text-white/30 text-xs font-mono">Yield</p>
-                        <p className="font-orbitron text-sm font-bold text-[#4CB98A]">+${p.earned}</p>
+                        <p className="text-white/30 text-xs">Yield</p>
+                        <p className="font-semibold tabular-nums text-sm text-[#4CB98A]">+${p.earned}</p>
                       </div>
                       <div>
-                        <p className="text-white/30 text-xs font-mono">Return</p>
-                        <p className="font-orbitron text-sm font-bold text-[#D9A957]">{earnedPct}%</p>
+                        <p className="text-white/30 text-xs">Return</p>
+                        <p className="font-semibold tabular-nums text-sm text-[#D9A957]">{earnedPct}%</p>
                       </div>
                     </div>
 
@@ -318,10 +318,10 @@ export default function YieldPage() {
           <div className="space-y-4">
             <YieldSimulator />
 
-            <p className="text-white/30 text-xs font-mono uppercase tracking-widest">
+            <p className="text-white/30 text-xs">
               Historial de Yield
             </p>
-            <div className="glass clip-corner border-[#4CB98A15] overflow-hidden">
+            <div className="surface rounded-[10px] border-[#4CB98A15] overflow-hidden">
               <div className="divide-y divide-[#ffffff05]">
                 {HISTORY.map((h, i) => (
                   <div key={i} className="px-4 py-3">
@@ -329,10 +329,10 @@ export default function YieldPage() {
                       <span className="font-mono text-xs font-bold" style={{ color: h.color }}>
                         {h.amount}
                       </span>
-                      <span className="text-white/25 text-xs font-mono">{h.date}</span>
+                      <span className="text-white/25 text-xs">{h.date}</span>
                     </div>
                     <p className="text-white/50 text-xs">{h.event}</p>
-                    <p className="text-white/25 text-xs font-mono mt-0.5">{h.trade}</p>
+                    <p className="text-white/25 text-xs mt-0.5">{h.trade}</p>
                   </div>
                 ))}
               </div>
