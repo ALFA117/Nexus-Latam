@@ -1,6 +1,6 @@
 export default function GlobalLoading() {
   return (
-    <div className="min-h-screen bg-[#0B0D11] grid-bg flex items-center justify-center">
+    <div className="min-h-screen bg-[#0B0D11] flex items-center justify-center">
       <div className="text-center space-y-6">
         {/* Animated rings */}
         <div className="relative w-20 h-20 mx-auto">
@@ -22,7 +22,7 @@ export default function GlobalLoading() {
         </div>
 
         <div className="space-y-1">
-          <p className="font-orbitron text-sm text-[#6E8EFB] tracking-widest uppercase">
+          <p className="font-semibold tabular-nums text-sm text-[#6E8EFB]">
             NEXUS LATAM
           </p>
           <p className="text-white/30 text-xs font-mono">Inicializando protocolo...</p>

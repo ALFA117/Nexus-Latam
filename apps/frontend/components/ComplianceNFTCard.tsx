@@ -33,7 +33,7 @@ export function ComplianceNFTCard({ data }: { data: ComplianceData }) {
     <div className="bg-[#1B2029] rounded-xl p-6 border border-[#6E8EFB22] max-w-lg">
       <div className="flex justify-between items-start mb-4">
         <div>
-          <p className="text-gray-400 text-xs uppercase tracking-wider">Compliance NFT</p>
+          <p className="text-gray-400 text-xs">Compliance NFT</p>
           <p className="text-[#6E8EFB] font-bold text-lg">{data.nftId ?? 'N/A'}</p>
         </div>
         <span

@@ -64,18 +64,7 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; border: 2px solid var(--dark); }
 
 /* ─── Typography ────────────────────────────────────────────────── */
-/* .font-orbitron is the legacy "display" hook used across every page.
-   It now maps to a sober sans; headings that use it get the serif.
-   Declared after @tailwind utilities on purpose, so it also neutralises
-   the shouty uppercase/letter-spacing utilities that came with it. */
-.font-orbitron {
-  font-family: var(--font-sans-stack);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  font-variant-numeric: tabular-nums lining-nums;
-}
-h1.font-orbitron, h2.font-orbitron, .font-display {
+.font-display {
   font-family: var(--font-display-stack);
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -84,16 +73,12 @@ h1.font-orbitron, h2.font-orbitron, .font-display {
 .font-mono { font-family: var(--font-mono-stack); font-variant-numeric: tabular-nums; }
 .font-sans { font-family: var(--font-sans-stack); }
 
-/* Calm the eyebrow labels: uppercase stays only on small mono labels, with modest tracking. */
-.tracking-widest { letter-spacing: 0.08em; }
-.tracking-wider  { letter-spacing: 0.04em; }
-.tracking-tighter { letter-spacing: -0.02em; }
 
 .eyebrow {
-  font-family: var(--font-mono-stack);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans-stack);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
@@ -111,13 +96,13 @@ h1.font-orbitron, h2.font-orbitron, .font-display {
   background-size: 32px 32px;
 }
 
-/* ─── Surfaces (formerly glassmorphism — now solid panels) ───────── */
-.glass {
+/* ─── Surfaces (solid panels) ───────── */
+.surface {
   background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-hard);
 }
-.glass-dark {
+.surface-sunken {
   background: var(--dark-mid);
   border: 1px solid var(--line);
 }
@@ -128,9 +113,6 @@ h1.font-orbitron, h2.font-orbitron, .font-display {
   box-shadow: var(--shadow-hard);
 }
 
-/* ─── Glow utilities: intentionally inert in this design ─────────── */
-.glow-cyan, .glow-amber, .glow-purple, .glow-green { box-shadow: none; }
-.text-glow-cyan, .text-glow-amber, .text-glow-purple { text-shadow: none; }
 
 /* ─── Borders ───────────────────────────────────────────────────── */
 .border-cyan   { border: 1px solid rgba(110, 142, 251, 0.35); }
@@ -138,22 +120,12 @@ h1.font-orbitron, h2.font-orbitron, .font-display {
 .border-purple { border: 1px solid var(--line-strong); }
 .border-green  { border: 1px solid rgba(76, 185, 138, 0.35); }
 
-/* ─── Former gradient text → solid, quiet emphasis ───────────────── */
-.gradient-text-cyan  { color: var(--accent); }
-.gradient-text-amber { color: var(--amber); }
-.gradient-text-full  { color: var(--accent); }
 
-.scanlines::after { content: none; }
 
-/* ─── Shapes: cut corners become plain radii ─────────────────────── */
-.clip-corner    { border-radius: var(--radius); }
-.clip-corner-sm { border-radius: var(--radius-sm); }
-.clip-corner-lg { border-radius: 14px; }
-.hex            { border-radius: 8px; }
 
 /* ─── Buttons ───────────────────────────────────────────────────── */
-.btn-neon,
-.btn-solid-cyan,
+.btn-primary,
+.btn-secondary,
 .btn-ghost {
   display: inline-flex;
   align-items: center;
@@ -172,23 +144,23 @@ h1.font-orbitron, h2.font-orbitron, .font-display {
   transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
   white-space: nowrap;
 }
-.btn-solid-cyan {
+.btn-primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid var(--accent);
   box-shadow: 0 2px 0 #3A55B8;
 }
-.btn-solid-cyan:hover { background: #8AA3FC; border-color: #8AA3FC; }
-.btn-solid-cyan:active { transform: translateY(1px); box-shadow: 0 1px 0 #3A55B8; }
+.btn-primary:hover { background: #8AA3FC; border-color: #8AA3FC; }
+.btn-primary:active { transform: translateY(1px); box-shadow: 0 1px 0 #3A55B8; }
 
-.btn-neon {
+.btn-secondary {
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line-strong);
 }
-.btn-neon:hover { border-color: #4A5466; background: var(--surface-2); }
-.btn-neon-amber { color: var(--amber); border-color: rgba(217, 169, 87, 0.45); }
-.btn-neon-amber:hover { border-color: var(--amber); }
+.btn-secondary:hover { border-color: #4A5466; background: var(--surface-2); }
+.btn-warn { color: var(--amber); border-color: rgba(217, 169, 87, 0.45); }
+.btn-warn:hover { border-color: var(--amber); }
 
 .btn-ghost {
   background: transparent;
@@ -197,11 +169,9 @@ h1.font-orbitron, h2.font-orbitron, .font-display {
 }
 .btn-ghost:hover { color: var(--ink); background: var(--surface); }
 
-.btn-solid-cyan:disabled, .btn-neon:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary:disabled, .btn-secondary:disabled { opacity: .5; cursor: not-allowed; }
 
 /* ─── Motion (kept names; toned down) ───────────────────────────── */
-@keyframes glitch-fast { 0%, 100% { opacity: 1; } }
-.glitch { animation: none; }
 
 @keyframes pulse-cyan  { 0%, 100% { opacity: 1; } 50% { opacity: .65; } }
 @keyframes pulse-amber { 0%, 100% { opacity: 1; } 50% { opacity: .65; } }
@@ -232,7 +202,6 @@ h1.font-orbitron, h2.font-orbitron, .font-display {
   animation: shimmer 2.4s infinite;
 }
 
-@keyframes neon-flicker { 0%, 100% { text-shadow: none; } }
 @keyframes orbit { from { transform: rotate(0deg) translateX(80px) rotate(0deg); } to { transform: rotate(360deg) translateX(80px) rotate(-360deg); } }
 
 /* ─── Ticker ────────────────────────────────────────────────────── */
@@ -243,7 +212,6 @@ h1.font-orbitron, h2.font-orbitron, .font-display {
 /* ─── Card hover: a quiet lift, no bounce ───────────────────────── */
 .card-hover { transition: border-color .2s ease, transform .2s ease, background-color .2s ease; }
 .card-hover:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-.card-hover:hover .card-glow-cyan { box-shadow: none; }
 
 /* ─── Progress bar ──────────────────────────────────────────────── */
 .progress-bar {
@@ -280,8 +248,6 @@ h1.font-orbitron, h2.font-orbitron, .font-display {
 
 .particle { display: none; }
 
-/* ─── Divider ───────────────────────────────────────────────────── */
-.divider-neon, .divider-neon-amber { height: 1px; background: var(--line); opacity: 1; }
 
 /* ─── Status dot ────────────────────────────────────────────────── */
 .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
@@ -300,7 +266,7 @@ h1.font-orbitron, h2.font-orbitron, .font-display {
 .page-inner { padding-top: 88px; min-height: 100vh; }
 
 @media (max-width: 640px) {
-  .btn-neon, .btn-solid-cyan { padding: 10px 16px; font-size: 15px; }
+  .btn-secondary, .btn-primary { padding: 10px 16px; font-size: 15px; }
 }
 
 /* ─── Horizontal scroll containers ─────────────────────────────── */
@@ -349,4 +315,3 @@ h1.font-orbitron, h2.font-orbitron, .font-display {
 .text-white\/40, .text-white\/45 { color: rgba(232, 234, 238, 0.62); }
 .text-white\/50, .text-white\/55, .text-white\/60 { color: rgba(232, 234, 238, 0.7); }
 .text-white\/70, .text-white\/80 { color: rgba(232, 234, 238, 0.82); }
-.font-mono.uppercase { letter-spacing: 0.06em; }

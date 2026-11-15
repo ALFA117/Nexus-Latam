@@ -32,17 +32,17 @@ export function HeroSection() {
         {/* Copy */}
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }}>
           <div className="flex flex-wrap items-center gap-2 mb-8">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#323A47] px-3 py-1 text-xs font-mono text-[#A3ABB8]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#323A47] px-3 py-1 text-xs text-[#A3ABB8]">
               ETH México 2026 · Arbitrum
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#D9A95740] px-3 py-1 text-xs font-mono text-[#D9A957]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#D9A95740] px-3 py-1 text-xs text-[#D9A957]">
               <span className="status-dot status-warning" style={{ width: 6, height: 6 }} />
               Demo simulada
             </span>
           </div>
 
-          <h1 className="font-display text-[40px] leading-[1.05] sm:text-6xl lg:text-[68px] text-[#E8EAEE] mb-6">
-            Comercio B2B en Latinoamérica,{' '}
+          <h1 className="font-display text-[32px] min-[380px]:text-[40px] leading-[1.05] sm:text-6xl [text-wrap:balance] lg:text-[68px] text-[#E8EAEE] mb-6">
+            Comercio B2B en Latinoamérica,{' '}
             <span className="italic text-[#A3ABB8]">liquidado en menos de un minuto.</span>
           </h1>
 
@@ -53,11 +53,11 @@ export function HeroSection() {
           </p>
 
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-6">
-            <Link href="/demo" className="btn-solid-cyan">
+            <Link href="/demo" className="btn-primary">
               <Icon name="play" size={14} />
               Ver la demo
             </Link>
-            <Link href="/trades" className="btn-neon">
+            <Link href="/trades" className="btn-secondary">
               Abrir la app
               <Icon name="arrow" size={16} />
             </Link>
@@ -85,7 +85,7 @@ export function HeroSection() {
               <p className="eyebrow">Operación de ejemplo</p>
               <p className="font-mono text-sm text-[#E8EAEE] mt-1">LC-0042 · MX → CO</p>
             </div>
-            <span className="text-xs font-mono text-[#D9A957] border border-[#D9A95740] rounded px-2 py-1">Simulada</span>
+            <span className="text-xs text-[#D9A957] border border-[#D9A95740] rounded px-2 py-1">Simulada</span>
           </div>
 
           <dl className="grid grid-cols-2 border-b border-[#232934]">

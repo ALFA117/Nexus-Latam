@@ -2,7 +2,7 @@ import { KPICardSkeleton, TradeCardSkeleton } from '../../components/Skeleton';
 
 export default function TradesLoading() {
   return (
-    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white">
       {/* Navbar placeholder */}
       <div className="h-16 border-b border-[#6E8EFB10]" />
 

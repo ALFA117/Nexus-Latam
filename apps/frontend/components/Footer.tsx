@@ -40,7 +40,7 @@ export function Footer() {
               href="https://github.com/ALFA117/Nexus-Latam"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-neon text-sm"
+              className="btn-secondary text-sm"
             >
               <GithubMark />
               Ver el código en GitHub

@@ -16,7 +16,7 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-[#0B0D11] grid-bg flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#0B0D11] flex items-center justify-center px-4">
       <div className="max-w-lg w-full text-center space-y-6">
         {/* Glitch icon */}
         <div className="relative w-24 h-24 mx-auto">
@@ -36,24 +36,24 @@ export default function GlobalError({
 
         {/* Error info */}
         <div className="space-y-2">
-          <h1 className="font-orbitron text-2xl font-black text-[#E06A6F] tracking-widest">
+          <h1 className="font-display text-2xl text-[#E06A6F]">
             Algo salió mal
           </h1>
-          <p className="text-white/40 text-sm font-mono">
+          <p className="text-white/40 text-sm">
             Un error inesperado interrumpió el protocolo Nexus LATAM
           </p>
         </div>
 
         {/* Terminal block */}
-        <div className="glass border border-[#E06A6F20] rounded-lg p-4 text-left space-y-1">
-          <p className="text-[#E06A6F] text-xs font-mono uppercase tracking-widest mb-2">
+        <div className="surface border border-[#E06A6F20] rounded-lg p-4 text-left space-y-1">
+          <p className="text-[#E06A6F] text-xs font-mono mb-2">
             ▸ Error Log
           </p>
-          <p className="text-white/50 text-xs font-mono break-all">
+          <p className="text-white/50 text-xs break-all">
             {error.message || 'Unknown error'}
           </p>
           {error.digest && (
-            <p className="text-white/25 text-xs font-mono">digest: {error.digest}</p>
+            <p className="text-white/25 text-xs">digest: {error.digest}</p>
           )}
         </div>
 
@@ -61,16 +61,16 @@ export default function GlobalError({
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <button
             onClick={reset}
-            className="btn-neon text-xs px-6 py-2.5"
+            className="btn-secondary text-xs px-6 py-2.5"
           >
             Reintentar
           </button>
-          <Link href="/" className="btn-solid-cyan text-xs px-6 py-2.5 text-center">
+          <Link href="/" className="btn-primary text-xs px-6 py-2.5 text-center">
             Volver al inicio
           </Link>
         </div>
 
-        <p className="text-white/15 text-xs font-mono">
+        <p className="text-white/15 text-xs">
           NEXUS LATAM · Protocolo B2B Autónomo
         </p>
       </div>

@@ -23,7 +23,7 @@ export function Skeleton({ className = '' }: SkeletonProps) {
 
 export function TradeCardSkeleton() {
   return (
-    <div className="glass clip-corner border-[#6E8EFB08] p-4 space-y-3">
+    <div className="surface rounded-[10px] border-[#6E8EFB08] p-4 space-y-3">
       <div className="flex items-center justify-between">
         <Skeleton className="h-4 w-28" />
         <Skeleton className="h-5 w-16 rounded-sm" />
@@ -43,7 +43,7 @@ export function TradeCardSkeleton() {
 
 export function KPICardSkeleton() {
   return (
-    <div className="glass clip-corner border-[#6E8EFB08] p-5 space-y-2">
+    <div className="surface rounded-[10px] border-[#6E8EFB08] p-5 space-y-2">
       <Skeleton className="h-3 w-20" />
       <Skeleton className="h-8 w-32" />
       <Skeleton className="h-3 w-16" />
@@ -53,7 +53,7 @@ export function KPICardSkeleton() {
 
 export function ComplianceCardSkeleton() {
   return (
-    <div className="glass clip-corner border-[#6E8EFB08] p-5 space-y-3">
+    <div className="surface rounded-[10px] border-[#6E8EFB08] p-5 space-y-3">
       <div className="flex items-center gap-3">
         <Skeleton className="w-10 h-10 rounded-xl" />
         <div className="flex-1 space-y-2">

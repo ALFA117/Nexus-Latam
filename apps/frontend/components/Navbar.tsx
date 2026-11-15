@@ -63,12 +63,12 @@ export function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-3 shrink-0">
-          <span className="hidden xl:inline-flex items-center gap-2 text-xs font-mono text-[#D9A957] border border-[#D9A95740] rounded-full px-2.5 py-1 whitespace-nowrap">
+          <span className="hidden xl:inline-flex items-center gap-2 text-xs text-[#D9A957] border border-[#D9A95740] rounded-full px-2.5 py-1 whitespace-nowrap">
             <span className="status-dot status-warning" style={{ width: 6, height: 6 }} />
             Demo · Arbitrum Sepolia
           </span>
           <ConnectButton />
-          <Link href="/trades" className="hidden lg:inline-flex btn-solid-cyan text-sm" style={{ minHeight: 40, padding: '8px 16px' }}>
+          <Link href="/trades" className="hidden lg:inline-flex btn-primary text-sm" style={{ minHeight: 40, padding: '8px 16px' }}>
             Abrir app
           </Link>
         </div>
@@ -99,8 +99,8 @@ export function Navbar() {
               <Icon name="arrow" size={16} className="text-[#A3ABB8]" />
             </Link>
           ))}
-          <p className="mt-4 text-xs font-mono text-[#D9A957]">Demo simulada · Arbitrum Sepolia</p>
-          <Link href="/trades" onClick={() => setMenuOpen(false)} className="btn-solid-cyan w-full mt-3">
+          <p className="mt-4 text-sm text-[#D9A957]">Demo simulada · Arbitrum Sepolia</p>
+          <Link href="/trades" onClick={() => setMenuOpen(false)} className="btn-primary w-full mt-3">
             Abrir app
           </Link>
         </div>

@@ -59,10 +59,10 @@ export function LiveFXTicker() {
   }, []);
 
   return (
-    <div className="glass clip-corner border-[#6E8EFB18] p-4">
+    <div className="surface rounded-[10px] border-[#6E8EFB18] p-4">
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-[#6E8EFB12] mb-3">
-        <span className="font-orbitron text-xs text-[#D9A957] uppercase tracking-widest">
+        <span className="font-semibold tabular-nums text-xs text-[#D9A957]">
           FX Live — Bitso
         </span>
         <span className="flex items-center gap-1.5 text-xs font-mono text-[#4CB98A]">
@@ -78,7 +78,7 @@ export function LiveFXTicker() {
           <div className="flex items-center justify-between">
             <span className="text-white/55 text-xs font-mono">ETH/USD</span>
             <div className="flex items-center gap-2">
-              <span className="font-orbitron text-xs font-bold text-white">
+              <span className="font-semibold tabular-nums text-xs text-white">
                 ${eth.price.toFixed(2)}
               </span>
               <span
@@ -120,7 +120,7 @@ export function LiveFXTicker() {
                 <div className="flex items-center justify-between">
                   <span className="text-white/55 text-xs font-mono">{r.pair}</span>
                   <div className="flex items-center gap-2">
-                    <span className="font-orbitron text-xs font-bold text-white">{fmtRate(r.rate)}</span>
+                    <span className="font-semibold tabular-nums text-xs text-white">{fmtRate(r.rate)}</span>
                     <span
                       className="text-xs font-mono font-semibold"
                       style={{ color: up ? '#4CB98A' : '#E06A6F' }}

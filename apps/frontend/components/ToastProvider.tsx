@@ -52,7 +52,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           return (
             <div
               key={t.id}
-              className="pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-lg clip-corner"
+              className="pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-lg rounded-[10px]"
               style={{
                 background:  s.bg,
                 border:      `1px solid ${s.border}50`,
@@ -62,14 +62,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               }}
             >
               <span
-                className="font-orbitron font-black text-base leading-none mt-0.5 shrink-0"
+                className="font-semibold tabular-nums text-base leading-none mt-0.5 shrink-0"
                 style={{ color: s.text }}
               >
                 <Glyph g={s.icon} />
               </span>
               <div className="min-w-0">
                 <p
-                  className="font-orbitron text-xs font-black uppercase tracking-wide leading-tight"
+                  className="font-semibold tabular-nums text-xs tracking-wide leading-tight"
                   style={{ color: s.text }}
                 >
                   {t.title}

@@ -30,7 +30,7 @@ const NFTS = [
     gradientTo: '#C98D6B',
     agent: 'Trade Agent',
     icon: '◆',
-    description: 'Carta de Crédito programable. Transferible en mercado secundario vía subasta.',
+    description: 'Carta de crédito programable. Transferible en mercado secundario vía subasta.',
     attributes: [
       { key: 'amount_usdc', value: '25,000' },
       { key: 'status',      value: 'ACTIVE' },

@@ -64,7 +64,7 @@ export function AgentGrid() {
             Cada agente tiene una responsabilidad y herramientas propias. El orquestador los encadena en el orden en
             que un banco procesaría una carta de crédito, pero en segundos y con evidencia on-chain.
           </p>
-          <Link href="/agents" className="btn-neon">
+          <Link href="/agents" className="btn-secondary">
             Ver los agentes en detalle
             <Icon name="arrow" size={16} />
           </Link>

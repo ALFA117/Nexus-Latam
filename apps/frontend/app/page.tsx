@@ -127,11 +127,11 @@ export default function LandingPage() {
               automática. Los tres NFT que verás son simulados.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Link href="/demo" className="btn-solid-cyan">
+              <Link href="/demo" className="btn-primary">
                 <Icon name="play" size={14} />
                 Iniciar la demo
               </Link>
-              <Link href="/pitch" className="btn-neon">Ver el pitch</Link>
+              <Link href="/pitch" className="btn-secondary">Ver el pitch</Link>
               <Link href="/trades" className="btn-ghost">Abrir el panel</Link>
             </div>
           </div>

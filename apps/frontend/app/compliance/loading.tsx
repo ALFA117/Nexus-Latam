@@ -2,7 +2,7 @@ import { Skeleton, ComplianceCardSkeleton, KPICardSkeleton } from '../../compone
 
 export default function ComplianceLoading() {
   return (
-    <div className="min-h-screen bg-[#0B0D11] text-white grid-bg">
+    <div className="min-h-screen bg-[#0B0D11] text-white">
       {/* Navbar placeholder */}
       <div className="h-16 border-b border-white/5" />
 
@@ -17,7 +17,7 @@ export default function ComplianceLoading() {
         {/* Tier legend */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 py-6">
           {[0, 1, 2].map(i => (
-            <div key={i} className="glass clip-corner-sm p-3 flex items-center gap-3">
+            <div key={i} className="surface rounded-md p-3 flex items-center gap-3">
               <Skeleton className="w-8 h-8 rounded-lg" />
               <div className="flex-1 space-y-2">
                 <Skeleton className="h-3 w-20" />
@@ -28,7 +28,7 @@ export default function ComplianceLoading() {
         </div>
 
         {/* Search box skeleton */}
-        <div className="glass clip-corner p-6 mb-6 border-[#A7B0C025] space-y-3">
+        <div className="surface rounded-[10px] p-6 mb-6 border-[#A7B0C025] space-y-3">
           <Skeleton className="h-3 w-72" />
           <div className="flex gap-3">
             <Skeleton className="flex-1 h-11 rounded-lg" />
