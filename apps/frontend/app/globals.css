@@ -2,26 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap');
+/* Fonts are self-hosted by next/font in app/layout.tsx (no runtime request to Google). */
 
-/* ─── Design Tokens ─────────────────────────────────────────────── */
+/* ─── Design tokens · "Ledger" ────────────────────────────────────
+   Graphite surfaces, one cobalt accent, semantic status colours only.
+   Display: Newsreader (serif) · Text: IBM Plex Sans · Figures: IBM Plex Mono */
 :root {
-  --dark:        #060D17;
-  --dark-mid:    #0D1B2A;
-  --surface:     #111D2E;
-  --surface-2:   #1A2840;
-  --border:      rgba(0, 212, 255, 0.15);
-  --cyan:        #00D4FF;
-  --cyan-glow:   rgba(0, 212, 255, 0.4);
-  --amber:       #F7B731;
-  --amber-glow:  rgba(247, 183, 49, 0.4);
-  --purple:      #9B30FF;
-  --purple-glow: rgba(155, 48, 255, 0.4);
-  --green:       #00FF94;
-  --green-glow:  rgba(0, 255, 148, 0.4);
-  --red:         #FF3366;
-  --text-muted:  rgba(255, 255, 255, 0.45);
-  --text-dim:    rgba(255, 255, 255, 0.25);
+  --dark:        #0B0D11;
+  --dark-mid:    #101318;
+  --surface:     #14181E;
+  --surface-2:   #1B2029;
+  --line:        #232934;
+  --line-strong: #323A47;
+  --border:      #232934;
+  --ink:         #E8EAEE;
+  --muted:       #A3ABB8;
+  --cyan:        #6E8EFB;   /* accent (kept the legacy name so old classes still resolve) */
+  --accent:      #6E8EFB;
+  --accent-ink:  #0B0D11;
+  --cyan-glow:   rgba(110, 142, 251, 0.25);
+  --amber:       #D9A957;
+  --amber-glow:  rgba(217, 169, 87, 0.25);
+  --purple:      #A7B0C0;
+  --purple-glow: rgba(167, 176, 192, 0.25);
+  --green:       #4CB98A;
+  --green-glow:  rgba(76, 185, 138, 0.25);
+  --red:         #E06A6F;
+  --text-muted:  rgba(232, 234, 238, 0.62);
+  --text-dim:    rgba(232, 234, 238, 0.42);
+  --radius:      10px;
+  --radius-sm:   6px;
+  --shadow-hard: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 2px 0 rgba(0, 0, 0, 0.35);
+  --font-display-stack: var(--font-display), 'Newsreader', Georgia, serif;
+  --font-sans-stack:    var(--font-sans), 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono-stack:    var(--font-mono), 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 /* ─── Base ──────────────────────────────────────────────────────── */
@@ -31,476 +45,262 @@ html { scroll-behavior: smooth; }
 
 body {
   background-color: var(--dark);
-  color: white;
-  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  font-family: var(--font-sans-stack);
+  font-size: 16px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  font-feature-settings: 'ss01' on;
 }
+
+::selection { background: rgba(110, 142, 251, 0.35); color: #fff; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
 /* ─── Scrollbar ─────────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--dark); }
-::-webkit-scrollbar-thumb { background: var(--cyan-glow); border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 8px; border: 2px solid var(--dark); }
 
 /* ─── Typography ────────────────────────────────────────────────── */
-.font-orbitron { font-family: 'Orbitron', sans-serif; }
-.font-mono     { font-family: 'JetBrains Mono', monospace; }
+/* .font-orbitron is the legacy "display" hook used across every page.
+   It now maps to a sober sans; headings that use it get the serif.
+   Declared after @tailwind utilities on purpose, so it also neutralises
+   the shouty uppercase/letter-spacing utilities that came with it. */
+.font-orbitron {
+  font-family: var(--font-sans-stack);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+h1.font-orbitron, h2.font-orbitron, .font-display {
+  font-family: var(--font-display-stack);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+.font-mono { font-family: var(--font-mono-stack); font-variant-numeric: tabular-nums; }
+.font-sans { font-family: var(--font-sans-stack); }
 
-/* ─── Grid Background ───────────────────────────────────────────── */
+/* Calm the eyebrow labels: uppercase stays only on small mono labels, with modest tracking. */
+.tracking-widest { letter-spacing: 0.08em; }
+.tracking-wider  { letter-spacing: 0.04em; }
+.tracking-tighter { letter-spacing: -0.02em; }
+
+.eyebrow {
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ─── Grid Background (very faint, ledger paper) ─────────────────── */
 .grid-bg {
   background-image:
-    linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(rgba(232, 234, 238, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 234, 238, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
-
 .grid-bg-dense {
   background-image:
-    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(rgba(232, 234, 238, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 234, 238, 0.02) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* ─── Glassmorphism ─────────────────────────────────────────────── */
+/* ─── Surfaces (formerly glassmorphism — now solid panels) ───────── */
 .glass {
-  background: rgba(17, 29, 46, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-hard);
 }
-
 .glass-dark {
-  background: rgba(6, 13, 23, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--border);
+  background: var(--dark-mid);
+  border: 1px solid var(--line);
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
 }
 
-/* ─── Neon Glow Utilities ───────────────────────────────────────── */
-.glow-cyan   { box-shadow: 0 0 20px var(--cyan-glow), 0 0 60px rgba(0,212,255,0.1); }
-.glow-amber  { box-shadow: 0 0 20px var(--amber-glow), 0 0 60px rgba(247,183,49,0.1); }
-.glow-purple { box-shadow: 0 0 20px var(--purple-glow), 0 0 60px rgba(155,48,255,0.1); }
-.glow-green  { box-shadow: 0 0 20px var(--green-glow), 0 0 60px rgba(0,255,148,0.1); }
+/* ─── Glow utilities: intentionally inert in this design ─────────── */
+.glow-cyan, .glow-amber, .glow-purple, .glow-green { box-shadow: none; }
+.text-glow-cyan, .text-glow-amber, .text-glow-purple { text-shadow: none; }
 
-.text-glow-cyan   { text-shadow: 0 0 20px var(--cyan), 0 0 40px rgba(0,212,255,0.5); }
-.text-glow-amber  { text-shadow: 0 0 20px var(--amber), 0 0 40px rgba(247,183,49,0.5); }
-.text-glow-purple { text-shadow: 0 0 20px var(--purple), 0 0 40px rgba(155,48,255,0.5); }
+/* ─── Borders ───────────────────────────────────────────────────── */
+.border-cyan   { border: 1px solid rgba(110, 142, 251, 0.35); }
+.border-amber  { border: 1px solid rgba(217, 169, 87, 0.35); }
+.border-purple { border: 1px solid var(--line-strong); }
+.border-green  { border: 1px solid rgba(76, 185, 138, 0.35); }
 
-/* ─── Neon Borders ──────────────────────────────────────────────── */
-.border-cyan   { border: 1px solid rgba(0, 212, 255, 0.4); }
-.border-amber  { border: 1px solid rgba(247, 183, 49, 0.4); }
-.border-purple { border: 1px solid rgba(155, 48, 255, 0.4); }
-.border-green  { border: 1px solid rgba(0, 255, 148, 0.4); }
+/* ─── Former gradient text → solid, quiet emphasis ───────────────── */
+.gradient-text-cyan  { color: var(--accent); }
+.gradient-text-amber { color: var(--amber); }
+.gradient-text-full  { color: var(--accent); }
 
-/* ─── Gradient Text ─────────────────────────────────────────────── */
-.gradient-text-cyan {
-  background: linear-gradient(135deg, #00D4FF 0%, #9B30FF 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+.scanlines::after { content: none; }
 
-.gradient-text-amber {
-  background: linear-gradient(135deg, #F7B731 0%, #FF6B35 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
+/* ─── Shapes: cut corners become plain radii ─────────────────────── */
+.clip-corner    { border-radius: var(--radius); }
+.clip-corner-sm { border-radius: var(--radius-sm); }
+.clip-corner-lg { border-radius: 14px; }
+.hex            { border-radius: 8px; }
 
-.gradient-text-full {
-  background: linear-gradient(90deg, #00D4FF 0%, #9B30FF 50%, #F7B731 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ─── Scan Lines ────────────────────────────────────────────────── */
-.scanlines::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.05) 2px,
-    rgba(0, 0, 0, 0.05) 4px
-  );
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* ─── Corner Clip (cyberpunk card shape) ────────────────────────── */
-.clip-corner {
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
-}
-
-.clip-corner-sm {
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-}
-
-.clip-corner-lg {
-  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
-}
-
-/* ─── Neon Button ───────────────────────────────────────────────── */
-.btn-neon {
-  position: relative;
-  background: transparent;
-  color: var(--cyan);
-  border: 1px solid var(--cyan);
-  padding: 12px 32px;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+/* ─── Buttons ───────────────────────────────────────────────────── */
+.btn-neon,
+.btn-solid-cyan,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: var(--font-sans-stack);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.2;
   cursor: pointer;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  transition: all 0.3s ease;
-  overflow: hidden;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+  white-space: nowrap;
 }
-
-.btn-neon::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--cyan);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-  z-index: -1;
-}
-
-.btn-neon:hover {
-  color: var(--dark);
-  box-shadow: 0 0 30px var(--cyan-glow);
-  text-shadow: none;
-}
-
-.btn-neon:hover::before { transform: scaleX(1); }
-
-.btn-neon-amber {
-  color: var(--amber);
-  border-color: var(--amber);
-}
-.btn-neon-amber::before { background: var(--amber); }
-.btn-neon-amber:hover { box-shadow: 0 0 30px var(--amber-glow); }
-
 .btn-solid-cyan {
-  background: var(--cyan);
-  color: var(--dark);
-  border: 1px solid var(--cyan);
-  padding: 12px 32px;
-  font-family: 'Orbitron', sans-serif;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  cursor: pointer;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-  transition: all 0.3s ease;
-  font-weight: 700;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+  box-shadow: 0 2px 0 #3A55B8;
 }
+.btn-solid-cyan:hover { background: #8AA3FC; border-color: #8AA3FC; }
+.btn-solid-cyan:active { transform: translateY(1px); box-shadow: 0 1px 0 #3A55B8; }
 
-.btn-solid-cyan:hover {
-  box-shadow: 0 0 40px var(--cyan-glow);
-  background: #33DDFF;
+.btn-neon {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
 }
+.btn-neon:hover { border-color: #4A5466; background: var(--surface-2); }
+.btn-neon-amber { color: var(--amber); border-color: rgba(217, 169, 87, 0.45); }
+.btn-neon-amber:hover { border-color: var(--amber); }
 
-/* ─── Animations ────────────────────────────────────────────────── */
-
-/* Glitch */
-@keyframes glitch {
-  0%, 100% { text-shadow: 2px 0 var(--cyan), -2px 0 var(--purple); }
-  25%       { text-shadow: -2px 0 var(--cyan), 2px 0 var(--purple); clip-path: polygon(0 15%, 100% 15%, 100% 35%, 0 35%); transform: translateX(-2px); }
-  50%       { text-shadow: 2px 0 var(--cyan), -2px 0 var(--purple); clip-path: none; transform: none; }
-  75%       { text-shadow: -2px 0 var(--amber), 2px 0 var(--cyan); clip-path: polygon(0 65%, 100% 65%, 100% 80%, 0 80%); transform: translateX(2px); }
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
 }
+.btn-ghost:hover { color: var(--ink); background: var(--surface); }
 
-@keyframes glitch-fast {
-  0%, 90%, 100% { transform: none; opacity: 1; }
-  92% { transform: translateX(-3px) skewX(-2deg); opacity: 0.8; }
-  94% { transform: translateX(3px) skewX(2deg); opacity: 0.9; }
-  96% { transform: translateX(-1px); opacity: 0.85; }
-}
+.btn-solid-cyan:disabled, .btn-neon:disabled { opacity: .5; cursor: not-allowed; }
 
-.glitch {
-  animation: glitch-fast 6s infinite;
-}
+/* ─── Motion (kept names; toned down) ───────────────────────────── */
+@keyframes glitch-fast { 0%, 100% { opacity: 1; } }
+.glitch { animation: none; }
 
-/* Pulse */
-@keyframes pulse-cyan {
-  0%, 100% { box-shadow: 0 0 5px var(--cyan-glow); }
-  50%       { box-shadow: 0 0 20px var(--cyan-glow), 0 0 40px rgba(0,212,255,0.2); }
-}
+@keyframes pulse-cyan  { 0%, 100% { opacity: 1; } 50% { opacity: .65; } }
+@keyframes pulse-amber { 0%, 100% { opacity: 1; } 50% { opacity: .65; } }
+.pulse-cyan, .pulse-amber { animation: none; }
 
-@keyframes pulse-amber {
-  0%, 100% { box-shadow: 0 0 5px var(--amber-glow); }
-  50%       { box-shadow: 0 0 20px var(--amber-glow), 0 0 40px rgba(247,183,49,0.2); }
-}
+@keyframes float      { 0%, 100% { transform: none; } }
+@keyframes float-slow { 0%, 100% { transform: none; } }
+.float, .float-slow { animation: none; }
 
-.pulse-cyan  { animation: pulse-cyan 2s ease-in-out infinite; }
-.pulse-amber { animation: pulse-amber 2s ease-in-out infinite; }
+.scan-line { display: none; }
 
-/* Float */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-12px); }
-}
-
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50%       { transform: translateY(-20px) rotate(3deg); }
-}
-
-.float      { animation: float 4s ease-in-out infinite; }
-.float-slow { animation: float-slow 7s ease-in-out infinite; }
-
-/* Scan line sweep */
-@keyframes scan {
-  0%   { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
-.scan-line {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-  opacity: 0.3;
-  animation: scan 8s linear infinite;
-  pointer-events: none;
-  z-index: 9999;
-}
-
-/* Flicker */
-@keyframes flicker {
-  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
-  20%, 22%, 24%, 55% { opacity: 0.4; }
-}
-
-/* Blink */
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 .blink { animation: blink 1s step-start infinite; }
 
-/* Spin slow */
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .spin-slow { animation: spin-slow 20s linear infinite; }
 
-/* Counter up */
-@keyframes count-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+@keyframes count-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes slide-in-left  { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(12px); }  to { opacity: 1; transform: none; } }
+@keyframes slide-in-up    { from { opacity: 0; transform: translateY(12px); }  to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* Slide in */
-@keyframes slide-in-left {
-  from { opacity: 0; transform: translateX(-40px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slide-in-right {
-  from { opacity: 0; transform: translateX(40px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slide-in-up {
-  from { opacity: 0; transform: translateY(40px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-/* Shimmer */
-@keyframes shimmer {
-  0%   { background-position: -1000px 0; }
-  100% { background-position: 1000px 0; }
-}
-
+@keyframes shimmer { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
 .shimmer {
-  background: linear-gradient(90deg, transparent 0%, rgba(0,212,255,0.1) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(232,234,238,0.05) 50%, transparent 100%);
   background-size: 1000px 100%;
-  animation: shimmer 3s infinite;
+  animation: shimmer 2.4s infinite;
 }
 
-/* Neon flicker for text */
-@keyframes neon-flicker {
-  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
-    text-shadow: 0 0 10px var(--cyan), 0 0 20px var(--cyan), 0 0 40px var(--cyan);
-  }
-  20%, 22%, 24%, 55% {
-    text-shadow: none;
-  }
-}
+@keyframes neon-flicker { 0%, 100% { text-shadow: none; } }
+@keyframes orbit { from { transform: rotate(0deg) translateX(80px) rotate(0deg); } to { transform: rotate(360deg) translateX(80px) rotate(-360deg); } }
 
-/* Orbit ring */
-@keyframes orbit {
-  from { transform: rotate(0deg) translateX(80px) rotate(0deg); }
-  to   { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
-}
-
-/* ─── Data stream / scrolling text ─────────────────────────────── */
-@keyframes ticker-scroll {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.ticker-track { animation: ticker-scroll 30s linear infinite; }
+/* ─── Ticker ────────────────────────────────────────────────────── */
+@keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker-track { animation: ticker-scroll 60s linear infinite; }
 .ticker-track:hover { animation-play-state: paused; }
 
-/* ─── Hexagon shape ─────────────────────────────────────────────── */
-.hex {
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-}
-
-/* ─── Card hover effects ────────────────────────────────────────── */
-.card-hover {
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.card-hover:hover {
-  transform: translateY(-6px) scale(1.01);
-}
-
-.card-hover:hover .card-glow-cyan {
-  box-shadow: 0 8px 40px rgba(0, 212, 255, 0.3), inset 0 1px 0 rgba(0, 212, 255, 0.2);
-}
+/* ─── Card hover: a quiet lift, no bounce ───────────────────────── */
+.card-hover { transition: border-color .2s ease, transform .2s ease, background-color .2s ease; }
+.card-hover:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.card-hover:hover .card-glow-cyan { box-shadow: none; }
 
 /* ─── Progress bar ──────────────────────────────────────────────── */
 .progress-bar {
-  height: 3px;
+  height: 4px;
   background: var(--surface-2);
-  border-radius: 2px;
+  border-radius: 4px;
   overflow: hidden;
   position: relative;
 }
-
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--cyan), var(--purple));
-  border-radius: 2px;
+  background: var(--accent);
+  border-radius: 4px;
   position: relative;
 }
+.progress-fill::after { content: none; }
 
-.progress-fill::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: -2px;
-  width: 8px;
-  height: 7px;
-  background: white;
-  border-radius: 50%;
-  box-shadow: 0 0 6px var(--cyan);
-}
+/* ─── NFT card ──────────────────────────────────────────────────── */
+.nft-card-3d { cursor: pointer; }
+.nft-card-inner { transition: transform .25s ease, border-color .25s ease; }
+.nft-card-3d:hover .nft-card-inner { transform: translateY(-3px); }
+.nft-holographic { background: var(--surface-2); }
+@keyframes holo-shift { 0%, 100% { background-position: 0 0; } }
 
-/* ─── NFT Card 3D ────────────────────────────────────────────────── */
-.nft-card-3d {
-  perspective: 1000px;
-  cursor: pointer;
-}
-
-.nft-card-inner {
-  transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  transform-style: preserve-3d;
-}
-
-.nft-card-3d:hover .nft-card-inner {
-  transform: rotateY(15deg) rotateX(-5deg) scale(1.04);
-}
-
-.nft-holographic {
-  background: linear-gradient(
-    135deg,
-    rgba(0,212,255,0.15) 0%,
-    rgba(155,48,255,0.15) 25%,
-    rgba(247,183,49,0.15) 50%,
-    rgba(0,255,148,0.15) 75%,
-    rgba(0,212,255,0.15) 100%
-  );
-  background-size: 400% 400%;
-  animation: holo-shift 5s ease infinite;
-}
-
-@keyframes holo-shift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* ─── Terminal style ────────────────────────────────────────────── */
+/* ─── Terminal / ledger trace ───────────────────────────────────── */
 .terminal {
-  background: rgba(6, 13, 23, 0.95);
-  border: 1px solid rgba(0, 212, 255, 0.2);
-  font-family: 'JetBrains Mono', monospace;
+  background: #0E1116;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono-stack);
   font-size: 13px;
+  box-shadow: var(--shadow-hard);
 }
+.terminal-line::before { content: '› '; color: var(--muted); }
 
-.terminal-line::before {
-  content: '> ';
-  color: var(--cyan);
-}
-
-/* ─── Particle dot ──────────────────────────────────────────────── */
-.particle {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: var(--cyan);
-  pointer-events: none;
-}
+.particle { display: none; }
 
 /* ─── Divider ───────────────────────────────────────────────────── */
-.divider-neon {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-  opacity: 0.4;
-}
-
-.divider-neon-amber {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--amber), transparent);
-  opacity: 0.4;
-}
+.divider-neon, .divider-neon-amber { height: 1px; background: var(--line); opacity: 1; }
 
 /* ─── Status dot ────────────────────────────────────────────────── */
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
+.status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.status-online  { background: var(--green); }
+.status-warning { background: var(--amber); }
+.status-offline { background: var(--red); }
 
-.status-online  { background: var(--green);  box-shadow: 0 0 8px var(--green-glow); }
-.status-warning { background: var(--amber);  box-shadow: 0 0 8px var(--amber-glow); }
-.status-offline { background: var(--red);    box-shadow: 0 0 8px rgba(255,51,102,0.5); }
-
-/* ─── Agent accent colors ────────────────────────────────────────── */
-.agent-router     { --accent: #00D4FF; --accent-glow: rgba(0,212,255,0.3); }
-.agent-compliance { --accent: #9B30FF; --accent-glow: rgba(155,48,255,0.3); }
-.agent-trade      { --accent: #F7B731; --accent-glow: rgba(247,183,49,0.3); }
-.agent-yield      { --accent: #00FF94; --accent-glow: rgba(0,255,148,0.3); }
-.agent-audit      { --accent: #FF6B35; --accent-glow: rgba(255,107,53,0.3); }
+/* ─── Agent accent colours (desaturated) ────────────────────────── */
+.agent-router     { --accent-a: #6E8EFB; }
+.agent-compliance { --accent-a: #A7B0C0; }
+.agent-trade      { --accent-a: #D9A957; }
+.agent-yield      { --accent-a: #4CB98A; }
+.agent-audit      { --accent-a: #C98D6B; }
 
 /* ─── Page layout helpers ───────────────────────────────────────── */
-.page-inner {
-  padding-top: 80px;          /* navbar(64px) + breathing room */
-  min-height: 100vh;
-}
+.page-inner { padding-top: 88px; min-height: 100vh; }
 
-/* ─── Responsive buttons ────────────────────────────────────────── */
 @media (max-width: 640px) {
-  .btn-neon,
-  .btn-solid-cyan {
-    padding: 10px 20px;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-  }
+  .btn-neon, .btn-solid-cyan { padding: 10px 16px; font-size: 15px; }
 }
 
 /* ─── Horizontal scroll containers ─────────────────────────────── */
@@ -508,66 +308,45 @@ body {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: rgba(0,212,255,0.3) transparent;
+  scrollbar-color: var(--line-strong) transparent;
 }
-
-.scroll-x::-webkit-scrollbar { height: 3px; }
+.scroll-x::-webkit-scrollbar { height: 6px; }
 .scroll-x::-webkit-scrollbar-track { background: transparent; }
-.scroll-x::-webkit-scrollbar-thumb {
-  background: rgba(0,212,255,0.3);
-  border-radius: 2px;
-}
+.scroll-x::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 6px; }
 
-/* ─── Truncate text safely ──────────────────────────────────────── */
-.text-truncate {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
+.text-truncate { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 100%; }
 
-/* ─── Stack layout on mobile for flex rows ──────────────────────── */
 @media (max-width: 640px) {
-  .sm\:stack {
-    flex-direction: column;
-    align-items: stretch;
-  }
+  .sm\:stack { flex-direction: column; align-items: stretch; }
 }
 
 /* ─── Skeleton loading ──────────────────────────────────────────── */
-@keyframes skeleton-pulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.55; }
-}
-@keyframes skeleton-shimmer {
-  0%   { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
+@keyframes skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes skeleton-shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-/* ─── Dropdown animation ────────────────────────────────────────── */
-@keyframes dropdownIn {
-  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
-  to   { opacity: 1; transform: translateY(0)    scale(1); }
-}
+@keyframes dropdownIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes toastIn    { from { opacity: 0; transform: translateY(8px); }  to { opacity: 1; transform: none; } }
 
-/* ─── Toast notification ────────────────────────────────────────── */
-@keyframes toastIn {
-  from { opacity: 0; transform: translateX(24px) scale(0.95); }
-  to   { opacity: 1; transform: translateX(0)    scale(1); }
-}
-
-/* ─── Scan animation for compliance lookup ──────────────────────── */
-@keyframes scan-down {
-  0%   { top: 0; opacity: 1; }
-  90%  { top: 100%; opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
+@keyframes scan-down { 0% { top: 0; opacity: 1; } 90% { top: 100%; opacity: 1; } 100% { top: 100%; opacity: 0; } }
 .scan-line-anim {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #9B30FF, #00D4FF, transparent);
+  position: absolute; left: 0; right: 0; height: 2px;
+  background: var(--accent);
+  opacity: .6;
   animation: scan-down 1.4s ease-in-out infinite;
   pointer-events: none;
 }
+
+/* ─── Small-text floor: body copy never renders below 12px ──────── */
+.text-\[9px\], .text-\[10px\], .text-\[11px\] { font-size: 12px !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ─── Contrast floor for legacy translucent-white text (AA on graphite) ─── */
+.text-white { color: var(--ink); }
+.text-white\/15, .text-white\/20, .text-white\/25, .text-white\/30, .text-white\/35 { color: rgba(232, 234, 238, 0.55); }
+.text-white\/40, .text-white\/45 { color: rgba(232, 234, 238, 0.62); }
+.text-white\/50, .text-white\/55, .text-white\/60 { color: rgba(232, 234, 238, 0.7); }
+.text-white\/70, .text-white\/80 { color: rgba(232, 234, 238, 0.82); }
+.font-mono.uppercase { letter-spacing: 0.06em; }

@@ -10,18 +10,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        'nexus-dark':    '#060D17',
-        'nexus-mid':     '#0D1B2A',
-        'nexus-surface': '#111D2E',
-        'nexus-cyan':    '#00D4FF',
-        'nexus-amber':   '#F7B731',
-        'nexus-purple':  '#9B30FF',
-        'nexus-green':   '#00FF94',
+        'nexus-dark':    '#0B0D11',
+        'nexus-mid':     '#101318',
+        'nexus-surface': '#14181E',
+        'nexus-cyan':    '#6E8EFB',
+        'nexus-amber':   '#D9A957',
+        'nexus-purple':  '#A7B0C0',
+        'nexus-green':   '#4CB98A',
       },
       fontFamily: {
-        sans:     ['Space Grotesk', 'sans-serif'],
-        mono:     ['JetBrains Mono', 'monospace'],
-        orbitron: ['Orbitron', 'sans-serif'],
+        sans:     ['var(--font-sans)', 'IBM Plex Sans', 'system-ui', 'sans-serif'],
+        mono:     ['var(--font-mono)', 'IBM Plex Mono', 'monospace'],
+        display:  ['var(--font-display)', 'Newsreader', 'Georgia', 'serif'],
+        orbitron: ['var(--font-sans)', 'IBM Plex Sans', 'sans-serif'],
       },
       animation: {
         'spin-slow': 'spin 20s linear infinite',
@@ -29,8 +30,8 @@ const config: Config = {
         'pulse-cyan': 'pulse-cyan 2s ease-in-out infinite',
       },
       backgroundImage: {
-        'grid-cyan': `linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px)`,
+        'grid-cyan': `linear-gradient(rgba(232,234,238,0.025) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(232,234,238,0.025) 1px, transparent 1px)`,
       },
       backgroundSize: {
         'grid': '48px 48px',

@@ -1,10 +1,17 @@
 import type { Metadata, Viewport } from 'next';
+import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { WagmiProvider }   from '../components/WagmiProvider';
 import { ToastProvider }   from '../components/ToastProvider';
 
+// Self-hosted at build time (no runtime request to fonts.googleapis.com, which the CSP
+// and the PWA service worker made unreliable).
+const display = Newsreader({ subsets: ['latin'], weight: ['400', '500', '600'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
+const sans    = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-sans', display: 'swap' });
+const mono    = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+
 export const viewport: Viewport = {
-  themeColor: '#00D4FF',
+  themeColor: '#0B0D11',
 };
 
 export const metadata: Metadata = {
@@ -38,15 +45,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="es" className={`dark ${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <WagmiProvider>
           <ToastProvider>
