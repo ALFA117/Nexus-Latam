@@ -71,7 +71,7 @@ export function ProtocolFeatures() {
             PROTOCOLO
             <span className="w-8 h-px bg-[#00D4FF]" />
           </div>
-          <h2 className="font-orbitron text-4xl md:text-5xl font-black mb-4">
+          <h2 className="font-orbitron text-2xl min-[400px]:text-3xl sm:text-4xl md:text-5xl font-black mb-4">
             <span className="text-white">INFRAESTRUCTURA </span>
             <span className="gradient-text-cyan">WEB3</span>
           </h2>

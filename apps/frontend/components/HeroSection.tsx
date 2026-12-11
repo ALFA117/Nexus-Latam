@@ -31,54 +31,76 @@ export function HeroSection() {
   }, [displayed, deleting, wordIdx]);
 
   /* ── Particle canvas ────────────────────────────────────────── */
+  /* Same network as before (120 dots at a 1280×800 hero, same colours and
+     link distance), but it now scales the dot count to the hero's area
+     (fewer on phones), draws sharp on retina (DPR capped at 2), stops when
+     the hero is offscreen or the tab is hidden, and renders a single still
+     frame when the visitor prefers reduced motion. */
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let raf: number;
+    let raf = 0;
+    let width = 0;
+    let height = 0;
+    let onScreen = true;
     const particles: Array<{
       x: number; y: number; vx: number; vy: number;
       size: number; alpha: number; color: string;
     }> = [];
 
     const colors = ['#00D4FF', '#9B30FF', '#F7B731', '#00FF94'];
-
-    const resize = () => {
-      canvas.width  = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    };
+    const LINK_DIST = 100;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const spawn = () => {
+      const alpha = Math.random() * 0.6 + 0.1;
       particles.push({
-        x:     Math.random() * canvas.width,
-        y:     Math.random() * canvas.height,
+        x:     Math.random() * width,
+        y:     Math.random() * height,
         vx:    (Math.random() - 0.5) * 0.4,
         vy:    (Math.random() - 0.5) * 0.4,
         size:  Math.random() * 1.5 + 0.5,
-        alpha: Math.random() * 0.6 + 0.1,
-        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha,
+        color: colors[Math.floor(Math.random() * colors.length)] +
+               Math.round(alpha * 255).toString(16).padStart(2, '0'),
       });
     };
 
-    resize();
-    for (let i = 0; i < 120; i++) spawn();
-    window.addEventListener('resize', resize);
+    const resize = () => {
+      width  = canvas.offsetWidth;
+      height = canvas.offsetHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width  = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      /* 120 dots on a 1280×800 hero → ~40 on a phone, never more than 140 */
+      const target = Math.max(36, Math.min(140, Math.round((width * height) / 8500)));
+      while (particles.length < target) spawn();
+      particles.length = target;
+      particles.forEach((p) => {
+        p.x = Math.min(p.x, width);
+        p.y = Math.min(p.y, height);
+      });
+    };
+
+    const render = (move: boolean) => {
+      ctx.clearRect(0, 0, width, height);
 
       /* Connection lines */
+      ctx.lineWidth = 0.5;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
+          if (Math.abs(dx) > LINK_DIST || Math.abs(dy) > LINK_DIST) continue;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 100) {
+          if (dist < LINK_DIST) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(0,212,255,${0.08 * (1 - dist / 100)})`;
-            ctx.lineWidth = 0.5;
+            ctx.strokeStyle = `rgba(0,212,255,${0.08 * (1 - dist / LINK_DIST)})`;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
             ctx.stroke();
@@ -88,31 +110,79 @@ export function HeroSection() {
 
       /* Dots */
       particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width)  p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        if (move) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width)  p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+        }
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = p.color + Math.round(p.alpha * 255).toString(16).padStart(2, '0');
+        ctx.fillStyle = p.color;
         ctx.fill();
       });
-
-      raf = requestAnimationFrame(draw);
     };
 
-    draw();
-    return () => {
+    const tick = () => {
+      render(true);
+      raf = requestAnimationFrame(tick);
+    };
+
+    const stop = () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
+      raf = 0;
+    };
+
+    const sync = () => {
+      const animate = onScreen && !document.hidden && !motionQuery.matches;
+      if (animate && !raf) {
+        raf = requestAnimationFrame(tick);
+      } else if (!animate && raf) {
+        stop();
+      }
+    };
+
+    const onResize = () => {
+      resize();
+      if (!raf) render(false);
+    };
+
+    const onMotionChange = () => {
+      if (motionQuery.matches) {
+        stop();
+        render(false);
+      }
+      sync();
+    };
+
+    resize();
+    render(false);
+    sync();
+
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      sync();
+    });
+    io.observe(canvas);
+
+    window.addEventListener('resize', onResize);
+    document.addEventListener('visibilitychange', sync);
+    motionQuery.addEventListener('change', onMotionChange);
+
+    return () => {
+      stop();
+      io.disconnect();
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', sync);
+      motionQuery.removeEventListener('change', onMotionChange);
     };
   }, []);
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden grid-bg"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden grid-bg pt-24 pb-28"
     >
       {/* Scan line */}
       <div className="scan-line" />
@@ -162,11 +232,11 @@ export function HeroSection() {
         </h1>
 
         {/* Typewriter subtitle */}
-        <div className="flex items-center justify-center gap-3 mb-6 h-12">
-          <span className="text-[#00D4FF55] font-orbitron text-sm tracking-widest uppercase">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 mb-6 h-[3.75rem] sm:h-12">
+          <span className="text-[#00D4FF55] font-orbitron text-sm tracking-widest uppercase whitespace-nowrap">
             PROTOCOLO DE
           </span>
-          <span className="font-orbitron text-xl md:text-2xl font-bold text-white tracking-wide min-w-[280px] text-left">
+          <span className="font-orbitron text-xl md:text-2xl font-bold text-white tracking-wide whitespace-nowrap text-center sm:text-left sm:min-w-[280px]">
             {displayed}
             <span className="blink text-[#00D4FF]">_</span>
           </span>

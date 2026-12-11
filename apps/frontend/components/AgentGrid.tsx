@@ -251,7 +251,7 @@ export function AgentGrid() {
                   ))}
                 </div>
 
-                <div className="flex items-center gap-5 shrink-0">
+                <div className="flex flex-wrap items-center gap-5 shrink-0 max-w-full">
                   {[
                     { v: '58s',    l: 'E2E avg',  c: '#00D4FF' },
                     { v: '99.97%', l: 'uptime',   c: '#00FF94' },

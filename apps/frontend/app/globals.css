@@ -571,3 +571,26 @@ body {
   animation: scan-down 1.4s ease-in-out infinite;
   pointer-events: none;
 }
+
+/* ─── Reduced motion ────────────────────────────────────────────── */
+/* Visitors who ask the OS for less motion get the same page, still: the
+   sweeping scan line is hidden and the decorative loops (glitch, floating
+   and spinning rings, holographic shimmer, glow pulses) stop. The hero
+   particle canvas handles this itself and renders a single still frame. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .scan-line { display: none; }
+
+  .glitch,
+  .float,
+  .float-slow,
+  .spin-slow,
+  .pulse-cyan,
+  .pulse-amber,
+  .shimmer,
+  .nft-holographic,
+  [style*="spin-slow"] {
+    animation: none !important;
+  }
+}
