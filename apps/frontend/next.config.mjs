@@ -58,6 +58,9 @@ export default withPWA({
   aggressiveFrontEndNavCaching: true,
   reloadOnOnline:    true,
   disable:           process.env.NODE_ENV === 'development',
+  // The manifest's install screenshot is only fetched by the browser's
+  // install dialog; keep it out of every visitor's precache.
+  publicExcludes:    ['!noprecache/**/*', '!screenshot-desktop.jpg'],
   workboxOptions: {
     disableDevLogs: true,
     runtimeCaching: [
