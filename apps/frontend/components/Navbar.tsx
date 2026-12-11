@@ -63,22 +63,28 @@ export function Navbar() {
         </div>
 
         {/* Acciones desktop */}
-        <div className="hidden md:flex items-center gap-2 shrink-0">
-          <span className="hidden lg:flex items-center gap-1.5 text-xs font-mono text-[#00FF94] whitespace-nowrap">
+        <div className="hidden md:flex items-center gap-2 shrink-0 ml-auto">
+          {/* Sepolia and LAUNCH APP need ~1180px next to the links; between
+              lg and that width they would push LAUNCH APP off the screen
+              (Trades stays reachable from the links). */}
+          <span className="hidden min-[1200px]:flex items-center gap-1.5 text-xs font-mono text-[#00FF94] whitespace-nowrap">
             <span className="status-dot status-online" />
             Sepolia
           </span>
           <ConnectButton />
-          <Link href="/trades" className="hidden lg:block">
+          <Link href="/trades" className="hidden min-[1200px]:block">
             <button className="btn-solid-cyan text-xs py-2 px-4 whitespace-nowrap">
               LAUNCH APP
             </button>
           </Link>
         </div>
 
-        {/* Mobile: ConnectButton + hamburger */}
-        <div className="flex md:hidden items-center gap-2">
-          <ConnectButton />
+        {/* Mobile and tablet: ConnectButton (phones only; md+ shows it above)
+            + hamburger until the desktop links appear at lg */}
+        <div className="flex lg:hidden items-center gap-2">
+          <div className="md:hidden">
+            <ConnectButton />
+          </div>
           <button
             className="text-white/60 hover:text-white p-2 shrink-0"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -93,7 +99,7 @@ export function Navbar() {
 
       {/* Mobile menu desplegable */}
       {menuOpen && (
-        <div className="md:hidden glass-dark border-t border-[#00D4FF15] px-4 py-4 flex flex-col gap-1">
+        <div className="lg:hidden glass-dark border-t border-[#00D4FF15] px-4 py-4 flex flex-col gap-1">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}

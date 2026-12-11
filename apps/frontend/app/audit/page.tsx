@@ -53,11 +53,11 @@ export default function AuditPage() {
           ].map((k, i) => (
             <ScaleIn key={k.label} delay={i * 0.07}>
             <div
-              className="glass clip-corner p-4 flex items-center gap-3 h-full"
+              className="glass clip-corner p-3 min-[375px]:p-4 flex items-center gap-2 min-[375px]:gap-3 h-full"
               style={{ borderColor: `${k.color}22` }}
             >
               <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center text-lg shrink-0"
+                className="w-9 h-9 min-[375px]:w-10 min-[375px]:h-10 rounded-lg flex items-center justify-center text-lg shrink-0"
                 style={{ background: `${k.color}15`, border: `1px solid ${k.color}30` }}
               >
                 {k.icon}

@@ -145,8 +145,8 @@ export function AgentStatusPanel() {
             </div>
 
             <div className="flex-1 min-w-0">
-              {/* Name + status */}
-              <div className="flex items-center justify-between mb-0.5">
+              {/* Name + status (status wraps below the name in narrow sidebars) */}
+              <div className="flex flex-wrap items-center justify-between gap-x-2 mb-0.5">
                 <span className="font-orbitron text-xs font-bold text-white/80 tracking-wide">
                   {a.name}
                 </span>
@@ -165,7 +165,7 @@ export function AgentStatusPanel() {
               </div>
 
               {/* Role + ops */}
-              <div className="flex items-center justify-between mb-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 mb-1.5">
                 <span className="text-white/30 text-xs font-mono">{a.role}</span>
                 <span className="text-white/30 text-xs font-mono">{a.opsCount} ops</span>
               </div>
