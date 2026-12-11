@@ -575,8 +575,10 @@ body {
 /* ─── Reduced motion ────────────────────────────────────────────── */
 /* Visitors who ask the OS for less motion get the same page, still: the
    sweeping scan line is hidden and the decorative loops (glitch, floating
-   and spinning rings, holographic shimmer, glow pulses) stop. The hero
-   particle canvas handles this itself and renders a single still frame. */
+   and spinning rings, holographic shimmer, glow pulses, the price ticker
+   marquee, the blinking cursor, the compliance scan sweep) stop. The hero
+   particle canvas, the typewriter and the counters handle this themselves,
+   and framer-motion entrances drop their movement (MotionConfig "user"). */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
@@ -590,6 +592,9 @@ body {
   .pulse-amber,
   .shimmer,
   .nft-holographic,
+  .ticker-track,
+  .blink,
+  .scan-line-anim,
   [style*="spin-slow"] {
     animation: none !important;
   }

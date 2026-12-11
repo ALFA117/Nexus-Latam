@@ -12,11 +12,21 @@ export function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   /* ── Typewriter ─────────────────────────────────────────────── */
+  /* With reduced motion the words still rotate, but each one appears
+     whole instead of being typed and erased letter by letter. */
   useEffect(() => {
     const target = WORDS[wordIdx];
     let timer: ReturnType<typeof setTimeout>;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!deleting && displayed.length < target.length) {
+    if (still) {
+      if (displayed !== target) {
+        setDisplayed(target);
+        setDeleting(false);
+      } else {
+        timer = setTimeout(() => setWordIdx((i) => (i + 1) % WORDS.length), 3000);
+      }
+    } else if (!deleting && displayed.length < target.length) {
       timer = setTimeout(() => setDisplayed(target.slice(0, displayed.length + 1)), 80);
     } else if (!deleting && displayed.length === target.length) {
       timer = setTimeout(() => setDeleting(true), 2200);
@@ -166,6 +176,19 @@ export function HeroSection() {
     });
     io.observe(canvas);
 
+    /* The hero grows after mount (web fonts load, the typewriter row settles),
+       so follow the canvas box itself, not only the window size; 'resize'
+       still covers devicePixelRatio changes (browser zoom). */
+    let lastW = width;
+    let lastH = height;
+    const ro = new ResizeObserver(() => {
+      if (canvas.offsetWidth === lastW && canvas.offsetHeight === lastH) return;
+      lastW = canvas.offsetWidth;
+      lastH = canvas.offsetHeight;
+      onResize();
+    });
+    ro.observe(canvas);
+
     window.addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', sync);
     motionQuery.addEventListener('change', onMotionChange);
@@ -173,6 +196,7 @@ export function HeroSection() {
     return () => {
       stop();
       io.disconnect();
+      ro.disconnect();
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', sync);
       motionQuery.removeEventListener('change', onMotionChange);
@@ -182,7 +206,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden grid-bg pt-24 pb-28"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden grid-bg pt-24 pb-28 [@media(max-height:799px)]:pt-20 [@media(max-height:799px)]:pb-[72px]"
     >
       {/* Scan line */}
       <div className="scan-line" />
@@ -219,13 +243,13 @@ export function HeroSection() {
       {/* Content */}
       <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 mb-8 glass border-cyan rounded-full px-4 py-2 text-xs font-mono text-[#00D4FF] uppercase tracking-widest">
+        <div className="inline-flex items-center gap-2 mb-8 [@media(max-height:799px)]:mb-6 glass border-cyan rounded-full px-4 py-2 text-xs font-mono text-[#00D4FF] uppercase tracking-widest">
           <span className="status-dot status-online" />
           ETH México 2026 · Arbitrum Track · Demo simulada
         </div>
 
         {/* Main title */}
-        <h1 className="font-orbitron text-5xl md:text-7xl lg:text-8xl font-black leading-none mb-4 tracking-tighter">
+        <h1 className="font-orbitron text-5xl md:text-7xl lg:text-8xl lg:[@media(max-height:719px)]:text-7xl font-black leading-none mb-4 tracking-tighter">
           <span className="glitch text-white">NEXUS</span>
           <br />
           <span className="gradient-text-cyan">LATAM</span>
@@ -243,7 +267,7 @@ export function HeroSection() {
         </div>
 
         {/* Description */}
-        <p className="text-white/60 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+        <p className="text-white/60 text-base md:text-lg max-w-2xl mx-auto mb-10 [@media(max-height:799px)]:mb-8 leading-relaxed">
           5 agentes de IA que liquidan, financian y auditan el comercio B2B de LATAM
           en menos de <span className="text-[#F7B731] font-semibold">60 segundos</span>.
           Powered by{' '}
@@ -253,7 +277,7 @@ export function HeroSection() {
         </p>
 
         {/* CTA buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mb-16">
+        <div className="flex flex-wrap items-center justify-center gap-4 mb-16 [@media(max-height:799px)]:mb-10">
           <Link href="/demo">
             <button className="btn-solid-cyan flex items-center gap-2">
               <span className="text-[#060D17]">▶</span>
@@ -304,9 +328,9 @@ export function HeroSection() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
+      <div className="absolute bottom-8 [@media(max-height:799px)]:bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
         <span className="text-white/50 text-xs font-mono tracking-widest uppercase">Scroll</span>
-        <div className="w-px h-12 bg-gradient-to-b from-[#00D4FF] to-transparent" />
+        <div className="w-px h-12 [@media(max-height:799px)]:h-6 bg-gradient-to-b from-[#00D4FF] to-transparent" />
       </div>
     </section>
   );

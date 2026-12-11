@@ -19,12 +19,18 @@ function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
   const started = useRef(false);
 
   useEffect(() => {
+    let timer: ReturnType<typeof setInterval> | undefined;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !started.current) {
         started.current = true;
+        /* Reduced motion: show the final number without counting up */
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          setCount(to);
+          return;
+        }
         const step = Math.ceil(to / 60);
         let current = 0;
-        const timer = setInterval(() => {
+        timer = setInterval(() => {
           current = Math.min(current + step, to);
           setCount(current);
           if (current >= to) clearInterval(timer);
@@ -32,7 +38,10 @@ function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
       }
     });
     if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      clearInterval(timer);
+    };
   }, [to]);
 
   return <span ref={ref}>{count.toLocaleString()}{suffix}</span>;
@@ -137,7 +146,7 @@ export default function LandingPage() {
             <DemoBadge label="Datos de demo, no del protocolo en vivo" />
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {[
               {
                 value: 1200000, suffix: '',   prefix: '$',
@@ -170,7 +179,7 @@ export default function LandingPage() {
             ].map((stat, i) => (
               <ScaleIn key={stat.label} delay={i * 0.08}>
               <div
-                className="glass clip-corner p-6 text-center card-hover h-full"
+                className="glass clip-corner p-4 sm:p-6 text-center card-hover h-full"
                 style={{ borderColor: `${stat.color}22` }}
               >
                 <div
@@ -179,8 +188,9 @@ export default function LandingPage() {
                 >
                   {stat.icon}
                 </div>
+                {/* Steps down on phones so "$1,200,000" fits its half-width card */}
                 <p
-                  className="font-orbitron text-3xl font-black mb-1"
+                  className="font-orbitron text-lg min-[390px]:text-xl min-[440px]:text-2xl sm:text-3xl font-black mb-1 whitespace-nowrap"
                   style={{ color: stat.color, textShadow: `0 0 20px ${stat.color}50` }}
                 >
                   {stat.prefix}<Counter to={stat.value} />
