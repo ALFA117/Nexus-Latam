@@ -39,7 +39,11 @@ const nextConfig = {
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' data: blob:",
-              "connect-src 'self' https://*.arbitrum.io wss://*.arbitrum.io https://api.bitso.com http://localhost:3001",
+              // The service worker re-fetches Google Fonts for its CacheFirst
+              // cache, and a worker's fetch() is checked against connect-src,
+              // not style-src/font-src. Without these two origins every visit
+              // after the worker takes control loses the fonts.
+              "connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://*.arbitrum.io wss://*.arbitrum.io https://api.bitso.com http://localhost:3001",
             ].join('; '),
           },
         ],
